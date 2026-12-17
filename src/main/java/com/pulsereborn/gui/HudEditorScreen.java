@@ -68,14 +68,14 @@ public final class HudEditorScreen extends Screen {
             int bg = selected ? 0xF04A2868 : 0xD9161420;
             g.fill(previewLeft - 4, wy - 3, previewLeft + previewWidth, wy + 14, bg);
             g.fill(previewLeft - 4, wy - 3, previewLeft - 2, wy + 14, module.enabled() ? PURPLE : 0xFF77717F);
-            g.drawString(font, preview, previewLeft + 2, wy + 1, module.enabled() ? PURPLE : MUTED, true);
+            g.drawString(font, preview, previewLeft + 2, wy + 1, module.enabled() ? HudLayout.color(module.name(), PURPLE) : MUTED, true);
         }
         super.render(g, mouseX, mouseY, delta);
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean doubleClick) {
-        if (click.button() != 0) return super.mouseClicked(click, doubleClick);
+        if (click.button() == 1) {\n            for (ModuleEntry module : ModuleManager.byCategory(ModuleCategory.HUD)) {\n                int anchorX = HudLayout.x(module.name());\n                int wy = HudLayout.y(module.name());\n                boolean rightAnchored = isRightAnchored(module.name());\n                int wx = rightAnchored && !HudLayout.hasCustomX(module.name()) ? width - 7 : anchorX;\n                int previewLeft = rightAnchored ? wx - font.width(module.name()) - 6 : wx;\n                if (click.x() >= previewLeft - 4 && click.x() <= previewLeft + font.width(module.name()) + 6\n                        && click.y() >= wy - 3 && click.y() <= wy + 14) {\n                    HudLayout.cycleColor(module.name());\n                    ConfigManager.save();\n                    return true;\n                }\n            }\n            return super.mouseClicked(click, doubleClick);\n        }\n        if (click.button() != 0) return super.mouseClicked(click, doubleClick);
 
         List<ModuleEntry> widgets = ModuleManager.byCategory(ModuleCategory.HUD);
         for (ModuleEntry module : widgets) {
