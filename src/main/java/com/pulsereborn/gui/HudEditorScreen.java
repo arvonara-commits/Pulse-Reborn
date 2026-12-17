@@ -69,13 +69,13 @@ public final class HudEditorScreen extends Screen {
             boolean selected = module.name().equals(draggingWidget);
             int bg = selected ? 0xF04A2868 : 0xD9161420;
             float previewScale = HudLayout.scale(module.name()) / 100.0F;
-            g.pose().pushPose();
-            g.pose().translate(previewLeft, wy, 0.0F);
-            g.pose().scale(previewScale, previewScale, 1.0F);
+            g.pose().pushMatrix();
+            g.pose().translate((float) previewLeft, (float) wy);
+            g.pose().scale(previewScale, previewScale);
             g.fill(-4, -3, previewWidth, 14, bg);
             g.fill(-4, -3, -2, 14, module.enabled() ? PURPLE : 0xFF77717F);
             g.drawString(font, preview, 2, 1, module.enabled() ? HudLayout.color(module.name(), PURPLE) : MUTED, true);
-            g.pose().popPose();
+            g.pose().popMatrix();
         }
         super.render(g, mouseX, mouseY, delta);
     }
