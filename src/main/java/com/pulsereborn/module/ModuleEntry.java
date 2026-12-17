@@ -26,6 +26,7 @@ public final class ModuleEntry {
         if ("FullBright".equals(name)) {
             com.pulsereborn.feature.FullBrightFeature.setEnabled(enabled);
         }
+        com.pulsereborn.feature.NotificationFeature.moduleChanged(name, enabled);
         com.pulsereborn.config.ConfigManager.save();
     }
 }
