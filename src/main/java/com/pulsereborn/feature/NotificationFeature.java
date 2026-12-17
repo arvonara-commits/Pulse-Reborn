@@ -40,17 +40,16 @@ public final class NotificationFeature {
             int textWidth = client.font.width(message);
             int left = right - textWidth - 24;
 
-            graphics.pose().pushPose();
-            graphics.pose().translate(slide, 0.0, 0.0);
-            graphics.fill(left, y, right, y + 22, withAlpha(0x00161420, alpha));
-            graphics.fill(left, y, left + 3, y + 22,
+            int animatedLeft = left + slide;
+            int animatedRight = right + slide;
+            graphics.fill(animatedLeft, y, animatedRight, y + 22, withAlpha(0x00161420, alpha));
+            graphics.fill(animatedLeft, y, animatedLeft + 3, y + 22,
                     withAlpha(entry.enabled() ? 0x00B36BFF : 0x008A8495, alpha));
-            graphics.drawString(client.font, message, left + 9, y + 5,
+            graphics.drawString(client.font, message, animatedLeft + 9, y + 5,
                     withAlpha(0x00F4F0FA, alpha), true);
             int progressWidth = Math.max(0, Math.round((textWidth + 24) * (1.0F - age / (float) LIFETIME_MS)));
-            graphics.fill(left, y + 20, left + progressWidth, y + 22,
+            graphics.fill(animatedLeft, y + 20, animatedLeft + progressWidth, y + 22,
                     withAlpha(entry.enabled() ? 0x00B36BFF : 0x008A8495, alpha));
-            graphics.pose().popPose();
             y += 27;
         }
     }
