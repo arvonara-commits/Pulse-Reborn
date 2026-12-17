@@ -8,7 +8,7 @@ GitHub Actions runs `gradle build` on pushes and pull requests. A successful bui
 
 ## Current project status
 
-The current development branch includes the Fabric client core, module registry, ClickGUI, persistent module configuration, independent HUD widget positions, HUD editor, animated module notifications, Toggle Sprint, FullBright, and Armor Status.
+The current development branch includes the Fabric client core, module registry, ClickGUI, persistent module configuration, independent HUD widget positions, HUD editor, animated module notifications, optional HUD background panels, Toggle Sprint, FullBright, and Armor Status.
 
 HUD widget colors can be changed from the HUD editor. Many Visuals and Combat modules are still planned and are not implemented; do not treat their presence in a category as a working feature. This is a development build, not a finished 1.0.0 release.
 
@@ -18,6 +18,8 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 - H: open the HUD editor
 - HUD editor, left-drag a preview: move that widget
 - HUD editor, right-click a preview: cycle its accent color
+- HUD editor, click “Reset positions”: restore automatic widget placement
+- HUD category, enable “HUD Backgrounds”: show subtle panels behind HUD widgets
 - Escape: close the current screen
 
 HUD positions and custom colors are stored in `config/pulse-reborn.properties`.
