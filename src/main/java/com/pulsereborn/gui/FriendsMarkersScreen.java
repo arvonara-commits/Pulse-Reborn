@@ -57,7 +57,7 @@ public final class FriendsMarkersScreen extends Screen {
         g.fill(x, y, r, y + 330, PANEL);
         g.fill(x, y, r, y + 3, PURPLE);
         g.drawString(font, "Friends & Waypoints", x + 15, y + 14, PURPLE, false);
-        g.drawString(font, "Click an entry to remove it  •  F8 / Esc", x + 15, y + 32, MUTED, false);
+        g.drawString(font, "Select waypoint to rename  •  Click friend to remove  •  Esc", x + 15, y + 32, MUTED, false);
         g.fill(x + 12, listTop() - 7, r - 12, listBottom(), 0xFF1D1B29);
         List<Row> rows = rows();
         g.enableScissor(x + 12, listTop(), r - 12, listBottom());
