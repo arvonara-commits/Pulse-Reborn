@@ -73,7 +73,7 @@ public final class HudFeature {
         if (enabled("Armor Status")) {
             int armorY = graphics.guiHeight() - 12;
             int slot = 0;
-            for (var stack : client.player.getArmorSlots()) {
+            for (var stack : client.player.getInventory().armor) {
                 if (!stack.isEmpty() && stack.getMaxDamage() > 0) {
                     int remaining = Math.max(0, stack.getMaxDamage() - stack.getDamageValue());
                     int percent = Math.round(remaining * 100.0F / stack.getMaxDamage());
