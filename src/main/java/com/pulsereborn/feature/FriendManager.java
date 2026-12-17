@@ -14,9 +14,9 @@ public final class FriendManager {
     private FriendManager() {}
 
     public static boolean add(Player player) {
-        if (player == null || FRIENDS.size() >= MAX_FRIENDS) return false;
+        if (player == null) return false;
         UUID id = player.getUUID();
-        if (FRIENDS.containsKey(id)) return false;
+        if (FRIENDS.containsKey(id) || FRIENDS.size() >= MAX_FRIENDS) return false;
         FRIENDS.put(id, player.getName().getString());
         return true;
     }
