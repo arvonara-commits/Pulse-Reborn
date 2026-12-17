@@ -25,11 +25,14 @@ public final class FriendManager {
         FRIENDS.clear();
         if (encoded == null || encoded.isBlank()) return;
         for (String entry : encoded.split(";")) {
+            if (FRIENDS.size() >= MAX_FRIENDS) break;
             int split = entry.indexOf('=');
             if (split <= 0 || split == entry.length() - 1) continue;
             try {
-                FRIENDS.put(UUID.fromString(entry.substring(0, split)),
-                        entry.substring(split + 1).replace("%3D", "=").replace("%3B", ";").replace("%25", "%"));
+                UUID id = UUID.fromString(entry.substring(0, split));
+                String name = entry.substring(split + 1)
+                        .replace("%3D", "=").replace("%3B", ";").replace("%25", "%").trim();
+                if (!name.isEmpty()) FRIENDS.putIfAbsent(id, name);
             } catch (IllegalArgumentException ignored) { }
         }
     }
