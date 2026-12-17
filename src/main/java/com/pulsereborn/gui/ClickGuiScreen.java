@@ -39,7 +39,9 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        renderBackground(g, mouseX, mouseY, delta);
+        // Avoid Minecraft 1.21.11's once-per-frame background blur restriction.
+        // A simple dim overlay keeps the GUI readable without triggering a second blur.
+        g.fill(0, 0, width, height, 0x99000000);
         int x = left(), y = top(), w = panelWidth(), h = panelHeight();
         int side = sidebarWidth();
 
