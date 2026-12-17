@@ -20,3 +20,7 @@ Do not treat this development build as a finished 1.0.0 release.
 CI uses the current Gradle setup action and Gradle 9.2.
 
 Build runner pins Gradle 9.2.1 to match the Loom 1.14 minimum.
+
+## Client notifications
+
+When the Notifications module is enabled, Pulse Reborn displays a short on-screen message whenever a module is enabled or disabled.
