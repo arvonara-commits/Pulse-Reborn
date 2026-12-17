@@ -90,22 +90,22 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        if (draggingHud && button == 0) {
-            HudLayout.setPosition((int) (mouseX - dragOffsetX), (int) (mouseY - dragOffsetY));
+    public boolean mouseDragged(MouseButtonEvent click, double dragX, double dragY) {
+        if (draggingHud && click.button() == 0) {
+            HudLayout.setPosition((int) (click.x() - dragOffsetX), (int) (click.y() - dragOffsetY));
             ConfigManager.save();
             return true;
         }
-        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        return super.mouseDragged(click, dragX, dragY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (button == 0 && draggingHud) {
+    public boolean mouseReleased(MouseButtonEvent click) {
+        if (click.button() == 0 && draggingHud) {
             draggingHud = false;
             return true;
         }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(click);
     }
 
     @Override
