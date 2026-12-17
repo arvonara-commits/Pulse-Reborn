@@ -51,10 +51,11 @@ public final class FriendManager {
 
     public static String onlineSummary(Minecraft client) {
         if (client == null || client.level == null) return "";
-        return client.level.players().stream()
+        String names = client.level.players().stream()
                 .filter(player -> isFriend(player.getUUID()))
                 .map(player -> player.getName().getString())
                 .limit(4)
-                .collect(java.util.stream.Collectors.joining(", ", "Friends: ", ""));
+                .collect(java.util.stream.Collectors.joining(", "));
+        return names.isEmpty() ? "" : "Friends: " + names;
     }
 }
