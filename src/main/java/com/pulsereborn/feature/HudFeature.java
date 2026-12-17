@@ -52,6 +52,16 @@ public final class HudFeature {
             drawText(client, g, "Health", healthText, TEXT, false);
         }
 
+        if (enabled("Food Level")) {
+            var foodData = client.player.getFoodData();
+            int foodLevel = foodData.getFoodLevel();
+            float saturation = foodData.getSaturationLevel();
+            int foodColor = foodLevel <= 6 ? 0xFFFF5555 : foodLevel <= 12 ? 0xFFFFC45C : TEXT;
+            drawText(client, g, "Food Level",
+                    String.format(java.util.Locale.ROOT, "Food: %d/20  Sat: %.1f", foodLevel, saturation),
+                    foodColor, false);
+        }
+
         if (enabled("Totem Counter")) {
             int totems = 0;
             var inventory = client.player.getInventory();
@@ -62,15 +72,6 @@ public final class HudFeature {
             var offhand = inventory.getItem(40);
             if (offhand.is(Items.TOTEM_OF_UNDYING)) totems += offhand.getCount();
             drawText(client, g, "Totem Counter", "Totems: " + totems, TEXT, false);
-        }
-
-        if (enabled("Health")) {
-            float health = client.player.getHealth();
-            float absorption = client.player.getAbsorptionAmount();
-            String value = String.format(java.util.Locale.ROOT, "Health: %.1f", health);
-            if (absorption > 0.0F) value += String.format(java.util.Locale.ROOT, "  +%.1f", absorption);
-            int healthColor = health <= 6.0F ? 0xFFFF5555 : health <= 10.0F ? 0xFFFFC45C : TEXT;
-            drawText(client, g, "Health", value, healthColor, false);
         }
 
         if (enabled("Ping") && client.getConnection() != null) {
