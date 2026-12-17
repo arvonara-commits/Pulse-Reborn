@@ -108,6 +108,12 @@ public final class ClickGuiScreen extends Screen {
             int knobX = module.enabled() ? toggleRight - 12 : toggleLeft + 2;
             g.fill(knobX, toggleY + 2, knobX + 11, toggleY + 13, 0xFFFFFFFF);
         }
+        if (modules.isEmpty()) {
+            String emptyText = enabledOnly ? "No enabled modules in this category" : "No modules in this category";
+            int emptyX = contentX + (contentRight - contentX - font.width(emptyText)) / 2;
+            int emptyY = listTop() + (listBottom() - listTop()) / 2;
+            g.drawString(font, emptyText, emptyX, emptyY, MUTED, false);
+        }
         g.disableScissor();
         int visibleHeight = Math.max(1, listBottom() - listTop());
         int contentHeight = modules.size() * row;
