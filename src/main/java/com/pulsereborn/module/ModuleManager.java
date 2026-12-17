@@ -9,6 +9,7 @@ public final class ModuleManager {
         add("Fog", "Planned: fog display option (not implemented)", ModuleCategory.VISUALS);
         add("World Color", "Planned: world color effect (not implemented)", ModuleCategory.VISUALS);
         add("FullBright", "Increase client-side gamma and restore the previous setting", ModuleCategory.VISUALS);
+        add("Zoom", "Hold C to zoom the local camera", ModuleCategory.VISUALS);
         add("Custom Sky", "Planned: sky customization (not implemented)", ModuleCategory.VISUALS);
         add("China Hat", "Planned: player cosmetic (not implemented)", ModuleCategory.VISUALS);
         add("Target Spheres", "Planned: target effect (not implemented)", ModuleCategory.VISUALS);
@@ -54,6 +55,7 @@ public final class ModuleManager {
         add("Item Overlay", "Planned: held-item overlay options (not implemented)", ModuleCategory.RENDER);
 
         add("Sound Settings", "Planned: client sound preferences (not implemented)", ModuleCategory.MISC);
+        add("Copy Coordinates", "Copy your current XYZ coordinates to the clipboard", ModuleCategory.MISC);
         add("Notifications", "Show animated client notifications", ModuleCategory.HUD);
         add("HUD Backgrounds", "Show subtle panels behind HUD widgets", ModuleCategory.HUD);
         add("HUD Bars", "Show progress bars for health, hunger and experience", ModuleCategory.HUD);
