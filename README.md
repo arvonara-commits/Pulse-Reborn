@@ -55,4 +55,7 @@ When the Notifications module is enabled, Pulse Reborn displays a short animated
 - Click a friend to remove it, or select a waypoint to rename it.
 - Type a waypoint name and press Enter to save; Backspace edits; Delete removes the selected waypoint.
 - Friends HUD lists up to four online friends at once.
-- The F8 manager marks saved friends as ONLINE or OFFLINE; status is based on the current world player list.
+- The F8 manager marks saved friends as ONLINE or OFFLINE; status is based on the current world player list. Online display names update from the current world while saved names remain as fallback.
+- Waypoint rows show whether the marker belongs to the current dimension and its distance when nearby in that dimension.
+- Duplicate or empty waypoint names are rejected with an on-screen message.
+- Client settings are written through a temporary file and replaced atomically when the filesystem supports it.
