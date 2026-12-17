@@ -27,6 +27,7 @@ public final class ModuleManager {
 
         add("Array List", "Show enabled module names", ModuleCategory.HUD);
         add("Target HUD", "Show the targeted living entity health and distance", ModuleCategory.HUD);
+        add("Keystrokes", "Display live WASD, jump and sneak key states", ModuleCategory.HUD);
         add("Watermark", "Show Pulse Reborn branding", ModuleCategory.HUD);
         add("Coordinates", "Display player coordinates", ModuleCategory.HUD);
         add("FPS Counter", "Display frames per second", ModuleCategory.HUD);
