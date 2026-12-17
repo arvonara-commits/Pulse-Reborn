@@ -6,15 +6,17 @@ import net.minecraft.client.gui.GuiGraphics;
 import java.util.ArrayDeque;
 import java.util.Iterator;
 
-/** Small client-side notifications for module state changes. */
+/** Animated client-side notifications for module state changes. */
 public final class NotificationFeature {
-    private static final long LIFETIME_MS = 2600L;
+    private static final long LIFETIME_MS = 2800L;
+    private static final long ENTER_MS = 180L;
+    private static final long FADE_MS = 420L;
     private static final ArrayDeque<Entry> ENTRIES = new ArrayDeque<>();
 
     private NotificationFeature() {}
 
     public static void moduleChanged(String name, boolean enabled) {
-        ENTRIES.addFirst(new Entry(name + (enabled ? " enabled" : " disabled"), System.currentTimeMillis()));
+        ENTRIES.addFirst(new Entry(name, enabled, System.currentTimeMillis()));
         while (ENTRIES.size() > 4) ENTRIES.removeLast();
     }
 
@@ -22,20 +24,40 @@ public final class NotificationFeature {
         long now = System.currentTimeMillis();
         Iterator<Entry> iterator = ENTRIES.iterator();
         while (iterator.hasNext()) {
-            if (now - iterator.next().createdAt() > LIFETIME_MS) iterator.remove();
+            if (now - iterator.next().createdAt() >= LIFETIME_MS) iterator.remove();
         }
 
         int right = graphics.guiWidth() - 8;
         int y = 24;
         for (Entry entry : ENTRIES) {
-            int textWidth = client.font.width(entry.message());
+            long age = now - entry.createdAt();
+            float enter = Math.min(1.0F, age / (float) ENTER_MS);
+            float fade = Math.min(1.0F, (LIFETIME_MS - age) / (float) FADE_MS);
+            float visibility = Math.max(0.0F, Math.min(enter, fade));
+            int alpha = Math.round(visibility * 235.0F);
+            int slide = Math.round((1.0F - enter) * 18.0F);
+            String message = entry.name() + (entry.enabled() ? " enabled" : " disabled");
+            int textWidth = client.font.width(message);
             int left = right - textWidth - 24;
-            graphics.fill(left, y, right, y + 20, 0xE9161420);
-            graphics.fill(left, y, left + 3, y + 20, 0xFFB36BFF);
-            graphics.drawString(client.font, entry.message(), left + 9, y + 6, 0xFFF4F0FA, true);
-            y += 25;
+
+            graphics.pose().pushPose();
+            graphics.pose().translate(slide, 0.0, 0.0);
+            graphics.fill(left, y, right, y + 22, withAlpha(0x00161420, alpha));
+            graphics.fill(left, y, left + 3, y + 22,
+                    withAlpha(entry.enabled() ? 0x00B36BFF : 0x008A8495, alpha));
+            graphics.drawString(client.font, message, left + 9, y + 5,
+                    withAlpha(0x00F4F0FA, alpha), true);
+            int progressWidth = Math.max(0, Math.round((textWidth + 24) * (1.0F - age / (float) LIFETIME_MS)));
+            graphics.fill(left, y + 20, left + progressWidth, y + 22,
+                    withAlpha(entry.enabled() ? 0x00B36BFF : 0x008A8495, alpha));
+            graphics.pose().popPose();
+            y += 27;
         }
     }
 
-    private record Entry(String message, long createdAt) {}
+    private static int withAlpha(int rgb, int alpha) {
+        return (Math.max(0, Math.min(255, alpha)) << 24) | (rgb & 0x00FFFFFF);
+    }
+
+    private record Entry(String name, boolean enabled, long createdAt) {}
 }
