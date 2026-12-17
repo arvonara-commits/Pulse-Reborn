@@ -4,6 +4,7 @@ import com.pulsereborn.module.ModuleCategory;
 import com.pulsereborn.module.ModuleEntry;
 import com.pulsereborn.module.ModuleManager;
 import com.pulsereborn.client.PulseRebornClient;
+import com.pulsereborn.feature.ZoomFeature;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -128,7 +129,17 @@ public final class ClickGuiScreen extends Screen {
                     && mouseY >= ry && mouseY <= ry + row - 4;
             g.fill(contentX, ry, contentRight, ry + row - 4, hovered ? ROW_HOVER : ROW);
             g.drawString(font, module.name(), contentX + 11, ry + 6, TEXT, false);
-            g.drawString(font, module.description(), contentX + 11, ry + 20, MUTED, false);
+            if ("Zoom".equals(module.name())) {
+                g.drawString(font, "FOV: " + ZoomFeature.zoomFov(), contentX + 11, ry + 20, MUTED, false);
+                int minusX = contentX + 83;
+                int plusX = contentX + 108;
+                g.fill(minusX, ry + 17, minusX + 20, ry + 34, 0xFF393342);
+                g.fill(plusX, ry + 17, plusX + 20, ry + 34, PURPLE_DARK);
+                g.drawString(font, "-", minusX + 7, ry + 21, TEXT, false);
+                g.drawString(font, "+", plusX + 6, ry + 21, TEXT, false);
+            } else {
+                g.drawString(font, module.description(), contentX + 11, ry + 20, MUTED, false);
+            }
 
             int toggleRight = contentRight - 10;
             int toggleLeft = toggleRight - 31;
@@ -227,7 +238,19 @@ public final class ClickGuiScreen extends Screen {
             int index = (int) ((mouseY - listTop() + scroll) / rowHeight());
             List<ModuleEntry> modules = visibleModules();
             if (index >= 0 && index < modules.size()) {
-                modules.get(index).toggle();
+                ModuleEntry clicked = modules.get(index);
+                int rowY = listTop() + index * rowHeight() - scroll;
+                if ("Zoom".equals(clicked.name()) && mouseY >= rowY + 17 && mouseY <= rowY + 34) {
+                    if (mouseX >= contentX + 83 && mouseX <= contentX + 103) {
+                        ZoomFeature.setZoomFov(ZoomFeature.zoomFov() - 5);
+                        return true;
+                    }
+                    if (mouseX >= contentX + 108 && mouseX <= contentX + 128) {
+                        ZoomFeature.setZoomFov(ZoomFeature.zoomFov() + 5);
+                        return true;
+                    }
+                }
+                clicked.toggle();
                 return true;
             }
         }
