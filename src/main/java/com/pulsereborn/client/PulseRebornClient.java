@@ -1,6 +1,7 @@
 package com.pulsereborn.client;
 
 import com.pulsereborn.gui.ClickGuiScreen;
+import com.pulsereborn.gui.HudEditorScreen;
 import com.pulsereborn.config.ConfigManager;
 import com.pulsereborn.feature.FullBrightFeature;
 import com.pulsereborn.feature.HudFeature;
@@ -13,6 +14,7 @@ import org.lwjgl.glfw.GLFW;
 
 public final class PulseRebornClient implements ClientModInitializer {
     private boolean wasPressed;
+    private boolean hudEditorWasPressed;
 
     @Override
     public void onInitializeClient() {
@@ -34,6 +36,12 @@ public final class PulseRebornClient implements ClientModInitializer {
                 client.setScreen(new ClickGuiScreen());
             }
             wasPressed = pressed;
+
+            boolean hudEditorPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_H) == GLFW.GLFW_PRESS;
+            if (hudEditorPressed && !hudEditorWasPressed && client.screen == null) {
+                client.setScreen(new HudEditorScreen());
+            }
+            hudEditorWasPressed = hudEditorPressed;
         });
     }
 
