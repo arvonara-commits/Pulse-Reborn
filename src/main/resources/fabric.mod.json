@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "pulse_reborn",
+  "version": "${version}",
+  "name": "Pulse Reborn",
+  "description": "A customizable visual client interface for Minecraft.",
+  "authors": ["Pulse Reborn"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.pulsereborn.client.PulseRebornClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
