@@ -95,7 +95,8 @@ public final class HudFeature {
         if (enabled("Direction")) {
             String[] directions = {"S", "SW", "W", "NW", "N", "NE", "E", "SE"};
             int directionIndex = Math.floorMod((int) Math.floor((client.player.getYRot() + 22.5F) / 45.0F), 8);
-            drawText(client, g, "Direction", "Facing: " + directions[directionIndex], TEXT, false);
+            int yaw = Math.floorMod(Math.round(client.player.getYRot()), 360);
+            drawText(client, g, "Direction", "Facing: " + directions[directionIndex] + " (" + yaw + "°)", TEXT, false);
         }
 
         if (enabled("Health")) {
@@ -104,6 +105,8 @@ public final class HudFeature {
             String healthText = String.format(java.util.Locale.ROOT, "Health: %.1f", health);
             if (absorption > 0.0F) healthText += String.format(java.util.Locale.ROOT, " (+%.1f)", absorption);
             drawText(client, g, "Health", healthText, TEXT, false);
+            if (enabled("HUD Bars")) drawBar(g, "Health", HudLayout.x("Health"), HudLayout.y("Health") + 11,
+                    client.player.getHealth() / Math.max(1.0F, client.player.getMaxHealth()), 0xFFFF5555);
         }
 
         if (enabled("XP Level")) {
@@ -112,6 +115,8 @@ public final class HudFeature {
             drawText(client, g, "XP Level",
                     String.format(java.util.Locale.ROOT, "Level: %d  Progress: %.0f%%", level, progress * 100.0F),
                     TEXT, false);
+            if (enabled("HUD Bars")) drawBar(g, "XP Level", HudLayout.x("XP Level"), HudLayout.y("XP Level") + 11,
+                    progress, HudLayout.color("XP Level", PURPLE));
         }
 
         if (enabled("Food Level")) {
@@ -122,6 +127,8 @@ public final class HudFeature {
             drawText(client, g, "Food Level",
                     String.format(java.util.Locale.ROOT, "Food: %d/20  Sat: %.1f", foodLevel, saturation),
                     foodColor, false);
+            if (enabled("HUD Bars")) drawBar(g, "Food Level", HudLayout.x("Food Level"), HudLayout.y("Food Level") + 11,
+                    foodLevel / 20.0F, 0xFFFFC45C);
         }
 
         if (enabled("Held Item")) {
@@ -244,6 +251,14 @@ public final class HudFeature {
             int notificationRight = HudLayout.hasCustomX("Notifications") ? HudLayout.x("Notifications") : g.guiWidth() - 8;
             NotificationFeature.render(client, g, notificationRight, HudLayout.y("Notifications"), enabled("HUD Backgrounds"));
         }
+    }
+
+    private static void drawBar(GuiGraphics g, String module, int x, int y, float progress, int color) {
+        int width = 72;
+        float clamped = Math.max(0.0F, Math.min(1.0F, progress));
+        g.fill(x, y, x + width, y + 4, 0xFF393342);
+        int filled = Math.round(width * clamped);
+        if (filled > 0) g.fill(x, y, x + filled, y + 4, color);
     }
 
     private static void drawText(Minecraft client, GuiGraphics g, String module, String value, int color, boolean panel) {
