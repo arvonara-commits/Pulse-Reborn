@@ -34,6 +34,14 @@ public final class HudFeature {
         if (client == null || client.player == null || client.options.hideGui) return;
 
         drawText(client, g, "Watermark", "Pulse Reborn 0.4.0", PURPLE, true);
+        if (QuickMarkerFeature.isActive()) {
+            String markerText = QuickMarkerFeature.displayText(client);
+            int markerX = 8;
+            int markerY = g.guiHeight() - 24;
+            g.fill(markerX - 4, markerY - 3, markerX + client.font.width(markerText) + 5, markerY + 12, PANEL);
+            g.fill(markerX - 4, markerY - 3, markerX - 2, markerY + 12, PURPLE);
+            g.drawString(client.font, markerText, markerX, markerY, TEXT, true);
+        }
         drawText(client, g, "FPS Counter", "FPS: " + client.getFps(), TEXT, false);
         drawText(client, g, "Coordinates",
                 String.format(java.util.Locale.ROOT, "XYZ: %.1f / %.1f / %.1f",
