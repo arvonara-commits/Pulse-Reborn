@@ -26,6 +26,11 @@ public final class MarkerManager {
 
     public static List<Marker> all() { return List.copyOf(MARKERS); }
     public static boolean removeLast() { if (MARKERS.isEmpty()) return false; MARKERS.remove(MARKERS.size() - 1); return true; }
+    public static boolean removeAt(int index) {
+        if (index < 0 || index >= MARKERS.size()) return false;
+        MARKERS.remove(index);
+        return true;
+    }
 
     public static String serialize() {
         StringBuilder out = new StringBuilder();
