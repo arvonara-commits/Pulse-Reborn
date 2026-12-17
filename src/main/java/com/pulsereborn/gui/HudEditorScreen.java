@@ -12,14 +12,14 @@ import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-/** Simple HUD editor for enabling and disabling live HUD widgets. */
+/** HUD editor with independently draggable widget anchors. */
 public final class HudEditorScreen extends Screen {
     private static final int PURPLE = 0xFF9B5CFF;
     private static final int PANEL = 0xF014141D;
     private static final int ROW = 0xE9252432;
     private static final int TEXT = 0xFFF2EFF8;
     private static final int MUTED = 0xFFAAA4B7;
-    private boolean draggingHud;
+    private String draggingWidget;
     private double dragOffsetX;
     private double dragOffsetY;
 
@@ -38,7 +38,7 @@ public final class HudEditorScreen extends Screen {
         g.fill(x, y, r, y + 300, PANEL);
         g.fill(x, y, r, y + 3, PURPLE);
         g.drawString(font, "HUD Editor", x + 14, y + 13, PURPLE, false);
-        g.drawString(font, "Click a widget to enable or disable it", x + 14, y + 29, MUTED, false);
+        g.drawString(font, "Click a widget to toggle it", x + 14, y + 29, MUTED, false);
 
         List<ModuleEntry> widgets = ModuleManager.byCategory(ModuleCategory.HUD);
         int rowY = y + 54;
@@ -49,37 +49,48 @@ public final class HudEditorScreen extends Screen {
                     && mouseY >= topRow && mouseY < topRow + 23;
             g.fill(x + 12, topRow, r - 12, topRow + 23, hovered ? 0xFF30283D : ROW);
             g.drawString(font, module.name(), x + 20, topRow + 7, TEXT, false);
-            String state = module.enabled() ? "ON" : "OFF";
-            int stateColor = module.enabled() ? PURPLE : MUTED;
-            g.drawString(font, state, r - 43, topRow + 7, stateColor, false);
+            g.drawString(font, module.enabled() ? "ON" : "OFF", r - 43, topRow + 7,
+                    module.enabled() ? PURPLE : MUTED, false);
         }
-        g.drawString(font, "Drag the preview to reposition HUD", x + 14, y + 278, MUTED, false);
-        int hx = HudLayout.x(), hy = HudLayout.y();
-        String preview = "Pulse Reborn HUD";
-        int previewWidth = font.width(preview) + 14;
-        g.fill(hx - 4, hy - 3, hx + previewWidth, hy + 14, 0xE9161420);
-        g.fill(hx - 4, hy - 3, hx - 2, hy + 14, PURPLE);
-        g.drawString(font, preview, hx + 3, hy + 1, PURPLE, true);
+
+        g.drawString(font, "Drag any preview to move it", x + 14, y + 278, MUTED, false);
         g.drawString(font, "H / Esc — close", x + 14, y + 289, MUTED, false);
+
+        for (ModuleEntry module : widgets) {
+            int wx = HudLayout.x(module.name());
+            int wy = HudLayout.y(module.name());
+            String preview = module.name();
+            int previewWidth = font.width(preview) + 10;
+            boolean selected = module.name().equals(draggingWidget);
+            int bg = selected ? 0xF04A2868 : 0xD9161420;
+            g.fill(wx - 4, wy - 3, wx + previewWidth, wy + 14, bg);
+            g.fill(wx - 4, wy - 3, wx - 2, wy + 14, module.enabled() ? PURPLE : 0xFF77717F);
+            g.drawString(font, preview, wx + 2, wy + 1, module.enabled() ? PURPLE : MUTED, true);
+        }
         super.render(g, mouseX, mouseY, delta);
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean doubleClick) {
         if (click.button() != 0) return super.mouseClicked(click, doubleClick);
-        int hx = HudLayout.x(), hy = HudLayout.y();
-        int previewRight = hx + font.width("Pulse Reborn HUD") + 10;
-        if (click.x() >= hx - 4 && click.x() <= previewRight
-                && click.y() >= hy - 3 && click.y() <= hy + 14) {
-            draggingHud = true;
-            dragOffsetX = click.x() - hx;
-            dragOffsetY = click.y() - hy;
-            return true;
+
+        List<ModuleEntry> widgets = ModuleManager.byCategory(ModuleCategory.HUD);
+        for (ModuleEntry module : widgets) {
+            int wx = HudLayout.x(module.name());
+            int wy = HudLayout.y(module.name());
+            int previewRight = wx + font.width(module.name()) + 6;
+            if (click.x() >= wx - 4 && click.x() <= previewRight
+                    && click.y() >= wy - 3 && click.y() <= wy + 14) {
+                draggingWidget = module.name();
+                dragOffsetX = click.x() - wx;
+                dragOffsetY = click.y() - wy;
+                return true;
+            }
         }
+
         int x = left(), y = top();
         int rowY = y + 54;
         int index = (int) ((click.y() - rowY) / 27.0);
-        List<ModuleEntry> widgets = ModuleManager.byCategory(ModuleCategory.HUD);
         if (click.x() >= x + 12 && click.x() <= right() - 12
                 && click.y() >= rowY && index >= 0 && index < widgets.size()
                 && click.y() < rowY + widgets.size() * 27) {
@@ -91,8 +102,12 @@ public final class HudEditorScreen extends Screen {
 
     @Override
     public boolean mouseDragged(MouseButtonEvent click, double dragX, double dragY) {
-        if (draggingHud && click.button() == 0) {
-            HudLayout.setPosition((int) (click.x() - dragOffsetX), (int) (click.y() - dragOffsetY));
+        if (draggingWidget != null && click.button() == 0) {
+            int nextX = (int) (click.x() - dragOffsetX);
+            int nextY = (int) (click.y() - dragOffsetY);
+            nextX = Math.max(4, Math.min(width - font.width(draggingWidget) - 8, nextX));
+            nextY = Math.max(4, Math.min(height - 18, nextY));
+            HudLayout.setPosition(draggingWidget, nextX, nextY);
             return true;
         }
         return super.mouseDragged(click, dragX, dragY);
@@ -100,8 +115,8 @@ public final class HudEditorScreen extends Screen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent click) {
-        if (click.button() == 0 && draggingHud) {
-            draggingHud = false;
+        if (click.button() == 0 && draggingWidget != null) {
+            draggingWidget = null;
             ConfigManager.save();
             return true;
         }
