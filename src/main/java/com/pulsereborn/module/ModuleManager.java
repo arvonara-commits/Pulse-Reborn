@@ -59,6 +59,7 @@ public final class ModuleManager {
 
         add("Sound Settings", "Planned: client sound preferences (not implemented)", ModuleCategory.MISC);
         add("Copy Coordinates", "Copy your current XYZ coordinates to the clipboard", ModuleCategory.MISC);
+        add("Auto Tool", "Select the fastest hotbar tool while mining blocks", ModuleCategory.MISC);
         add("Notifications", "Show animated client notifications", ModuleCategory.HUD);
         add("HUD Backgrounds", "Show subtle panels behind HUD widgets", ModuleCategory.HUD);
         add("HUD Bars", "Show progress bars for health, hunger and experience", ModuleCategory.HUD);
