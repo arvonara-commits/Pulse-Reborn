@@ -33,13 +33,13 @@ public final class ModuleManager {
         add("Toggle Sprint", "Auto-sprint while moving forward", ModuleCategory.MOVEMENT);
         add("Motion View", "Display movement information", ModuleCategory.MOVEMENT);
 
-        add("Block Outline", "Customize block selection outline", ModuleCategory.RENDER);
-        add("Item Overlay", "Customize held-item overlay", ModuleCategory.RENDER);
+        add("Block Outline", "Planned: custom block outline (not implemented)", ModuleCategory.RENDER);
+        add("Item Overlay", "Planned: held-item overlay options (not implemented)", ModuleCategory.RENDER);
 
-        add("Sound Settings", "Client sound preferences", ModuleCategory.MISC);
+        add("Sound Settings", "Planned: client sound preferences (not implemented)", ModuleCategory.MISC);
         add("Notifications", "Show client notifications", ModuleCategory.MISC);
 
-        add("Menu Animation", "Animate the ClickGUI panels", ModuleCategory.SETTINGS);
+        add("Menu Animation", "Planned: ClickGUI panel animation (not implemented)", ModuleCategory.SETTINGS);
         add("Compact Mode", "Use a more compact module list", ModuleCategory.SETTINGS);
     }
 
