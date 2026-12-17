@@ -18,3 +18,5 @@ This repository is an early development scaffold. The ClickGUI, module registry,
 Do not treat this development build as a finished 1.0.0 release.
 
 CI uses the current Gradle setup action and Gradle 9.2.
+
+Build runner pins Gradle 9.2.1 to match the Loom 1.14 minimum.
