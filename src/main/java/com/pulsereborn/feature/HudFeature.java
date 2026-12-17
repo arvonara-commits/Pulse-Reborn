@@ -34,7 +34,7 @@ public final class HudFeature {
         if (client == null || client.player == null || client.options.hideGui) return;
 
         drawText(client, g, "Watermark", "Pulse Reborn 0.4.0", PURPLE, true);
-        if (enabled("Quick Marker Display") && QuickMarkerFeature.isActive()) {
+        if (enabled("Friends HUD")) {\n            String friendsText = FriendManager.onlineSummary(client);\n            if (!friendsText.isEmpty()) drawText(client, g, "Friends HUD", friendsText, 0xFF79DFA5, false);\n        }\n        if (enabled("Waypoint HUD")) {\n            String waypointText = MarkerManager.nearestText(client);\n            if (!waypointText.isEmpty()) drawText(client, g, "Waypoint HUD", waypointText, PURPLE, false);\n        }\n        if (enabled("Quick Marker Display") && QuickMarkerFeature.isActive()) {
             String markerText = QuickMarkerFeature.displayText(client);
             int markerX = 8;
             int markerY = g.guiHeight() - 24;
