@@ -21,14 +21,17 @@ public final class NotificationFeature {
     }
 
     public static void render(Minecraft client, GuiGraphics graphics) {
+        render(client, graphics, graphics.guiWidth() - 8, 24);
+    }
+
+    public static void render(Minecraft client, GuiGraphics graphics, int right, int startY) {
         long now = System.currentTimeMillis();
         Iterator<Entry> iterator = ENTRIES.iterator();
         while (iterator.hasNext()) {
             if (now - iterator.next().createdAt() >= LIFETIME_MS) iterator.remove();
         }
 
-        int right = graphics.guiWidth() - 8;
-        int y = 24;
+        int y = startY;
         for (Entry entry : ENTRIES) {
             long age = now - entry.createdAt();
             float enter = Math.min(1.0F, age / (float) ENTER_MS);
