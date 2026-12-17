@@ -31,7 +31,7 @@ public final class ModuleManager {
         add("Direction", "Display the direction you are facing", ModuleCategory.HUD);
         add("Totem Counter", "Count totems in inventory and offhand", ModuleCategory.HUD);
         add("Health", "Display current health and absorption", ModuleCategory.HUD);
-        add("Health", "Display current health and absorption", ModuleCategory.HUD);
+        add("Food Level", "Display hunger and saturation", ModuleCategory.HUD);
         add("Ping", "Display server connection latency", ModuleCategory.HUD);
         add("Armor Status", "Display remaining durability of equipped armor", ModuleCategory.HUD);
 
