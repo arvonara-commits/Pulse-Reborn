@@ -36,6 +36,8 @@ public final class ConfigManager {
             for (ModuleEntry module : ModuleManager.all()) {
                 String value = properties.getProperty("module." + module.name());
                 if (value != null) module.setEnabled(Boolean.parseBoolean(value));
+                String keybind = properties.getProperty("keybind." + module.name());
+                if (keybind != null) module.setKeybind(parseInt(keybind, -1));
                 if (module.category() == com.pulsereborn.module.ModuleCategory.HUD) {
                     HudLayout.loadPosition(module.name(),
                             parseInt(properties.getProperty("hud." + module.name() + ".x"), HudLayout.x(module.name())),
@@ -64,6 +66,7 @@ public final class ConfigManager {
         Properties properties = new Properties();
         for (ModuleEntry module : ModuleManager.all()) {
             properties.setProperty("module." + module.name(), Boolean.toString(module.enabled()));
+            properties.setProperty("keybind." + module.name(), Integer.toString(module.keybind()));
         }
         properties.setProperty("friends.list", FriendManager.serialize());
         properties.setProperty("markers.list", MarkerManager.serialize());
