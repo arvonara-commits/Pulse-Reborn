@@ -8,7 +8,7 @@ public final class ModuleManager {
     static {
         add("Fog", "Planned: fog display option (not implemented)", ModuleCategory.VISUALS);
         add("World Color", "Planned: world color effect (not implemented)", ModuleCategory.VISUALS);
-        add("FullBright", "Brighter client-side world view", ModuleCategory.VISUALS);
+        add("FullBright", "Increase client-side gamma and restore the previous setting", ModuleCategory.VISUALS);
         add("Custom Sky", "Planned: sky customization (not implemented)", ModuleCategory.VISUALS);
         add("China Hat", "Planned: player cosmetic (not implemented)", ModuleCategory.VISUALS);
         add("Target Spheres", "Planned: target effect (not implemented)", ModuleCategory.VISUALS);
