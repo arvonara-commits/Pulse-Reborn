@@ -47,7 +47,7 @@ public final class NotificationFeature {
             int animatedRight = right + slide;
             graphics.fill(animatedLeft, y, animatedRight, y + 22, withAlpha(0x00161420, alpha));
             graphics.fill(animatedLeft, y, animatedLeft + 3, y + 22,
-                    withAlpha(entry.enabled() ? 0x00B36BFF : 0x008A8495, alpha));
+                    withAlpha(accent, alpha));
             graphics.drawString(client.font, message, animatedLeft + 9, y + 5,
                     withAlpha(0x00F4F0FA, alpha), true);
             int progressWidth = Math.max(0, Math.round((textWidth + 24) * (1.0F - age / (float) LIFETIME_MS)));
