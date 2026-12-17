@@ -27,6 +27,7 @@ public final class FriendsMarkersScreen extends Screen {
     private int selectedMarker = -1;
     private String renameBuffer = "";
     private boolean renameEditing;
+    private boolean renameRejected;
 
     private record Row(String label, String detail, UUID friendId, int markerIndex, boolean online) {}
 
@@ -105,7 +106,9 @@ public final class FriendsMarkersScreen extends Screen {
         g.disableScissor();
         if (rows.isEmpty()) g.drawString(font, "No saved friends or waypoints yet.", x + 24, listTop() + 12, MUTED, false);
         g.drawString(font, "Selected name: " + (renameBuffer.isEmpty() ? "(click a waypoint)" : renameBuffer),
-                x + 15, y + 299, TEXT, false);
+                x + 15, y + 299, renameRejected ? 0xFFFF7777 : TEXT, false);
+        if (renameRejected) g.drawString(font, "Name is empty or already used. Edit and try again.",
+                x + 15, y + 286, 0xFFFF7777, false);
         g.drawString(font, "Type to rename • Enter save • Delete remove • F6/F7 friends • M/N waypoints",
                 x + 15, y + 314, MUTED, false);
         super.render(g, mouseX, mouseY, delta);
@@ -125,10 +128,12 @@ public final class FriendsMarkersScreen extends Screen {
                 selectedMarker = -1;
                 renameBuffer = "";
                 renameEditing = false;
+                renameRejected = false;
             } else {
                 selectedMarker = row.markerIndex();
                 renameBuffer = MarkerManager.all().get(selectedMarker).name();
                 renameEditing = false;
+                renameRejected = false;
             }
             return true;
         }
@@ -146,6 +151,7 @@ public final class FriendsMarkersScreen extends Screen {
                 renameEditing = true;
             }
             if (renameBuffer.length() < 24) renameBuffer += Character.toString(codePoint);
+            renameRejected = false;
             return true;
         }
         return super.charTyped(event);
@@ -157,6 +163,7 @@ public final class FriendsMarkersScreen extends Screen {
         if (selectedMarker >= 0) {
             if (keyCode == 259) {
                 renameEditing = true;
+                renameRejected = false;
                 if (!renameBuffer.isEmpty()) renameBuffer = renameBuffer.substring(0, renameBuffer.length() - 1);
                 return true;
             }
@@ -166,6 +173,9 @@ public final class FriendsMarkersScreen extends Screen {
                     selectedMarker = -1;
                     renameBuffer = "";
                     renameEditing = false;
+                    renameRejected = false;
+                } else {
+                    renameRejected = true;
                 }
                 return true;
             }
@@ -174,6 +184,7 @@ public final class FriendsMarkersScreen extends Screen {
                 selectedMarker = -1;
                 renameBuffer = "";
                 renameEditing = false;
+                renameRejected = false;
                 return true;
             }
         }
