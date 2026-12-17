@@ -7,6 +7,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 
@@ -24,6 +27,8 @@ public final class ClickGuiScreen extends Screen {
     private ModuleCategory selected = ModuleCategory.VISUALS;
     private int scroll;
     private boolean enabledOnly;
+    private String searchQuery = "";
+    private boolean searchFocused;
 
     public ClickGuiScreen() {
         super(Component.literal("Pulse Reborn"));
@@ -34,13 +39,18 @@ public final class ClickGuiScreen extends Screen {
     private int left() { return (width - panelWidth()) / 2; }
     private int top() { return (height - panelHeight()) / 2; }
     private int sidebarWidth() { return Math.min(150, panelWidth() / 3); }
-    private int listTop() { return top() + 94; }
+    private int listTop() { return top() + 104; }
     private int listBottom() { return top() + panelHeight() - 42; }
     private int rowHeight() { return isEnabled("Compact Mode") ? 32 : 43; }
 
     private List<ModuleEntry> visibleModules() {
+        String query = searchQuery.trim().toLowerCase(java.util.Locale.ROOT);
         return ModuleManager.byCategory(selected).stream()
-                .filter(module -> !enabledOnly || module.enabled()).toList();
+                .filter(module -> !enabledOnly || module.enabled())
+                .filter(module -> query.isEmpty()
+                        || module.name().toLowerCase(java.util.Locale.ROOT).contains(query)
+                        || module.description().toLowerCase(java.util.Locale.ROOT).contains(query))
+                .toList();
     }
 
     private static boolean isEnabled(String name) {
@@ -89,6 +99,15 @@ public final class ClickGuiScreen extends Screen {
         g.drawString(font, filterLabel, filterX + 6, y + 57, enabledOnly ? TEXT : MUTED, false);
         g.fill(contentX, y + 77, contentRight, y + 79, 0xFF383342);
         g.fill(contentX, y + 77, contentX + 58, y + 79, PURPLE);
+        g.fill(contentX, y + 83, contentRight, y + 99, 0xFF24212E);
+        g.fill(contentX, y + 83, contentRight, y + 84, searchFocused ? PURPLE : 0xFF494451);
+        String searchLabel = searchQuery.isEmpty() ? "Search modules..." : searchQuery;
+        int searchColor = searchQuery.isEmpty() ? MUTED : TEXT;
+        g.drawString(font, searchLabel, contentX + 6, y + 87, searchColor, false);
+        if (searchFocused) {
+            int caretX = contentX + 6 + font.width(searchQuery);
+            g.fill(caretX, y + 86, caretX + 1, y + 97, PURPLE);
+        }
 
         List<ModuleEntry> modules = visibleModules();
         int row = rowHeight();
@@ -161,6 +180,11 @@ public final class ClickGuiScreen extends Screen {
 
         int contentX = x + side + 17;
         int contentRight = x + panelWidth() - 17;
+        if (mouseX >= contentX && mouseX <= contentRight && mouseY >= y + 83 && mouseY <= y + 99) {
+            searchFocused = true;
+            return true;
+        }
+        searchFocused = false;
         String filterLabel = enabledOnly ? "Enabled: ON" : "Enabled: OFF";
         int filterWidth = font.width(filterLabel) + 12;
         int filterX = contentRight - filterWidth;
@@ -190,6 +214,33 @@ public final class ClickGuiScreen extends Screen {
         int maxScroll = Math.max(0, contentHeight - visibleHeight);
         scroll = Math.max(0, Math.min(maxScroll, scroll - (int) (verticalAmount * rowHeight())));
         return true;
+    }
+
+    @Override
+    public boolean charTyped(CharacterEvent event) {
+        if (!searchFocused) return super.charTyped(event);
+        int codePoint = event.codepoint();
+        if (Character.isISOControl(codePoint) || searchQuery.length() >= 48) return true;
+        searchQuery += new String(Character.toChars(codePoint));
+        scroll = 0;
+        return true;
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        if (searchFocused && event.key() == GLFW.GLFW_KEY_BACKSPACE) {
+            if (!searchQuery.isEmpty()) {
+                int end = searchQuery.offsetByCodePoints(searchQuery.length(), -1);
+                searchQuery = searchQuery.substring(0, end);
+                scroll = 0;
+            }
+            return true;
+        }
+        if (searchFocused && event.key() == GLFW.GLFW_KEY_ESCAPE) {
+            searchFocused = false;
+            return true;
+        }
+        return super.keyPressed(event);
     }
 
     @Override
