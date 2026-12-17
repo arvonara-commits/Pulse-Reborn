@@ -30,6 +30,7 @@ public final class PulseRebornClient implements ClientModInitializer {
     private boolean removeWaypointWasPressed;
     private boolean managerWasPressed;
     private boolean copyCoordinatesWasPressed;
+    private final java.util.Map<Integer, Boolean> keybindStates = new java.util.HashMap<>();
 
     @Override
     public void onInitializeClient() {
@@ -46,6 +47,14 @@ public final class PulseRebornClient implements ClientModInitializer {
             }
 
             if (client.getWindow() == null) return;
+            for (com.pulsereborn.module.ModuleEntry module : ModuleManager.all()) {
+                int key = module.keybind();
+                if (key < 0) continue;
+                boolean down = GLFW.glfwGetKey(client.getWindow().handle(), key) == GLFW.GLFW_PRESS;
+                boolean wasDown = keybindStates.getOrDefault(key, false);
+                if (down && !wasDown && client.screen == null) module.toggle();
+                keybindStates.put(key, down);
+            }
             boolean zoomHeld = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_C) == GLFW.GLFW_PRESS;
             ZoomFeature.update(isEnabled("Zoom") && zoomHeld && client.screen == null);
 
