@@ -10,6 +10,7 @@ import com.pulsereborn.feature.QuickMarkerFeature;
 import com.pulsereborn.feature.FriendManager;
 import com.pulsereborn.feature.MarkerManager;
 import com.pulsereborn.feature.ZoomFeature;
+import com.pulsereborn.feature.ViewBobbingFeature;
 import com.pulsereborn.module.ModuleManager;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.api.ClientModInitializer;
@@ -34,7 +35,7 @@ public final class PulseRebornClient implements ClientModInitializer {
     public void onInitializeClient() {
         HudFeature.register();
         ConfigManager.load();
-        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> { FullBrightFeature.restore(); ZoomFeature.restore(); });
+        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> { FullBrightFeature.restore(); ZoomFeature.restore(); ViewBobbingFeature.restore(); });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player != null && isEnabled("Toggle Sprint")) {
                 boolean movingForward = client.options.keyUp.isDown();
