@@ -44,8 +44,9 @@ public final class HudFeature {
         }
         if (enabled("Quick Marker Display") && QuickMarkerFeature.isActive()) {
             String markerText = QuickMarkerFeature.displayText(client);
-            int markerX = 8;
-            int markerY = g.guiHeight() - 24;
+            int markerX = HudLayout.x("Quick Marker Display");
+            int markerY = HudLayout.hasCustomY("Quick Marker Display")
+                    ? HudLayout.y("Quick Marker Display") : g.guiHeight() - 24;
             g.fill(markerX - 4, markerY - 3, markerX + client.font.width(markerText) + 5, markerY + 12, PANEL);
             g.fill(markerX - 4, markerY - 3, markerX - 2, markerY + 12, PURPLE);
             g.drawString(client.font, markerText, markerX, markerY, TEXT, true);
