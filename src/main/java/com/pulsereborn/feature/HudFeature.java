@@ -73,7 +73,7 @@ public final class HudFeature {
         }
 
         if (enabled("Array List")) {
-            int right = HudLayout.x("Array List") == 7 ? g.guiWidth() - 7 : HudLayout.x("Array List");
+            int right = HudLayout.hasCustomX("Array List") ? HudLayout.x("Array List") : g.guiWidth() - 7;
             int y = HudLayout.y("Array List");
             for (ModuleEntry module : ModuleManager.all()) {
                 if (module.enabled()
@@ -88,7 +88,8 @@ public final class HudFeature {
             }
         }
         if (enabled("Notifications")) {
-            NotificationFeature.render(client, g, HudLayout.x("Notifications"), HudLayout.y("Notifications"));
+            int notificationRight = HudLayout.hasCustomX("Notifications") ? HudLayout.x("Notifications") : g.guiWidth() - 8;
+            NotificationFeature.render(client, g, notificationRight, HudLayout.y("Notifications"));
         }
     }
 
