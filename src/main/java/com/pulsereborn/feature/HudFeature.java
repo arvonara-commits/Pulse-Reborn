@@ -56,6 +56,15 @@ public final class HudFeature {
             drawText(client, g, "Totem Counter", "Totems: " + totems, TEXT, false);
         }
 
+        if (enabled("Health")) {
+            float health = client.player.getHealth();
+            float absorption = client.player.getAbsorptionAmount();
+            String value = String.format(java.util.Locale.ROOT, "Health: %.1f", health);
+            if (absorption > 0.0F) value += String.format(java.util.Locale.ROOT, "  +%.1f", absorption);
+            int healthColor = health <= 6.0F ? 0xFFFF5555 : health <= 10.0F ? 0xFFFFC45C : TEXT;
+            drawText(client, g, "Health", value, healthColor, false);
+        }
+
         if (enabled("Ping") && client.getConnection() != null) {
             var info = client.getConnection().getPlayerInfo(client.player.getUUID());
             if (info != null) drawText(client, g, "Ping", "Ping: " + info.getLatency() + " ms", TEXT, false);
