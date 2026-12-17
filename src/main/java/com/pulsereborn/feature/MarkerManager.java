@@ -83,10 +83,12 @@ public final class MarkerManager {
                 double x = Double.parseDouble(parts[2]);
                 double y = Double.parseDouble(parts[3]);
                 double z = Double.parseDouble(parts[4]);
+                String normalizedName = name.toLowerCase(java.util.Locale.ROOT);
+                boolean duplicate = parsed.stream().anyMatch(marker ->
+                        marker.name().toLowerCase(java.util.Locale.ROOT).equals(normalizedName));
                 if (!name.isEmpty() && !dimension.isEmpty()
                         && Double.isFinite(x) && Double.isFinite(y) && Double.isFinite(z)
-                        && parsed.size() < 20
-                        && parsed.stream().noneMatch(marker -> marker.name().equalsIgnoreCase(name))) {
+                        && parsed.size() < 20 && !duplicate) {
                     parsed.add(new Marker(name, dimension, x, y, z));
                 }
             } catch (IllegalArgumentException ignored) { }
