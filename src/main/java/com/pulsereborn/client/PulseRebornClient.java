@@ -49,7 +49,7 @@ public final class PulseRebornClient implements ClientModInitializer {
             ZoomFeature.update(isEnabled("Zoom") && zoomHeld && client.screen == null);
 
             boolean copyCoordinatesPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_B) == GLFW.GLFW_PRESS;
-            if (copyCoordinatesPressed && !copyCoordinatesWasPressed && client.screen == null && client.player != null) {
+            if (isEnabled("Copy Coordinates") && copyCoordinatesPressed && !copyCoordinatesWasPressed && client.screen == null && client.player != null) {
                 String coordinates = String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f",
                         client.player.getX(), client.player.getY(), client.player.getZ());
                 client.keyboardHandler.setClipboard(coordinates);
