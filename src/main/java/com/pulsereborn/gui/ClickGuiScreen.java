@@ -23,6 +23,7 @@ public final class ClickGuiScreen extends Screen {
 
     private ModuleCategory selected = ModuleCategory.VISUALS;
     private int scroll;
+    private boolean enabledOnly;
 
     public ClickGuiScreen() {
         super(Component.literal("Pulse Reborn"));
@@ -36,6 +37,11 @@ public final class ClickGuiScreen extends Screen {
     private int listTop() { return top() + 94; }
     private int listBottom() { return top() + panelHeight() - 42; }
     private int rowHeight() { return isEnabled("Compact Mode") ? 32 : 43; }
+
+    private List<ModuleEntry> visibleModules() {
+        return ModuleManager.byCategory(selected).stream()
+                .filter(module -> !enabledOnly || module.enabled()).toList();
+    }
 
     private static boolean isEnabled(String name) {
         return ModuleManager.all().stream().anyMatch(module -> module.name().equals(name) && module.enabled());
@@ -73,10 +79,15 @@ public final class ClickGuiScreen extends Screen {
         int contentX = x + side + 17;
         int contentRight = x + w - 17;
         g.drawString(font, selected.title(), contentX, y + 59, TEXT, false);
+        String filterLabel = enabledOnly ? "Enabled: ON" : "Enabled: OFF";
+        int filterWidth = font.width(filterLabel) + 12;
+        int filterX = contentRight - filterWidth;
+        g.fill(filterX, y + 51, contentRight, y + 71, enabledOnly ? PURPLE_DARK : ROW);
+        g.drawString(font, filterLabel, filterX + 6, y + 57, enabledOnly ? TEXT : MUTED, false);
         g.fill(contentX, y + 77, contentRight, y + 79, 0xFF383342);
         g.fill(contentX, y + 77, contentX + 58, y + 79, PURPLE);
 
-        List<ModuleEntry> modules = ModuleManager.byCategory(selected);
+        List<ModuleEntry> modules = visibleModules();
         int row = rowHeight();
         g.enableScissor(contentX, listTop(), contentRight, listBottom());
         for (int i = 0; i < modules.size(); i++) {
@@ -141,6 +152,14 @@ public final class ClickGuiScreen extends Screen {
 
         int contentX = x + side + 17;
         int contentRight = x + panelWidth() - 17;
+        String filterLabel = enabledOnly ? "Enabled: ON" : "Enabled: OFF";
+        int filterWidth = font.width(filterLabel) + 12;
+        int filterX = contentRight - filterWidth;
+        if (mouseX >= filterX && mouseX <= contentRight && mouseY >= y + 51 && mouseY <= y + 71) {
+            enabledOnly = !enabledOnly;
+            scroll = 0;
+            return true;
+        }
         if (mouseX >= contentX && mouseX <= contentRight
                 && mouseY >= listTop() && mouseY <= listBottom()) {
             int index = (int) ((mouseY - listTop() + scroll) / rowHeight());
@@ -158,7 +177,7 @@ public final class ClickGuiScreen extends Screen {
         if (mouseX < left() + sidebarWidth() || mouseX > left() + panelWidth() - 10
                 || mouseY < listTop() || mouseY > listBottom()) return false;
         int visibleHeight = Math.max(0, listBottom() - listTop());
-        int contentHeight = ModuleManager.byCategory(selected).size() * rowHeight();
+        int contentHeight = visibleModules().size() * rowHeight();
         int maxScroll = Math.max(0, contentHeight - visibleHeight);
         scroll = Math.max(0, Math.min(maxScroll, scroll - (int) (verticalAmount * rowHeight())));
         return true;
