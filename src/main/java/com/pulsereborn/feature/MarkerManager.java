@@ -83,7 +83,13 @@ public final class MarkerManager {
             if (distance < best) { best = distance; nearest = marker; }
         }
         if (nearest == null) return "";
-        return String.format(java.util.Locale.ROOT, "%s: %dm (%.0f %.0f %.0f)",
-                nearest.name(), Math.round(best), nearest.x(), nearest.y(), nearest.z());
+        double dx = nearest.x() - client.player.getX();
+        double dz = nearest.z() - client.player.getZ();
+        double bearing = Math.toDegrees(Math.atan2(-dx, dz));
+        String[] directions = {"S", "SW", "W", "NW", "N", "NE", "E", "SE"};
+        int directionIndex = Math.floorMod((int) Math.round(bearing / 45.0), 8);
+        return String.format(java.util.Locale.ROOT, "%s: %dm %s (%.0f %.0f %.0f)",
+                nearest.name(), Math.round(best), directions[directionIndex],
+                nearest.x(), nearest.y(), nearest.z());
     }
 }
