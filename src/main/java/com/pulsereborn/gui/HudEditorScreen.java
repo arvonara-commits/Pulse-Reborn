@@ -60,7 +60,7 @@ public final class HudEditorScreen extends Screen {
 
         for (ModuleEntry module : widgets) {
             int anchorX = HudLayout.x(module.name());
-            int wy = HudLayout.y(module.name());
+            int wy = previewY(module.name());
             String preview = module.name();
             boolean rightAnchored = isRightAnchored(module.name());
             int wx = rightAnchored && !HudLayout.hasCustomX(module.name()) ? width - 7 : anchorX;
@@ -155,6 +155,11 @@ public final class HudEditorScreen extends Screen {
             return true;
         }
         return super.mouseReleased(click);
+    }
+
+    private int previewY(String name) {
+        if ("Quick Marker Display".equals(name) && !HudLayout.hasCustomY(name)) return height - 24;
+        return HudLayout.y(name);
     }
 
     private static boolean isRightAnchored(String name) {
