@@ -56,6 +56,13 @@ public final class HudFeature {
             String clock = "Time: " + LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
             graphics.drawString(client.font, clock, x, y, TEXT, true);
         }
+        if (enabled("Ping") && client.getConnection() != null) {
+            var playerInfo = client.getConnection().getPlayerInfo(client.player.getUUID());
+            if (playerInfo != null) {
+                String ping = "Ping: " + playerInfo.getLatency() + " ms";
+                graphics.drawString(client.font, ping, x, y, TEXT, true);
+            }
+        }
         if (enabled("Array List")) {
             List<String> active = new ArrayList<>();
             for (ModuleEntry module : ModuleManager.all()) {
