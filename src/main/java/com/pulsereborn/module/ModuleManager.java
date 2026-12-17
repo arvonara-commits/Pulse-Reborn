@@ -13,7 +13,7 @@ public final class ModuleManager {
         add("Custom Sky", "Planned: sky customization (not implemented)", ModuleCategory.VISUALS);
         add("China Hat", "Planned: player cosmetic (not implemented)", ModuleCategory.VISUALS);
         add("Target Spheres", "Planned: target effect (not implemented)", ModuleCategory.VISUALS);
-        add("Target HUD", "Planned: target info (not implemented)", ModuleCategory.VISUALS);
+        add("Target HUD", "Show the targeted living entity health and distance", ModuleCategory.VISUALS);
         add("Trails", "Planned: movement trails (not implemented)", ModuleCategory.VISUALS);
         add("Particles", "Planned: particle controls (not implemented)", ModuleCategory.VISUALS);
         add("HitParticles", "Planned: hit effects (not implemented)", ModuleCategory.VISUALS);
