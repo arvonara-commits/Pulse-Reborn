@@ -59,6 +59,19 @@ public final class HudFeature {
             drawText(client, g, "Day Counter", "Day: " + day, TEXT, false);
         }
 
+        if (enabled("Dimension") && client.level != null) {
+            String dimension = client.level.dimension().location().toString();
+            int separator = dimension.indexOf(':');
+            if (separator >= 0) dimension = dimension.substring(separator + 1);
+            drawText(client, g, "Dimension", "Dimension: " + dimension, TEXT, false);
+        }
+
+        if (enabled("Light Level") && client.level != null) {
+            int light = client.level.getMaxLocalRawBrightness(client.player.blockPosition());
+            int lightColor = light <= 7 ? 0xFFFFC45C : TEXT;
+            drawText(client, g, "Light Level", "Light: " + light + "/15", lightColor, false);
+        }
+
         if (enabled("Chunk Coordinates")) {
             int chunkX = client.player.blockPosition().getX() >> 4;
             int chunkZ = client.player.blockPosition().getZ() >> 4;
