@@ -31,6 +31,15 @@ public final class MarkerManager {
         MARKERS.remove(index);
         return true;
     }
+    public static boolean rename(int index, String name) {
+        if (index < 0 || index >= MARKERS.size() || name == null) return false;
+        String clean = name.trim();
+        if (clean.isEmpty()) return false;
+        if (clean.length() > 24) clean = clean.substring(0, 24);
+        Marker old = MARKERS.get(index);
+        MARKERS.set(index, new Marker(clean, old.dimension(), old.x(), old.y(), old.z()));
+        return true;
+    }
 
     public static String serialize() {
         StringBuilder out = new StringBuilder();
