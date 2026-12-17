@@ -21,10 +21,14 @@ public final class NotificationFeature {
     }
 
     public static void render(Minecraft client, GuiGraphics graphics) {
-        render(client, graphics, graphics.guiWidth() - 8, 24);
+        render(client, graphics, graphics.guiWidth() - 8, 24, true);
     }
 
     public static void render(Minecraft client, GuiGraphics graphics, int right, int startY) {
+        render(client, graphics, right, startY, true);
+    }
+
+    public static void render(Minecraft client, GuiGraphics graphics, int right, int startY, boolean backgrounds) {
         long now = System.currentTimeMillis();
         Iterator<Entry> iterator = ENTRIES.iterator();
         while (iterator.hasNext()) {
@@ -46,7 +50,7 @@ public final class NotificationFeature {
             int animatedLeft = left + slide;
             int animatedRight = right + slide;
             int accent = entry.enabled() ? HudLayout.color("Notifications", 0xFFB36BFF) : 0xFF8A8495;
-            graphics.fill(animatedLeft, y, animatedRight, y + 22, withAlpha(0x00161420, alpha));
+            if (backgrounds) graphics.fill(animatedLeft, y, animatedRight, y + 22, withAlpha(0xA9161420, alpha));
             graphics.fill(animatedLeft, y, animatedLeft + 3, y + 22,
                     withAlpha(accent, alpha));
             graphics.drawString(client.font, message, animatedLeft + 9, y + 5,
