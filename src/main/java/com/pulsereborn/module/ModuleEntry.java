@@ -5,6 +5,7 @@ public final class ModuleEntry {
     private final String description;
     private final ModuleCategory category;
     private boolean enabled;
+    private int keybind = -1;
 
     public ModuleEntry(String name, String description, ModuleCategory category) {
         this.name = name;
@@ -16,6 +17,12 @@ public final class ModuleEntry {
     public String description() { return description; }
     public ModuleCategory category() { return category; }
     public boolean enabled() { return enabled; }
+    public int keybind() { return keybind; }
+    public void setKeybind(int value) {
+        if (keybind == value) return;
+        keybind = value < 0 ? -1 : value;
+        com.pulsereborn.config.ConfigManager.save();
+    }
     public void toggle() {
         setEnabled(!enabled);
     }
