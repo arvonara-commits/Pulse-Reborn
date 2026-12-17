@@ -21,7 +21,7 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 - F6: add the player currently targeted by your crosshair to Friends
 - F7: remove the targeted player from Friends
 - N: delete the most recently saved permanent waypoint
-- HUD editor, left-drag a preview: move that widget
+- HUD editor, left-drag a preview: move that widget (the quick marker preview starts at its bottom-left HUD location)
 - HUD editor, right-click a preview: cycle its accent color
 - HUD editor, click “Reset positions”: restore automatic widget placement
 - HUD category, enable “HUD Backgrounds”: show subtle panels behind HUD widgets
