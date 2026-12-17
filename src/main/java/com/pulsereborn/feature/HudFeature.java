@@ -53,6 +53,18 @@ public final class HudFeature {
             if (enabled("HUD Bars")) drawBar(g, "Target HUD", HudLayout.x("Target HUD"),
                     HudLayout.y("Target HUD") + 11, target.getHealth() / Math.max(1.0F, target.getMaxHealth()), targetColor);
         }
+        if (enabled("Keystrokes")) {
+            int keyX = HudLayout.x("Keystrokes");
+            int keyY = HudLayout.y("Keystrokes");
+            int accent = HudLayout.color("Keystrokes", PURPLE);
+            drawKey(g, client, "W", keyX + 20, keyY, client.options.keyUp.isDown(), accent);
+            drawKey(g, client, "A", keyX, keyY + 19, client.options.keyLeft.isDown(), accent);
+            drawKey(g, client, "S", keyX + 20, keyY + 19, client.options.keyDown.isDown(), accent);
+            drawKey(g, client, "D", keyX + 40, keyY + 19, client.options.keyRight.isDown(), accent);
+            drawKey(g, client, "SHIFT", keyX, keyY + 38, client.options.keyShift.isDown(), accent, 38);
+            drawKey(g, client, "SPACE", keyX + 40, keyY + 38, client.options.keyJump.isDown(), accent, 38);
+        }
+
         if (enabled("Quick Marker Display") && QuickMarkerFeature.isActive()) {
             String markerText = QuickMarkerFeature.displayText(client);
             int markerX = HudLayout.x("Quick Marker Display");
@@ -281,6 +293,20 @@ public final class HudFeature {
         }
     }
 
+    private static void drawKey(GuiGraphics g, Minecraft client, String label, int x, int y,
+                                boolean pressed, int accent) {
+        drawKey(g, client, label, x, y, pressed, accent, 18);
+    }
+
+    private static void drawKey(GuiGraphics g, Minecraft client, String label, int x, int y,
+                                boolean pressed, int accent, int width) {
+        int background = pressed ? accent : 0xCC161420;
+        int textColor = pressed ? 0xFF17121F : TEXT;
+        g.fill(x, y, x + width, y + 16, background);
+        g.fill(x, y, x + width, y + 1, pressed ? 0xFFFFFFFF : 0xFF51485D);
+        int textX = x + (width - client.font.width(label)) / 2;
+        g.drawString(client.font, label, textX, y + 4, textColor, false);
+    }
     private static void drawBar(GuiGraphics g, String module, int x, int y, float progress, int color) {
         int width = 72;
         float clamped = Math.max(0.0F, Math.min(1.0F, progress));
