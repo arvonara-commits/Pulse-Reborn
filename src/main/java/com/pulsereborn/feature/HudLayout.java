@@ -13,6 +13,8 @@ public final class HudLayout {
     private static int y = 7;
     private static final Map<String, Integer> POSITIONS_X = new HashMap<>();
     private static final Map<String, Integer> POSITIONS_Y = new HashMap<>();
+    private static final Map<String, Integer> COLORS = new HashMap<>();
+    private static final int[] PALETTE = {0xFFB36BFF, 0xFF6BCBFF, 0xFFFF79B0, 0xFF79DFA5, 0xFFFFC45C, 0xFFF4F0FA};
 
     private HudLayout() {}
 
@@ -29,6 +31,17 @@ public final class HudLayout {
             index++;
         }
         return y + index * 16;
+    }
+
+    public static int color(String name, int fallback) { return COLORS.getOrDefault(name, fallback); }
+    public static boolean hasCustomColor(String name) { return COLORS.containsKey(name); }
+    public static void setColor(String name, int color) { COLORS.put(name, color | 0xFF000000); }
+    public static void loadColor(String name, int color) { setColor(name, color); }
+    public static void cycleColor(String name) {
+        int current = COLORS.getOrDefault(name, PALETTE[0]);
+        int index = 0;
+        for (int i = 0; i < PALETTE.length; i++) if (PALETTE[i] == current) { index = i; break; }
+        COLORS.put(name, PALETTE[(index + 1) % PALETTE.length]);
     }
 
     public static void setPosition(int nextX, int nextY) {
