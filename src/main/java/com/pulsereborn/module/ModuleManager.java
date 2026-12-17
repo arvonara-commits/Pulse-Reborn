@@ -38,7 +38,7 @@ public final class ModuleManager {
         add("Item Overlay", "Planned: held-item overlay options (not implemented)", ModuleCategory.RENDER);
 
         add("Sound Settings", "Planned: client sound preferences (not implemented)", ModuleCategory.MISC);
-        add("Notifications", "Show client notifications", ModuleCategory.MISC);
+        add("Notifications", "Show animated client notifications", ModuleCategory.HUD);
 
         add("Menu Animation", "Planned: ClickGUI panel animation (not implemented)", ModuleCategory.SETTINGS);
         add("Compact Mode", "Use a more compact module list", ModuleCategory.SETTINGS);
