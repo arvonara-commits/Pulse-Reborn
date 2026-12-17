@@ -12,7 +12,7 @@ public final class AutoToolFeature {
 
     public static void tick(boolean enabled) {
         Minecraft client = Minecraft.getInstance();
-        if (!enabled || client.player == null || client.level == null
+        if (!enabled || client.player == null || client.level == null || client.screen != null
                 || client.hitResult == null || !client.options.keyAttack.isDown()
                 || !(client.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)) {
             restore(client);
@@ -26,7 +26,7 @@ public final class AutoToolFeature {
         }
 
         int selected = client.player.getInventory().selected;
-        if (originalSlot < 0) originalSlot = selected;
+        if (originalSlot < 0 || (lastAutoSlot >= 0 && selected != lastAutoSlot)) originalSlot = selected;
 
         int bestSlot = selected;
         float bestSpeed = client.player.getInventory().getItem(selected).getDestroySpeed(state);
