@@ -39,7 +39,7 @@ public final class HudFeature {
                         client.player.getX(), client.player.getY(), client.player.getZ()), TEXT, false);
         drawText(client, g, "Clock", "Time: " + LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")), TEXT, false);
         if (enabled("World Time") && client.level != null) {
-            long ticks = Math.floorMod(client.level.getDayTime(), 24000L);
+            long ticks = Math.floorMod(client.level.getDayTime() + 6000L, 24000L);
             int hours = (int) (ticks / 1000L);
             int minutes = (int) ((ticks % 1000L) * 60L / 1000L);
             drawText(client, g, "World Time",
@@ -76,6 +76,19 @@ public final class HudFeature {
             drawText(client, g, "Food Level",
                     String.format(java.util.Locale.ROOT, "Food: %d/20  Sat: %.1f", foodLevel, saturation),
                     foodColor, false);
+        }
+
+        if (enabled("Held Item")) {
+            var held = client.player.getMainHandItem();
+            if (!held.isEmpty()) {
+                String heldText = held.getHoverName().getString() + " x" + held.getCount();
+                if (held.isDamageableItem()) {
+                    int remaining = Math.max(0, held.getMaxDamage() - held.getDamageValue());
+                    int percent = Math.round(remaining * 100.0F / held.getMaxDamage());
+                    heldText += String.format(java.util.Locale.ROOT, " (%d%%)", percent);
+                }
+                drawText(client, g, "Held Item", heldText, TEXT, false);
+            }
         }
 
         if (enabled("Totem Counter")) {
