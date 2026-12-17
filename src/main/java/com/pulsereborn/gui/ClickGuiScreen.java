@@ -73,7 +73,10 @@ public final class ClickGuiScreen extends Screen {
                 g.fill(x + 9, cy - 5, x + side - 9, cy + 25, PURPLE_DARK);
                 g.fill(x + 9, cy - 5, x + 12, cy + 25, PURPLE);
             }
+            long activeCount = ModuleManager.byCategory(category).stream().filter(ModuleEntry::enabled).count();
+            String count = activeCount + "/" + ModuleManager.byCategory(category).size();
             g.drawString(font, category.title(), x + 22, cy + 5, active ? TEXT : MUTED, false);
+            g.drawString(font, count, x + side - 35 - font.width(count), cy + 5, active ? PURPLE : MUTED, false);
         }
 
         int contentX = x + side + 17;
@@ -169,7 +172,7 @@ public final class ClickGuiScreen extends Screen {
         if (mouseX >= contentX && mouseX <= contentRight
                 && mouseY >= listTop() && mouseY <= listBottom()) {
             int index = (int) ((mouseY - listTop() + scroll) / rowHeight());
-            List<ModuleEntry> modules = ModuleManager.byCategory(selected);
+            List<ModuleEntry> modules = visibleModules();
             if (index >= 0 && index < modules.size()) {
                 modules.get(index).toggle();
                 return true;
