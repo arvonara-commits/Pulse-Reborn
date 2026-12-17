@@ -29,6 +29,7 @@ public final class ModuleManager {
         add("FPS Counter", "Display frames per second", ModuleCategory.HUD);
         add("Clock", "Display local play-session clock", ModuleCategory.HUD);
         add("Direction", "Display the direction you are facing", ModuleCategory.HUD);
+        add("World Time", "Display the current in-game world time", ModuleCategory.HUD);
         add("Totem Counter", "Count totems in inventory and offhand", ModuleCategory.HUD);
         add("Health", "Display current health and absorption", ModuleCategory.HUD);
         add("Food Level", "Display hunger and saturation", ModuleCategory.HUD);
