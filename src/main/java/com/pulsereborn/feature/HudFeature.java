@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -70,6 +71,18 @@ public final class HudFeature {
             int light = client.level.getMaxLocalRawBrightness(client.player.blockPosition());
             int lightColor = light <= 7 ? 0xFFFFC45C : TEXT;
             drawText(client, g, "Light Level", "Light: " + light + "/15", lightColor, false);
+        }
+
+        if (enabled("Portal Coordinates") && client.level != null) {
+            double scale = client.level.dimension().equals(Level.OVERWORLD) ? 0.125D
+                    : client.level.dimension().equals(Level.NETHER) ? 8.0D : 0.0D;
+            if (scale > 0.0D) {
+                int portalX = (int) Math.floor(client.player.getX() * scale);
+                int portalZ = (int) Math.floor(client.player.getZ() * scale);
+                String destination = scale < 1.0D ? "Nether" : "Overworld";
+                drawText(client, g, "Portal Coordinates",
+                        destination + ": " + portalX + " / " + portalZ, TEXT, false);
+            }
         }
 
         if (enabled("Chunk Coordinates")) {
