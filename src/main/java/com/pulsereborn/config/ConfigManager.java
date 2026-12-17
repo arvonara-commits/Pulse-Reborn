@@ -46,6 +46,7 @@ public final class ConfigManager {
                     HudLayout.loadPosition(module.name(),
                             parseInt(properties.getProperty("hud." + module.name() + ".x"), HudLayout.x(module.name())),
                             parseInt(properties.getProperty("hud." + module.name() + ".y"), HudLayout.y(module.name())));
+                    HudLayout.loadScale(module.name(), parseInt(properties.getProperty("hud." + module.name() + ".scale"), 100));
                     String color = properties.getProperty("hud." + module.name() + ".color");
                     if (color != null) {
                         try { HudLayout.loadColor(module.name(), (int) Long.parseLong(color, 16)); }
@@ -82,6 +83,7 @@ public final class ConfigManager {
             properties.setProperty("hud." + module.name() + ".x", Integer.toString(HudLayout.x(module.name())));
             properties.setProperty("hud." + module.name() + ".y", Integer.toString(HudLayout.y(module.name())));
             if (HudLayout.hasCustomColor(module.name())) properties.setProperty("hud." + module.name() + ".color", Integer.toHexString(HudLayout.color(module.name(), 0xFFB36BFF)));
+            if (HudLayout.hasCustomScale(module.name())) properties.setProperty("hud." + module.name() + ".scale", Integer.toString(HudLayout.scale(module.name())));
         }
         try {
             Files.createDirectories(FILE.getParent());
