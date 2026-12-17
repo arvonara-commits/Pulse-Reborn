@@ -57,6 +57,7 @@ public final class ModuleManager {
         add("Notifications", "Show animated client notifications", ModuleCategory.HUD);
         add("HUD Backgrounds", "Show subtle panels behind HUD widgets", ModuleCategory.HUD);
         add("HUD Bars", "Show progress bars for health, hunger and experience", ModuleCategory.HUD);
+        add("Quick Marker Display", "Show temporary G-key marker with distance and countdown", ModuleCategory.HUD);
 
         add("Menu Animation", "Planned: ClickGUI panel animation (not implemented)", ModuleCategory.SETTINGS);
         add("Compact Mode", "Use a more compact module list", ModuleCategory.SETTINGS);
