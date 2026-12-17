@@ -27,6 +27,7 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 - Built-in controls (Right Shift, H, G, M, N, F6–F8, B and C) are reserved and cannot be assigned to modules
 - ClickGUI category labels show active-module counts; filtered module rows always toggle the correct entry
 - Enable Copy Coordinates in Misc and press B to copy your current XYZ coordinates
+- Enable Auto Tool in Misc to select the fastest tool in your hotbar while mining; the previous slot is restored when mining stops. Manual hotbar changes are respected.
 - B: copy current XYZ coordinates to the clipboard with an on-screen confirmation
 - M: save a permanent waypoint at your current position
 - F6: add the player currently targeted by your crosshair to Friends
