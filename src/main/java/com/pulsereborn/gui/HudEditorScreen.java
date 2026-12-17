@@ -53,7 +53,7 @@ public final class HudEditorScreen extends Screen {
                     module.enabled() ? PURPLE : MUTED, false);
         }
 
-        g.drawString(font, "Drag any preview to move it", x + 14, y + 278, MUTED, false);
+        g.drawString(font, "Left-drag: move  |  Right-click: color", x + 14, y + 278, MUTED, false);
         g.drawString(font, "H / Esc — close", x + 14, y + 289, MUTED, false);
 
         for (ModuleEntry module : widgets) {
