@@ -38,6 +38,14 @@ public final class HudFeature {
                 String.format(java.util.Locale.ROOT, "XYZ: %.1f / %.1f / %.1f",
                         client.player.getX(), client.player.getY(), client.player.getZ()), TEXT, false);
         drawText(client, g, "Clock", "Time: " + LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")), TEXT, false);
+        if (enabled("World Time") && client.level != null) {
+            long ticks = Math.floorMod(client.level.getDayTime(), 24000L);
+            int hours = (int) (ticks / 1000L);
+            int minutes = (int) ((ticks % 1000L) * 60L / 1000L);
+            drawText(client, g, "World Time",
+                    String.format(java.util.Locale.ROOT, "World Time: %02d:%02d", hours, minutes), TEXT, false);
+        }
+
         if (enabled("Direction")) {
             String[] directions = {"S", "SW", "W", "NW", "N", "NE", "E", "SE"};
             int directionIndex = Math.floorMod((int) Math.floor((client.player.getYRot() + 22.5F) / 45.0F), 8);
