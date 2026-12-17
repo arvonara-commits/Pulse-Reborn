@@ -10,10 +10,11 @@ import java.util.UUID;
 /** Persistent client-side friend list keyed by player UUID. */
 public final class FriendManager {
     private static final Map<UUID, String> FRIENDS = new LinkedHashMap<>();
+    private static final int MAX_FRIENDS = 100;
     private FriendManager() {}
 
     public static boolean add(Player player) {
-        if (player == null) return false;
+        if (player == null || FRIENDS.size() >= MAX_FRIENDS) return false;
         UUID id = player.getUUID();
         if (FRIENDS.containsKey(id)) return false;
         FRIENDS.put(id, player.getName().getString());
@@ -28,7 +29,7 @@ public final class FriendManager {
             if (split <= 0 || split == entry.length() - 1) continue;
             try {
                 FRIENDS.put(UUID.fromString(entry.substring(0, split)),
-                        entry.substring(split + 1).replace("%3B", ";").replace("%3D", "="));
+                        entry.substring(split + 1).replace("%3D", "=").replace("%3B", ";").replace("%25", "%"));
             } catch (IllegalArgumentException ignored) { }
         }
     }
@@ -37,7 +38,7 @@ public final class FriendManager {
         StringBuilder out = new StringBuilder();
         for (var entry : FRIENDS.entrySet()) {
             if (!out.isEmpty()) out.append(';');
-            String safeName = entry.getValue().replace(";", "%3B").replace("=", "%3D");
+            String safeName = entry.getValue().replace("%", "%25").replace(";", "%3B").replace("=", "%3D");
             out.append(entry.getKey()).append('=').append(safeName);
         }
         return out.toString();
