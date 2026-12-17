@@ -321,15 +321,15 @@ public final class HudFeature {
         int y = HudLayout.y(module);
         float scale = HudLayout.scale(module) / 100.0F;
         int accent = HudLayout.color(module, PURPLE);
-        g.pose().pushPose();
-        g.pose().translate(x, y, 0.0F);
-        g.pose().scale(scale, scale, 1.0F);
+        g.pose().pushMatrix();
+        g.pose().translate((float) x, (float) y);
+        g.pose().scale(scale, scale);
         if (panel || enabled("HUD Backgrounds")) {
             g.fill(-4, -3, client.font.width(value) + 5, 12, PANEL);
             g.fill(-4, -3, -2, 12, accent);
         }
         g.drawString(client.font, value, 0, 0, HudLayout.color(module, color), true);
-        g.pose().popPose();
+        g.pose().popMatrix();
     }
 
     private static boolean enabled(String name) {
