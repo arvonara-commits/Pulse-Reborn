@@ -21,7 +21,9 @@ public final class PulseRebornClient implements ClientModInitializer {
     private boolean hudEditorWasPressed;
     private boolean quickMarkerWasPressed;
     private boolean waypointWasPressed;
-    private boolean friendWasPressed;\n    private boolean removeFriendWasPressed;\n    private boolean removeWaypointWasPressed;
+    private boolean friendWasPressed;
+    private boolean removeFriendWasPressed;
+    private boolean removeWaypointWasPressed;
 
     @Override
     public void onInitializeClient() {
@@ -55,7 +57,19 @@ public final class PulseRebornClient implements ClientModInitializer {
             if (friendPressed && !friendWasPressed && client.screen == null && client.crosshairPickEntity instanceof Player target) {
                 if (FriendManager.add(target)) ConfigManager.save();
             }
-            friendWasPressed = friendPressed;\n\n            boolean removeFriendPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_F7) == GLFW.GLFW_PRESS;\n            if (removeFriendPressed && !removeFriendWasPressed && client.screen == null && client.crosshairPickEntity instanceof Player target) {\n                if (FriendManager.remove(target)) ConfigManager.save();\n            }\n            removeFriendWasPressed = removeFriendPressed;\n\n            boolean removeWaypointPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_N) == GLFW.GLFW_PRESS;\n            if (removeWaypointPressed && !removeWaypointWasPressed && client.screen == null) {\n                if (MarkerManager.removeLast()) ConfigManager.save();\n            }\n            removeWaypointWasPressed = removeWaypointPressed;
+            friendWasPressed = friendPressed;
+
+            boolean removeFriendPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_F7) == GLFW.GLFW_PRESS;
+            if (removeFriendPressed && !removeFriendWasPressed && client.screen == null && client.crosshairPickEntity instanceof Player target) {
+                if (FriendManager.remove(target)) ConfigManager.save();
+            }
+            removeFriendWasPressed = removeFriendPressed;
+
+            boolean removeWaypointPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_N) == GLFW.GLFW_PRESS;
+            if (removeWaypointPressed && !removeWaypointWasPressed && client.screen == null) {
+                if (MarkerManager.removeLast()) ConfigManager.save();
+            }
+            removeWaypointWasPressed = removeWaypointPressed;
             boolean pressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
             if (pressed && !wasPressed && client.screen == null) {
                 client.setScreen(new ClickGuiScreen());
