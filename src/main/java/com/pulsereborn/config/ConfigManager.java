@@ -2,6 +2,7 @@ package com.pulsereborn.config;
 
 import com.pulsereborn.module.ModuleEntry;
 import com.pulsereborn.module.ModuleManager;
+import com.pulsereborn.feature.HudLayout;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -23,6 +24,9 @@ public final class ConfigManager {
         loading = true;
         try (InputStream input = Files.newInputStream(FILE)) {
             properties.load(input);
+            HudLayout.loadPosition(
+                    parseInt(properties.getProperty("hud.x"), 7),
+                    parseInt(properties.getProperty("hud.y"), 7));
             for (ModuleEntry module : ModuleManager.all()) {
                 String value = properties.getProperty("module." + module.name());
                 if (value != null) module.setEnabled(Boolean.parseBoolean(value));
@@ -34,12 +38,19 @@ public final class ConfigManager {
         }
     }
 
+    private static int parseInt(String value, int fallback) {
+        try { return value == null ? fallback : Integer.parseInt(value); }
+        catch (NumberFormatException ignored) { return fallback; }
+    }
+
     public static void save() {
         if (loading) return;
         Properties properties = new Properties();
         for (ModuleEntry module : ModuleManager.all()) {
             properties.setProperty("module." + module.name(), Boolean.toString(module.enabled()));
         }
+        properties.setProperty("hud.x", Integer.toString(HudLayout.x()));
+        properties.setProperty("hud.y", Integer.toString(HudLayout.y()));
         try {
             Files.createDirectories(FILE.getParent());
             try (OutputStream output = Files.newOutputStream(FILE)) {
