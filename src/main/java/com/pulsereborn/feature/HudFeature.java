@@ -137,6 +137,41 @@ public final class HudFeature {
             }
         }
 
+        if (enabled("Offhand Item")) {
+            var offhandStack = client.player.getOffhandItem();
+            if (!offhandStack.isEmpty()) {
+                String offhandText = offhandStack.getHoverName().getString() + " x" + offhandStack.getCount();
+                if (offhandStack.isDamageableItem()) {
+                    int remaining = Math.max(0, offhandStack.getMaxDamage() - offhandStack.getDamageValue());
+                    int percent = Math.round(remaining * 100.0F / offhandStack.getMaxDamage());
+                    offhandText += String.format(java.util.Locale.ROOT, " (%d%%)", percent);
+                }
+                drawText(client, g, "Offhand Item", "Offhand: " + offhandText, TEXT, false);
+            }
+        }
+
+        if (enabled("Arrow Counter")) {
+            int arrows = 0;
+            var inventory = client.player.getInventory();
+            for (int slot = 0; slot < 36; slot++) {
+                var stack = inventory.getItem(slot);
+                if (stack.is(Items.ARROW) || stack.is(Items.SPECTRAL_ARROW) || stack.is(Items.TIPPED_ARROW)) {
+                    arrows += stack.getCount();
+                }
+            }
+            drawText(client, g, "Arrow Counter", "Arrows: " + arrows, TEXT, false);
+        }
+
+        if (enabled("Rocket Counter")) {
+            int rockets = 0;
+            var inventory = client.player.getInventory();
+            for (int slot = 0; slot < 36; slot++) {
+                var stack = inventory.getItem(slot);
+                if (stack.is(Items.FIREWORK_ROCKET)) rockets += stack.getCount();
+            }
+            drawText(client, g, "Rocket Counter", "Rockets: " + rockets, TEXT, false);
+        }
+
         if (enabled("Totem Counter")) {
             int totems = 0;
             var inventory = client.player.getInventory();
