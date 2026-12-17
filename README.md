@@ -8,7 +8,7 @@ GitHub Actions runs `gradle build` on pushes and pull requests. A successful bui
 
 ## Current project status
 
-The current development branch includes the Fabric client core, module registry, ClickGUI, persistent module configuration, independent HUD widget positions, HUD editor, animated module notifications, optional HUD background panels, compass direction and in-game world time displays, inventory totem counter, health and absorption display, food and saturation display, experience level and progress display, Toggle Sprint, FullBright, and Armor Status with per-piece durability bars. The Health widget shows current health and absorption, with a warning color at low health.
+The current development branch includes the Fabric client core, module registry, ClickGUI, persistent module configuration, independent HUD widget positions, HUD editor, animated module notifications, optional HUD background panels, compass direction, corrected in-game world time, and held item name/count/durability displays, inventory totem counter, health and absorption display, food and saturation display, experience level and progress display, Toggle Sprint, FullBright, and Armor Status with per-piece durability bars. The Health widget shows current health and absorption, with a warning color at low health.
 
 HUD widget colors can be changed from the HUD editor. Many Visuals and Combat modules are still planned and are not implemented; do not treat their presence in a category as a working feature. This is a development build, not a finished 1.0.0 release.
 
