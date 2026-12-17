@@ -24,7 +24,7 @@ public final class MarkerManager {
         if (markers != null) MARKERS.addAll(markers.subList(0, Math.min(20, markers.size())));
     }
 
-    public static List<Marker> all() { return List.copyOf(MARKERS); }
+    public static List<Marker> all() { return List.copyOf(MARKERS); }\n    public static boolean removeLast() { if (MARKERS.isEmpty()) return false; MARKERS.remove(MARKERS.size() - 1); return true; }
 
     public static String serialize() {
         StringBuilder out = new StringBuilder();
