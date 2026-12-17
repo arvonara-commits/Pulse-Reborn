@@ -34,7 +34,7 @@ public final class HudFeature {
         if (client == null || client.player == null || client.options.hideGui) return;
 
         drawText(client, g, "Watermark", "Pulse Reborn 0.4.0", PURPLE, true);
-        if (QuickMarkerFeature.isActive()) {
+        if (enabled("Quick Marker Display") && QuickMarkerFeature.isActive()) {
             String markerText = QuickMarkerFeature.displayText(client);
             int markerX = 8;
             int markerY = g.guiHeight() - 24;
