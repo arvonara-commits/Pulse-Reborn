@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.entity.EquipmentSlot;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -73,7 +74,11 @@ public final class HudFeature {
         if (enabled("Armor Status")) {
             int armorY = graphics.guiHeight() - 12;
             int slot = 0;
-            for (var stack : client.player.getInventory().armor) {
+            for (var stack : List.of(
+                    client.player.getItemBySlot(EquipmentSlot.HEAD),
+                    client.player.getItemBySlot(EquipmentSlot.CHEST),
+                    client.player.getItemBySlot(EquipmentSlot.LEGS),
+                    client.player.getItemBySlot(EquipmentSlot.FEET))) {
                 if (!stack.isEmpty() && stack.getMaxDamage() > 0) {
                     int remaining = Math.max(0, stack.getMaxDamage() - stack.getDamageValue());
                     int percent = Math.round(remaining * 100.0F / stack.getMaxDamage());
