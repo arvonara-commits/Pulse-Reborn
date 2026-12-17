@@ -21,6 +21,8 @@ public final class FriendsMarkersScreen extends Screen {
     private static final int TEXT = 0xFFF2EFF8;
     private static final int MUTED = 0xFFAAA4B7;
     private int scroll;
+    private int selectedMarker = -1;
+    private String renameBuffer = "";
 
     private record Row(String label, String detail, UUID friendId, int markerIndex) {}
 
@@ -62,15 +64,17 @@ public final class FriendsMarkersScreen extends Screen {
             int ry = listTop() + i * 42 - scroll;
             if (ry + 38 < listTop() || ry > listBottom()) continue;
             boolean hover = mouseX >= x + 12 && mouseX <= r - 12 && mouseY >= ry && mouseY <= ry + 38;
-            g.fill(x + 16, ry, r - 16, ry + 36, hover ? 0xFF30283D : ROW);
+            g.fill(x + 16, ry, r - 16, ry + 36, row.markerIndex() == selectedMarker ? 0xFF49305F : (hover ? 0xFF30283D : ROW));
             g.drawString(font, row.label(), x + 24, ry + 6, TEXT, false);
             g.drawString(font, row.detail(), x + 24, ry + 21, MUTED, false);
-            g.drawString(font, "×", r - 31, ry + 11, PURPLE, false);
+            g.drawString(font, row.friendId() != null ? "×" : (row.markerIndex() == selectedMarker ? ">" : "✎"), r - 31, ry + 11, PURPLE, false);
         }
         g.disableScissor();
         if (rows.isEmpty()) g.drawString(font, "No saved friends or waypoints yet.", x + 24, listTop() + 12, MUTED, false);
-        g.drawString(font, "F6 add friend  •  F7 remove targeted friend  •  M save waypoint  •  N remove last",
-                x + 15, y + 307, MUTED, false);
+        g.drawString(font, "Selected name: " + (renameBuffer.isEmpty() ? "(click a waypoint)" : renameBuffer),
+                x + 15, y + 299, TEXT, false);
+        g.drawString(font, "Type to rename • Enter save • Delete remove • F6/F7 friends • M/N waypoints",
+                x + 15, y + 314, MUTED, false);
         super.render(g, mouseX, mouseY, delta);
     }
 
@@ -83,13 +87,46 @@ public final class FriendsMarkersScreen extends Screen {
                 && click.y() >= listTop() && click.y() < listBottom()
                 && index >= 0 && index < rows.size()) {
             Row row = rows.get(index);
-            boolean changed = row.friendId() != null
-                    ? FriendManager.removeById(row.friendId())
-                    : MarkerManager.removeAt(row.markerIndex());
-            if (changed) ConfigManager.save();
+            if (row.friendId() != null) {
+                if (FriendManager.removeById(row.friendId())) ConfigManager.save();
+            } else {
+                selectedMarker = row.markerIndex();
+                renameBuffer = MarkerManager.all().get(selectedMarker).name();
+            }
             return true;
         }
         return super.mouseClicked(click, doubleClick);
+    }
+
+
+    @Override
+    public boolean charTyped(char codePoint, int modifiers) {
+        if (selectedMarker >= 0 && !Character.isISOControl(codePoint) && renameBuffer.length() < 24) {
+            renameBuffer += codePoint;
+            return true;
+        }
+        return super.charTyped(codePoint, modifiers);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (selectedMarker >= 0) {
+            if (keyCode == 259) {
+                if (!renameBuffer.isEmpty()) renameBuffer = renameBuffer.substring(0, renameBuffer.length() - 1);
+                return true;
+            }
+            if (keyCode == 257 || keyCode == 335) {
+                if (MarkerManager.rename(selectedMarker, renameBuffer)) ConfigManager.save();
+                return true;
+            }
+            if (keyCode == 261) {
+                if (MarkerManager.removeAt(selectedMarker)) ConfigManager.save();
+                selectedMarker = -1;
+                renameBuffer = "";
+                return true;
+            }
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
