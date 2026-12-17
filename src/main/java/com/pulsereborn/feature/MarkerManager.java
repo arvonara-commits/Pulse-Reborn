@@ -16,16 +16,27 @@ public final class MarkerManager {
         if (MARKERS.size() >= 20) MARKERS.remove(0);
         String dimension = client.level.dimension().identifier().toString();
         int nextNumber = 1;
-        java.util.Set<String> usedNames = MARKERS.stream().map(Marker::name)
+        java.util.Set<String> usedNames = MARKERS.stream().map(marker -> marker.name().toLowerCase(java.util.Locale.ROOT))
                 .collect(java.util.stream.Collectors.toSet());
-        while (usedNames.contains("Marker " + nextNumber)) nextNumber++;
+        while (usedNames.contains(("Marker " + nextNumber).toLowerCase(java.util.Locale.ROOT))) nextNumber++;
         MARKERS.add(new Marker("Marker " + nextNumber, dimension,
                 client.player.getX(), client.player.getY(), client.player.getZ()));
     }
 
     public static void load(List<Marker> markers) {
         MARKERS.clear();
-        if (markers != null) MARKERS.addAll(markers.subList(0, Math.min(20, markers.size())));
+        if (markers == null) return;
+        java.util.Set<String> names = new java.util.HashSet<>();
+        for (Marker marker : markers) {
+            if (MARKERS.size() >= 20) break;
+            if (marker == null || marker.name() == null || marker.dimension() == null) continue;
+            String name = marker.name().trim().replaceAll("\\s+", " ");
+            String dimension = marker.dimension().trim();
+            if (name.isEmpty() || dimension.isEmpty()
+                    || !Double.isFinite(marker.x()) || !Double.isFinite(marker.y()) || !Double.isFinite(marker.z())
+                    || name.length() > 24 || !names.add(name.toLowerCase(java.util.Locale.ROOT))) continue;
+            MARKERS.add(new Marker(name, dimension, marker.x(), marker.y(), marker.z()));
+        }
     }
 
     public static List<Marker> all() { return List.copyOf(MARKERS); }
@@ -68,12 +79,14 @@ public final class MarkerManager {
             try {
                 String name = unescape(parts[0]).trim();
                 String dimension = unescape(parts[1]).trim();
+                if (name.length() > 24) name = name.substring(0, 24);
                 double x = Double.parseDouble(parts[2]);
                 double y = Double.parseDouble(parts[3]);
                 double z = Double.parseDouble(parts[4]);
                 if (!name.isEmpty() && !dimension.isEmpty()
                         && Double.isFinite(x) && Double.isFinite(y) && Double.isFinite(z)
-                        && parsed.size() < 20) {
+                        && parsed.size() < 20
+                        && parsed.stream().noneMatch(marker -> marker.name().equalsIgnoreCase(name))) {
                     parsed.add(new Marker(name, dimension, x, y, z));
                 }
             } catch (IllegalArgumentException ignored) { }
