@@ -32,6 +32,8 @@ public final class ModuleManager {
         add("Biome", "Display the current biome name", ModuleCategory.HUD);
         add("Day Counter", "Display the current in-game day number", ModuleCategory.HUD);
         add("Chunk Coordinates", "Display current chunk X and Z", ModuleCategory.HUD);
+        add("Dimension", "Display the current dimension identifier", ModuleCategory.HUD);
+        add("Light Level", "Display local block light level", ModuleCategory.HUD);
         add("World Time", "Display the current in-game world time", ModuleCategory.HUD);
         add("Totem Counter", "Count totems in inventory and offhand", ModuleCategory.HUD);
         add("Held Item", "Display held item name, stack count and durability", ModuleCategory.HUD);
