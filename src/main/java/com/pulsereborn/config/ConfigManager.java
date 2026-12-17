@@ -34,6 +34,11 @@ public final class ConfigManager {
                     HudLayout.loadPosition(module.name(),
                             parseInt(properties.getProperty("hud." + module.name() + ".x"), HudLayout.x(module.name())),
                             parseInt(properties.getProperty("hud." + module.name() + ".y"), HudLayout.y(module.name())));
+                    String color = properties.getProperty("hud." + module.name() + ".color");
+                    if (color != null) {
+                        try { HudLayout.loadColor(module.name(), (int) Long.parseLong(color, 16)); }
+                        catch (NumberFormatException ignored) { /* Ignore malformed custom colors. */ }
+                    }
                 }
             }
         } catch (IOException exception) {
