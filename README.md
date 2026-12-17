@@ -34,3 +34,10 @@ HUD positions and custom colors are stored in `config/pulse-reborn.properties`.
 ## Notifications
 
 When the Notifications module is enabled, Pulse Reborn displays a short animated on-screen message whenever a module is enabled or disabled. Armor Status displays the remaining durability percentage and a colored bar for each equipped armor piece.
+
+
+### Friends & Waypoints manager
+
+- `F8` — open the in-game Friends & Waypoints manager.
+- Click a saved friend or waypoint to remove it; changes are saved automatically.
+- Friends HUD lists up to four online friends at once.
