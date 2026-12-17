@@ -39,6 +39,7 @@ public final class ModuleManager {
 
         add("Sound Settings", "Planned: client sound preferences (not implemented)", ModuleCategory.MISC);
         add("Notifications", "Show animated client notifications", ModuleCategory.HUD);
+        add("HUD Backgrounds", "Show subtle panels behind HUD widgets", ModuleCategory.HUD);
 
         add("Menu Animation", "Planned: ClickGUI panel animation (not implemented)", ModuleCategory.SETTINGS);
         add("Compact Mode", "Use a more compact module list", ModuleCategory.SETTINGS);
