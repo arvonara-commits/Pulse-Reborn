@@ -37,6 +37,11 @@ public final class HudFeature {
                 String.format(java.util.Locale.ROOT, "XYZ: %.1f / %.1f / %.1f",
                         client.player.getX(), client.player.getY(), client.player.getZ()), TEXT, false);
         drawText(client, g, "Clock", "Time: " + LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")), TEXT, false);
+        if (enabled("Direction")) {
+            String[] directions = {"S", "SW", "W", "NW", "N", "NE", "E", "SE"};
+            int directionIndex = Math.floorMod((int) Math.floor((client.player.getYRot() + 22.5F) / 45.0F), 8);
+            drawText(client, g, "Direction", "Facing: " + directions[directionIndex], TEXT, false);
+        }
 
         if (enabled("Ping") && client.getConnection() != null) {
             var info = client.getConnection().getPlayerInfo(client.player.getUUID());
