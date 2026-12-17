@@ -35,9 +35,10 @@ public final class FriendsMarkersScreen extends Screen {
     private List<Row> rows() {
         List<Row> result = new ArrayList<>();
         Minecraft client = Minecraft.getInstance();
-        java.util.Set<UUID> onlineIds = client.level == null ? java.util.Set.of()
-                : client.level.players().stream().map(player -> player.getUUID())
-                        .collect(java.util.stream.Collectors.toSet());
+        Map<UUID, String> onlineNames = client.level == null ? Map.of()
+                : client.level.players().stream().collect(java.util.stream.Collectors.toMap(
+                        player -> player.getUUID(), player -> player.getName().getString(), (first, second) -> first));
+        java.util.Set<UUID> onlineIds = onlineNames.keySet();
         List<Map.Entry<UUID, String>> friends = new ArrayList<>(FriendManager.all().entrySet());
         friends.sort(java.util.Comparator
                 .<Map.Entry<UUID, String>, Boolean>comparing(friend -> onlineIds.contains(friend.getKey()))
@@ -45,14 +46,26 @@ public final class FriendsMarkersScreen extends Screen {
                 .thenComparing(Map.Entry::getValue, String.CASE_INSENSITIVE_ORDER));
         for (Map.Entry<UUID, String> friend : friends) {
             boolean online = onlineIds.contains(friend.getKey());
-            result.add(new Row("Friend  •  " + friend.getValue(),
-                    (online ? "ONLINE" : "OFFLINE") + "  |  " + friend.getKey(),
+            String displayName = onlineNames.getOrDefault(friend.getKey(), friend.getValue());
+            result.add(new Row("Friend  •  " + displayName,
+                    (online ? "ONLINE" : "OFFLINE") + "  |  Saved: " + friend.getValue(),
                     friend.getKey(), -1, online));
         }
         int index = 0;
         for (MarkerManager.Marker marker : MarkerManager.all()) {
-            String detail = marker.dimension() + "  |  " + String.format(java.util.Locale.ROOT,
-                    "%.1f, %.1f, %.1f", marker.x(), marker.y(), marker.z());
+            boolean sameDimension = client.level != null
+                    && marker.dimension().equals(client.level.dimension().identifier().toString());
+            String distance = "";
+            if (sameDimension && client.player != null) {
+                double dx = marker.x() - client.player.getX();
+                double dy = marker.y() - client.player.getY();
+                double dz = marker.z() - client.player.getZ();
+                distance = String.format(java.util.Locale.ROOT, "  |  %.0fm away",
+                        Math.sqrt(dx * dx + dy * dy + dz * dz));
+            }
+            String detail = (sameDimension ? "HERE" : "OTHER DIM") + distance + "  |  "
+                    + String.format(java.util.Locale.ROOT, "%.1f, %.1f, %.1f",
+                            marker.x(), marker.y(), marker.z());
             result.add(new Row("Waypoint  •  " + marker.name(), detail, null, index++, false));
         }
         return result;
@@ -70,7 +83,10 @@ public final class FriendsMarkersScreen extends Screen {
         int x = left(), y = top(), r = right();
         g.fill(x, y, r, y + 330, PANEL);
         g.fill(x, y, r, y + 3, PURPLE);
-        g.drawString(font, "Friends & Waypoints", x + 15, y + 14, PURPLE, false);
+        long friendCount = FriendManager.all().size();
+        int waypointCount = MarkerManager.all().size();
+        g.drawString(font, "Friends & Waypoints  (" + friendCount + " / " + waypointCount + ")",
+                x + 15, y + 14, PURPLE, false);
         g.drawString(font, "Select waypoint to rename  •  Click friend to remove  •  Esc", x + 15, y + 32, MUTED, false);
         g.fill(x + 12, listTop() - 7, r - 12, listBottom(), 0xFF1D1B29);
         List<Row> rows = rows();
