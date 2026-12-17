@@ -29,6 +29,9 @@ public final class ModuleManager {
         add("FPS Counter", "Display frames per second", ModuleCategory.HUD);
         add("Clock", "Display local play-session clock", ModuleCategory.HUD);
         add("Direction", "Display the direction you are facing", ModuleCategory.HUD);
+        add("Biome", "Display the current biome name", ModuleCategory.HUD);
+        add("Day Counter", "Display the current in-game day number", ModuleCategory.HUD);
+        add("Chunk Coordinates", "Display current chunk X and Z", ModuleCategory.HUD);
         add("World Time", "Display the current in-game world time", ModuleCategory.HUD);
         add("Totem Counter", "Count totems in inventory and offhand", ModuleCategory.HUD);
         add("Held Item", "Display held item name, stack count and durability", ModuleCategory.HUD);
