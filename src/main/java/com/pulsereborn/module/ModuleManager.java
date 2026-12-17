@@ -10,6 +10,7 @@ public final class ModuleManager {
         add("World Color", "Planned: world color effect (not implemented)", ModuleCategory.VISUALS);
         add("FullBright", "Increase client-side gamma and restore the previous setting", ModuleCategory.VISUALS);
         add("Zoom", "Hold C to zoom the local camera", ModuleCategory.VISUALS);
+        add("No View Bobbing", "Disable camera bobbing and restore the previous option when turned off", ModuleCategory.VISUALS);
         add("Custom Sky", "Planned: sky customization (not implemented)", ModuleCategory.VISUALS);
         add("China Hat", "Planned: player cosmetic (not implemented)", ModuleCategory.VISUALS);
         add("Target Spheres", "Planned: target effect (not implemented)", ModuleCategory.VISUALS);
