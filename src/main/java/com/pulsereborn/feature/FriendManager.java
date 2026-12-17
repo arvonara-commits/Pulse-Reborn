@@ -43,7 +43,8 @@ public final class FriendManager {
         return out.toString();
     }
 
-    public static boolean remove(Player player) { return player != null && FRIENDS.remove(player.getUUID()) != null; }
+    public static boolean remove(Player player) { return player != null && removeById(player.getUUID()); }
+    public static boolean removeById(UUID id) { return id != null && FRIENDS.remove(id) != null; }
 
     public static boolean isFriend(UUID id) { return FRIENDS.containsKey(id); }
     public static Map<UUID, String> all() { return Map.copyOf(FRIENDS); }
@@ -52,7 +53,8 @@ public final class FriendManager {
         if (client == null || client.level == null) return "";
         return client.level.players().stream()
                 .filter(player -> isFriend(player.getUUID()))
-                .map(player -> "Friend: " + player.getName().getString())
-                .findFirst().orElse("");
+                .map(player -> player.getName().getString())
+                .limit(4)
+                .collect(java.util.stream.Collectors.joining(", ", "Friends: ", ""));
     }
 }
