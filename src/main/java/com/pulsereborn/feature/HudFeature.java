@@ -21,7 +21,6 @@ public final class HudFeature {
     private HudFeature() {}
 
     public static void register() {
-        // Register after vanilla HUD layers using the current Fabric HUD API.
         HudElementRegistry.addLast(
                 Identifier.fromNamespaceAndPath("pulse_reborn", "client_hud"),
                 HudFeature::render
@@ -42,8 +41,7 @@ public final class HudFeature {
             y += 19;
         }
         if (enabled("FPS Counter")) {
-            String fps = "FPS: " + client.getFps();
-            graphics.drawString(client.font, fps, x, y, TEXT, true);
+            graphics.drawString(client.font, "FPS: " + client.getFps(), x, y, TEXT, true);
             y += 10;
         }
         if (enabled("Coordinates")) {
@@ -60,10 +58,17 @@ public final class HudFeature {
         if (enabled("Ping") && client.getConnection() != null) {
             var playerInfo = client.getConnection().getPlayerInfo(client.player.getUUID());
             if (playerInfo != null) {
-                String ping = "Ping: " + playerInfo.getLatency() + " ms";
-                graphics.drawString(client.font, ping, x, y, TEXT, true);
+                graphics.drawString(client.font, "Ping: " + playerInfo.getLatency() + " ms", x, y, TEXT, true);
                 y += 10;
             }
+        }
+        if (enabled("Motion View")) {
+            var velocity = client.player.getDeltaMovement();
+            double horizontalSpeed = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z) * 20.0;
+            graphics.drawString(client.font,
+                    String.format(java.util.Locale.ROOT, "Speed: %.2f m/s  Y: %.2f", horizontalSpeed, velocity.y * 20.0),
+                    x, y, TEXT, true);
+            y += 10;
         }
         if (enabled("Array List")) {
             List<String> active = new ArrayList<>();
