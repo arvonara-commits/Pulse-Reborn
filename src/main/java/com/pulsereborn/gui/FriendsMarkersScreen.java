@@ -6,6 +6,8 @@ import com.pulsereborn.feature.MarkerManager;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -100,16 +102,19 @@ public final class FriendsMarkersScreen extends Screen {
 
 
     @Override
-    public boolean charTyped(char codePoint, int modifiers) {
-        if (selectedMarker >= 0 && !Character.isISOControl(codePoint) && renameBuffer.length() < 24) {
-            renameBuffer += codePoint;
+    public boolean charTyped(CharacterEvent event) {
+        int codePoint = event.codepoint();
+        if (selectedMarker >= 0 && Character.isValidCodePoint(codePoint)
+                && !Character.isISOControl(codePoint) && renameBuffer.length() < 24) {
+            renameBuffer += Character.toString(codePoint);
             return true;
         }
-        return super.charTyped(codePoint, modifiers);
+        return super.charTyped(event);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyEvent event) {
+        int keyCode = event.key();
         if (selectedMarker >= 0) {
             if (keyCode == 259) {
                 if (!renameBuffer.isEmpty()) renameBuffer = renameBuffer.substring(0, renameBuffer.length() - 1);
@@ -126,7 +131,7 @@ public final class FriendsMarkersScreen extends Screen {
                 return true;
             }
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(event);
     }
 
     @Override
