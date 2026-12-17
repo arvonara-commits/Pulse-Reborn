@@ -24,6 +24,7 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 - In ClickGUI, use the Enabled filter to show only active modules; switch it off to browse the full category
 - Click the Search modules field in ClickGUI and type part of a module name or description; Backspace edits the query and Escape leaves search focus
 - Right-click a module row to assign a keyboard shortcut; press Backspace while assigning to clear it. Assigned shortcuts toggle modules during gameplay
+- Built-in controls (Right Shift, H, G, M, N, F6–F8, B and C) are reserved and cannot be assigned to modules
 - ClickGUI category labels show active-module counts; filtered module rows always toggle the correct entry
 - Enable Copy Coordinates in Misc and press B to copy your current XYZ coordinates
 - B: copy current XYZ coordinates to the clipboard with an on-screen confirmation
