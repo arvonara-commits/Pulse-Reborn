@@ -49,7 +49,7 @@ public final class PulseRebornClient implements ClientModInitializer {
             if (client.getWindow() == null) return;
             for (com.pulsereborn.module.ModuleEntry module : ModuleManager.all()) {
                 int key = module.keybind();
-                if (key < 0) continue;
+                if (key < 0 || isReservedKey(key)) continue;
                 boolean down = GLFW.glfwGetKey(client.getWindow().handle(), key) == GLFW.GLFW_PRESS;
                 boolean wasDown = keybindStates.getOrDefault(key, false);
                 if (down && !wasDown && client.screen == null) module.toggle();
@@ -114,6 +114,14 @@ public final class PulseRebornClient implements ClientModInitializer {
             }
             hudEditorWasPressed = hudEditorPressed;
         });
+    }
+
+    public static boolean isReservedKey(int key) {
+        return key == GLFW.GLFW_KEY_RIGHT_SHIFT || key == GLFW.GLFW_KEY_H
+                || key == GLFW.GLFW_KEY_G || key == GLFW.GLFW_KEY_M
+                || key == GLFW.GLFW_KEY_N || key == GLFW.GLFW_KEY_F6
+                || key == GLFW.GLFW_KEY_F7 || key == GLFW.GLFW_KEY_F8
+                || key == GLFW.GLFW_KEY_B || key == GLFW.GLFW_KEY_C;
     }
 
     private static boolean isEnabled(String name) {
