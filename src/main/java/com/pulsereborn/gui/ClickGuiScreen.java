@@ -29,6 +29,7 @@ public final class ClickGuiScreen extends Screen {
     private boolean enabledOnly;
     private String searchQuery = "";
     private boolean searchFocused;
+    private ModuleEntry bindingModule;
 
     public ClickGuiScreen() {
         super(Component.literal("Pulse Reborn"));
@@ -53,6 +54,11 @@ public final class ClickGuiScreen extends Screen {
                 .toList();
     }
 
+    private static String keyName(int key) {
+        if (key < 0) return "RMB bind";
+        String name = GLFW.glfwGetKeyName(key, 0);
+        return name == null ? "KEY " + key : name.toUpperCase(java.util.Locale.ROOT);
+    }
     private static boolean isEnabled(String name) {
         return ModuleManager.all().stream().anyMatch(module -> module.name().equals(name) && module.enabled());
     }
@@ -124,6 +130,9 @@ public final class ClickGuiScreen extends Screen {
 
             int toggleRight = contentRight - 10;
             int toggleLeft = toggleRight - 31;
+            String bindLabel = bindingModule == module ? "PRESS KEY" : keyName(module.keybind());
+            g.drawString(font, bindLabel, toggleLeft - font.width(bindLabel) - 8, ry + 6,
+                    bindingModule == module ? PURPLE : MUTED, false);
             int toggleY = ry + 13;
             g.fill(toggleLeft, toggleY, toggleRight, toggleY + 15,
                     module.enabled() ? PURPLE : 0xFF55515F);
@@ -160,8 +169,23 @@ public final class ClickGuiScreen extends Screen {
         double mouseX = click.x();
         double mouseY = click.y();
         int button = click.button();
-        if (button != 0) return super.mouseClicked(click, doubleClick);
         int x = left(), y = top(), side = sidebarWidth();
+        if (button == 1) {
+            int contentX = x + side + 17;
+            int contentRight = x + panelWidth() - 17;
+            if (mouseX >= contentX && mouseX <= contentRight
+                    && mouseY >= listTop() && mouseY <= listBottom()) {
+                int index = (int) ((mouseY - listTop() + scroll) / rowHeight());
+                List<ModuleEntry> modules = visibleModules();
+                if (index >= 0 && index < modules.size()) {
+                    bindingModule = modules.get(index);
+                    searchFocused = false;
+                    return true;
+                }
+            }
+            return super.mouseClicked(click, doubleClick);
+        }
+        if (button != 0) return super.mouseClicked(click, doubleClick);
         int w = panelWidth();
         if (mouseX >= x + w - 38 && mouseX <= x + w - 8 && mouseY >= y + 6 && mouseY <= y + 34) {
             onClose();
@@ -228,6 +252,27 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
+        if (bindingModule != null) {
+            int key = event.key();
+            if (key == GLFW.GLFW_KEY_ESCAPE) {
+                bindingModule = null;
+                return true;
+            }
+            if (key == GLFW.GLFW_KEY_BACKSPACE) {
+                bindingModule.setKeybind(-1);
+                bindingModule = null;
+                return true;
+            }
+            if (key > 0) {
+                for (ModuleEntry module : ModuleManager.all()) {
+                    if (module != bindingModule && module.keybind() == key) module.setKeybind(-1);
+                }
+                bindingModule.setKeybind(key);
+                bindingModule = null;
+                return true;
+            }
+            return true;
+        }
         if (searchFocused && event.key() == GLFW.GLFW_KEY_BACKSPACE) {
             if (!searchQuery.isEmpty()) {
                 int end = searchQuery.offsetByCodePoints(searchQuery.length(), -1);
