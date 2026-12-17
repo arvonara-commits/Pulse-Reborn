@@ -16,3 +16,5 @@ This repository is an early development scaffold. The ClickGUI, module registry,
 - Escape: close the ClickGUI
 
 Do not treat this development build as a finished 1.0.0 release.
+
+CI uses the current Gradle setup action and Gradle 9.2.
