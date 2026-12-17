@@ -7,6 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Items;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -41,6 +42,17 @@ public final class HudFeature {
             String[] directions = {"S", "SW", "W", "NW", "N", "NE", "E", "SE"};
             int directionIndex = Math.floorMod((int) Math.floor((client.player.getYRot() + 22.5F) / 45.0F), 8);
             drawText(client, g, "Direction", "Facing: " + directions[directionIndex], TEXT, false);
+        }
+
+        if (enabled("Totem Counter")) {
+            int totems = 0;
+            for (var stack : client.player.getInventory().items) {
+                if (stack.is(Items.TOTEM_OF_UNDYING)) totems += stack.getCount();
+            }
+            for (var stack : client.player.getInventory().offhand) {
+                if (stack.is(Items.TOTEM_OF_UNDYING)) totems += stack.getCount();
+            }
+            drawText(client, g, "Totem Counter", "Totems: " + totems, TEXT, false);
         }
 
         if (enabled("Ping") && client.getConnection() != null) {
