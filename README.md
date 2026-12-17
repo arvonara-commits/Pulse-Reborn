@@ -35,7 +35,8 @@ HUD positions and custom colors are stored in `config/pulse-reborn.properties`.
 - Enable Friends HUD to display an online friend.
 - M saves a waypoint at your current position (up to 20); N removes the most recently saved waypoint.
 - Enable Waypoint HUD to show the nearest saved waypoint in the same dimension.
-- Friend entries and waypoints are stored in the client config.
+- Friend entries and waypoints are stored in the client config. The local friend list is capped at 100 entries; waypoint storage is capped at 20.
+- Waypoint names are normalized and must be unique; malformed saved coordinates are ignored when loading the config.
 
 ## Quick markers
 
