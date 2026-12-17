@@ -57,15 +57,18 @@ public final class HudEditorScreen extends Screen {
         g.drawString(font, "H / Esc — close", x + 14, y + 289, MUTED, false);
 
         for (ModuleEntry module : widgets) {
-            int wx = HudLayout.x(module.name());
+            int anchorX = HudLayout.x(module.name());
             int wy = HudLayout.y(module.name());
             String preview = module.name();
+            boolean rightAnchored = isRightAnchored(module.name()) && !HudLayout.hasCustomX(module.name());
+            int wx = rightAnchored ? width - 7 : anchorX;
+            int previewLeft = rightAnchored ? wx - font.width(preview) - 6 : wx;
             int previewWidth = font.width(preview) + 10;
             boolean selected = module.name().equals(draggingWidget);
             int bg = selected ? 0xF04A2868 : 0xD9161420;
-            g.fill(wx - 4, wy - 3, wx + previewWidth, wy + 14, bg);
-            g.fill(wx - 4, wy - 3, wx - 2, wy + 14, module.enabled() ? PURPLE : 0xFF77717F);
-            g.drawString(font, preview, wx + 2, wy + 1, module.enabled() ? PURPLE : MUTED, true);
+            g.fill(previewLeft - 4, wy - 3, previewLeft + previewWidth, wy + 14, bg);
+            g.fill(previewLeft - 4, wy - 3, previewLeft - 2, wy + 14, module.enabled() ? PURPLE : 0xFF77717F);
+            g.drawString(font, preview, previewLeft + 2, wy + 1, module.enabled() ? PURPLE : MUTED, true);
         }
         super.render(g, mouseX, mouseY, delta);
     }
@@ -76,10 +79,13 @@ public final class HudEditorScreen extends Screen {
 
         List<ModuleEntry> widgets = ModuleManager.byCategory(ModuleCategory.HUD);
         for (ModuleEntry module : widgets) {
-            int wx = HudLayout.x(module.name());
+            int anchorX = HudLayout.x(module.name());
             int wy = HudLayout.y(module.name());
-            int previewRight = wx + font.width(module.name()) + 6;
-            if (click.x() >= wx - 4 && click.x() <= previewRight
+            boolean rightAnchored = isRightAnchored(module.name()) && !HudLayout.hasCustomX(module.name());
+            int wx = rightAnchored ? width - 7 : anchorX;
+            int previewLeft = rightAnchored ? wx - font.width(module.name()) - 6 : wx;
+            int previewRight = previewLeft + font.width(module.name()) + 6;
+            if (click.x() >= previewLeft - 4 && click.x() <= previewRight
                     && click.y() >= wy - 3 && click.y() <= wy + 14) {
                 draggingWidget = module.name();
                 dragOffsetX = click.x() - wx;
@@ -105,7 +111,8 @@ public final class HudEditorScreen extends Screen {
         if (draggingWidget != null && click.button() == 0) {
             int nextX = (int) (click.x() - dragOffsetX);
             int nextY = (int) (click.y() - dragOffsetY);
-            nextX = Math.max(4, Math.min(width - font.width(draggingWidget) - 8, nextX));
+            int minX = isRightAnchored(draggingWidget) ? font.width(draggingWidget) + 8 : 4;
+            nextX = Math.max(minX, Math.min(width - 4, nextX));
             nextY = Math.max(4, Math.min(height - 18, nextY));
             HudLayout.setPosition(draggingWidget, nextX, nextY);
             return true;
@@ -121,6 +128,10 @@ public final class HudEditorScreen extends Screen {
             return true;
         }
         return super.mouseReleased(click);
+    }
+
+    private static boolean isRightAnchored(String name) {
+        return "Array List".equals(name) || "Notifications".equals(name);
     }
 
     @Override
