@@ -70,6 +70,24 @@ public final class HudFeature {
                     x, y, TEXT, true);
             y += 10;
         }
+        if (enabled("Armor Status")) {
+            int armorY = graphics.guiHeight() - 12;
+            int slot = 0;
+            for (var stack : client.player.getArmorSlots()) {
+                if (!stack.isEmpty() && stack.getMaxDamage() > 0) {
+                    int remaining = Math.max(0, stack.getMaxDamage() - stack.getDamageValue());
+                    int percent = Math.round(remaining * 100.0F / stack.getMaxDamage());
+                    String label = "Armor " + (slot + 1) + ": " + percent + "%";
+                    int color = percent <= 20 ? 0xFFFF5555 : percent <= 50 ? 0xFFFFC45C : TEXT;
+                    int width = client.font.width(label);
+                    graphics.fill(3, armorY - 2, width + 11, armorY + 10, PANEL);
+                    graphics.fill(3, armorY - 2, 5, armorY + 10, PURPLE);
+                    graphics.drawString(client.font, label, 8, armorY, color, true);
+                    armorY -= 14;
+                }
+                slot++;
+            }
+        }
         if (enabled("Array List")) {
             List<String> active = new ArrayList<>();
             for (ModuleEntry module : ModuleManager.all()) {
