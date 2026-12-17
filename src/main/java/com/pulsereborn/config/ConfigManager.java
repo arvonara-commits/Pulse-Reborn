@@ -3,6 +3,8 @@ package com.pulsereborn.config;
 import com.pulsereborn.module.ModuleEntry;
 import com.pulsereborn.module.ModuleManager;
 import com.pulsereborn.feature.HudLayout;
+import com.pulsereborn.feature.FriendManager;
+import com.pulsereborn.feature.MarkerManager;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -59,6 +61,8 @@ public final class ConfigManager {
         for (ModuleEntry module : ModuleManager.all()) {
             properties.setProperty("module." + module.name(), Boolean.toString(module.enabled()));
         }
+        properties.setProperty("friends.list", FriendManager.serialize());
+        properties.setProperty("markers.list", MarkerManager.serialize());
         properties.setProperty("hud.x", Integer.toString(HudLayout.x()));
         properties.setProperty("hud.y", Integer.toString(HudLayout.y()));
         for (ModuleEntry module : ModuleManager.byCategory(com.pulsereborn.module.ModuleCategory.HUD)) {
