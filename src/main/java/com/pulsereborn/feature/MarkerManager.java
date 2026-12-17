@@ -37,9 +37,12 @@ public final class MarkerManager {
     }
     public static boolean rename(int index, String name) {
         if (index < 0 || index >= MARKERS.size() || name == null) return false;
-        String clean = name.trim();
+        String clean = name.trim().replaceAll("\\s+", " ");
         if (clean.isEmpty()) return false;
         if (clean.length() > 24) clean = clean.substring(0, 24);
+        for (int i = 0; i < MARKERS.size(); i++) {
+            if (i != index && MARKERS.get(i).name().equalsIgnoreCase(clean)) return false;
+        }
         Marker old = MARKERS.get(index);
         MARKERS.set(index, new Marker(clean, old.dimension(), old.x(), old.y(), old.z()));
         return true;
@@ -63,8 +66,16 @@ public final class MarkerManager {
             String[] parts = row.split(",", 5);
             if (parts.length != 5) continue;
             try {
-                parsed.add(new Marker(unescape(parts[0]), unescape(parts[1]),
-                        Double.parseDouble(parts[2]), Double.parseDouble(parts[3]), Double.parseDouble(parts[4])));
+                String name = unescape(parts[0]).trim();
+                String dimension = unescape(parts[1]).trim();
+                double x = Double.parseDouble(parts[2]);
+                double y = Double.parseDouble(parts[3]);
+                double z = Double.parseDouble(parts[4]);
+                if (!name.isEmpty() && !dimension.isEmpty()
+                        && Double.isFinite(x) && Double.isFinite(y) && Double.isFinite(z)
+                        && parsed.size() < 20) {
+                    parsed.add(new Marker(name, dimension, x, y, z));
+                }
             } catch (IllegalArgumentException ignored) { }
         }
         return parsed;
