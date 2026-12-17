@@ -64,7 +64,7 @@ public final class HudFeature {
                     int percent = Math.round(remaining * 100.0F / stack.getMaxDamage());
                     String label = "Armor " + (slot + 1) + ": " + percent + "%";
                     int color = percent <= 20 ? 0xFFFF5555 : percent <= 50 ? 0xFFFFC45C : TEXT;
-                    g.fill(x - 4, y - 2, x + client.font.width(label) + 5, y + 10, PANEL);
+                    if (enabled("HUD Backgrounds")) g.fill(x - 4, y - 2, x + client.font.width(label) + 5, y + 10, PANEL);
                     g.drawString(client.font, label, x, y, HudLayout.color("Armor Status", color), true);
                     y += 14;
                 }
@@ -80,7 +80,7 @@ public final class HudFeature {
                         && module.category() != com.pulsereborn.module.ModuleCategory.HUD
                         && module.category() != com.pulsereborn.module.ModuleCategory.SETTINGS) {
                     int w = client.font.width(module.name());
-                    g.fill(right - w - 7, y - 2, right + 3, y + 10, PANEL);
+                    if (enabled("HUD Backgrounds")) g.fill(right - w - 7, y - 2, right + 3, y + 10, PANEL);
                     int accent = HudLayout.color("Array List", PURPLE);
                     g.fill(right + 1, y - 2, right + 3, y + 10, accent);
                     g.drawString(client.font, module.name(), right - w - 3, y, HudLayout.color("Array List", TEXT), true);
@@ -90,7 +90,7 @@ public final class HudFeature {
         }
         if (enabled("Notifications")) {
             int notificationRight = HudLayout.hasCustomX("Notifications") ? HudLayout.x("Notifications") : g.guiWidth() - 8;
-            NotificationFeature.render(client, g, notificationRight, HudLayout.y("Notifications"));
+            NotificationFeature.render(client, g, notificationRight, HudLayout.y("Notifications"), enabled("HUD Backgrounds"));
         }
     }
 
@@ -99,7 +99,7 @@ public final class HudFeature {
         int x = HudLayout.x(module);
         int y = HudLayout.y(module);
         int accent = HudLayout.color(module, PURPLE);
-        if (panel) {
+        if (panel || enabled("HUD Backgrounds")) {
             g.fill(x - 4, y - 3, x + client.font.width(value) + 5, y + 12, PANEL);
             g.fill(x - 4, y - 3, x - 2, y + 12, accent);
         }
