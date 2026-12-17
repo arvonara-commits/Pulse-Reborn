@@ -61,4 +61,12 @@ public final class HudLayout {
     public static void loadPosition(String name, int nextX, int nextY) {
         setPosition(name, nextX, nextY);
     }
+
+    /** Restores automatic widget anchors without changing custom colors. */
+    public static void resetPositions() {
+        POSITIONS_X.clear();
+        POSITIONS_Y.clear();
+        x = 7;
+        y = 7;
+    }
 }
