@@ -25,7 +25,7 @@ public final class AutoToolFeature {
             return;
         }
 
-        int selected = client.player.getInventory().selected;
+        int selected = client.player.getInventory().getSelectedSlot();
         if (originalSlot < 0 || (lastAutoSlot >= 0 && selected != lastAutoSlot)) originalSlot = selected;
 
         int bestSlot = selected;
@@ -37,14 +37,14 @@ public final class AutoToolFeature {
                 bestSlot = slot;
             }
         }
-        client.player.getInventory().selected = bestSlot;
+        client.player.getInventory().setSelectedSlot(bestSlot);
         lastAutoSlot = bestSlot;
     }
 
     private static void restore(Minecraft client) {
         if (client.player != null && originalSlot >= 0
                 && client.player.getInventory().selected == lastAutoSlot) {
-            client.player.getInventory().selected = originalSlot;
+            client.player.getInventory().setSelectedSlot(originalSlot);
         }
         originalSlot = -1;
         lastAutoSlot = -1;
