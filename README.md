@@ -17,6 +17,8 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 - Right Shift: open the ClickGUI
 - H: open the HUD editor
 - G: place a temporary 30-second quick marker
+- Enable Zoom in Visuals and hold C to zoom the local camera; the previous FOV is restored on release or when disabled
+- B: copy current XYZ coordinates to the clipboard with an on-screen confirmation
 - M: save a permanent waypoint at your current position
 - F6: add the player currently targeted by your crosshair to Friends
 - F7: remove the targeted player from Friends
