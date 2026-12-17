@@ -3,6 +3,8 @@ package com.pulsereborn.gui;
 import com.pulsereborn.module.ModuleCategory;
 import com.pulsereborn.module.ModuleEntry;
 import com.pulsereborn.module.ModuleManager;
+import com.pulsereborn.feature.HudLayout;
+import com.pulsereborn.config.ConfigManager;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -17,6 +19,9 @@ public final class HudEditorScreen extends Screen {
     private static final int ROW = 0xE9252432;
     private static final int TEXT = 0xFFF2EFF8;
     private static final int MUTED = 0xFFAAA4B7;
+    private boolean draggingHud;
+    private double dragOffsetX;
+    private double dragOffsetY;
 
     public HudEditorScreen() {
         super(Component.literal("Pulse Reborn HUD Editor"));
@@ -48,13 +53,29 @@ public final class HudEditorScreen extends Screen {
             int stateColor = module.enabled() ? PURPLE : MUTED;
             g.drawString(font, state, r - 43, topRow + 7, stateColor, false);
         }
-        g.drawString(font, "H / Esc — close", x + 14, y + 278, MUTED, false);
+        g.drawString(font, "Drag the preview to reposition HUD", x + 14, y + 278, MUTED, false);
+        int hx = HudLayout.x(), hy = HudLayout.y();
+        String preview = "Pulse Reborn HUD";
+        int previewWidth = font.width(preview) + 14;
+        g.fill(hx - 4, hy - 3, hx + previewWidth, hy + 14, 0xE9161420);
+        g.fill(hx - 4, hy - 3, hx - 2, hy + 14, PURPLE);
+        g.drawString(font, preview, hx + 3, hy + 1, PURPLE, true);
+        g.drawString(font, "H / Esc — close", x + 14, y + 289, MUTED, false);
         super.render(g, mouseX, mouseY, delta);
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean doubleClick) {
         if (click.button() != 0) return super.mouseClicked(click, doubleClick);
+        int hx = HudLayout.x(), hy = HudLayout.y();
+        int previewRight = hx + font.width("Pulse Reborn HUD") + 10;
+        if (click.x() >= hx - 4 && click.x() <= previewRight
+                && click.y() >= hy - 3 && click.y() <= hy + 14) {
+            draggingHud = true;
+            dragOffsetX = click.x() - hx;
+            dragOffsetY = click.y() - hy;
+            return true;
+        }
         int x = left(), y = top();
         int rowY = y + 54;
         int index = (int) ((click.y() - rowY) / 27.0);
@@ -66,6 +87,25 @@ public final class HudEditorScreen extends Screen {
             return true;
         }
         return super.mouseClicked(click, doubleClick);
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (draggingHud && button == 0) {
+            HudLayout.setPosition((int) (mouseX - dragOffsetX), (int) (mouseY - dragOffsetY));
+            ConfigManager.save();
+            return true;
+        }
+        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (button == 0 && draggingHud) {
+            draggingHud = false;
+            return true;
+        }
+        return super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override
