@@ -58,7 +58,8 @@ public final class ConfigManager {
         properties.setProperty("hud.y", Integer.toString(HudLayout.y()));
         for (ModuleEntry module : ModuleManager.byCategory(com.pulsereborn.module.ModuleCategory.HUD)) {
             properties.setProperty("hud." + module.name() + ".x", Integer.toString(HudLayout.x(module.name())));
-            properties.setProperty("hud." + module.name() + ".y", Integer.toString(HudLayout.y(module.name())));\n            if (HudLayout.hasCustomColor(module.name())) properties.setProperty("hud." + module.name() + ".color", Integer.toHexString(HudLayout.color(module.name(), 0xFFB36BFF)));
+            properties.setProperty("hud." + module.name() + ".y", Integer.toString(HudLayout.y(module.name())));
+            if (HudLayout.hasCustomColor(module.name())) properties.setProperty("hud." + module.name() + ".color", Integer.toHexString(HudLayout.color(module.name(), 0xFFB36BFF)));
         }
         try {
             Files.createDirectories(FILE.getParent());
