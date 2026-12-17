@@ -44,6 +44,14 @@ public final class HudFeature {
             drawText(client, g, "Direction", "Facing: " + directions[directionIndex], TEXT, false);
         }
 
+        if (enabled("Health")) {
+            float health = client.player.getHealth();
+            float absorption = client.player.getAbsorptionAmount();
+            String healthText = String.format(java.util.Locale.ROOT, "Health: %.1f", health);
+            if (absorption > 0.0F) healthText += String.format(java.util.Locale.ROOT, " (+%.1f)", absorption);
+            drawText(client, g, "Health", healthText, TEXT, false);
+        }
+
         if (enabled("Totem Counter")) {
             int totems = 0;
             var inventory = client.player.getInventory();
