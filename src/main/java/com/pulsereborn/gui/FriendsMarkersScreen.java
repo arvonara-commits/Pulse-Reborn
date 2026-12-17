@@ -3,6 +3,7 @@ package com.pulsereborn.gui;
 import com.pulsereborn.config.ConfigManager;
 import com.pulsereborn.feature.FriendManager;
 import com.pulsereborn.feature.MarkerManager;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -27,20 +28,25 @@ public final class FriendsMarkersScreen extends Screen {
     private String renameBuffer = "";
     private boolean renameEditing;
 
-    private record Row(String label, String detail, UUID friendId, int markerIndex) {}
+    private record Row(String label, String detail, UUID friendId, int markerIndex, boolean online) {}
 
     public FriendsMarkersScreen() { super(Component.literal("Pulse Reborn Friends & Markers")); }
 
     private List<Row> rows() {
         List<Row> result = new ArrayList<>();
+        Minecraft client = Minecraft.getInstance();
         for (Map.Entry<UUID, String> friend : FriendManager.all().entrySet()) {
-            result.add(new Row("Friend  •  " + friend.getValue(), friend.getKey().toString(), friend.getKey(), -1));
+            boolean online = client.level != null && client.level.players().stream()
+                    .anyMatch(player -> player.getUUID().equals(friend.getKey()));
+            result.add(new Row("Friend  •  " + friend.getValue(),
+                    (online ? "ONLINE" : "OFFLINE") + "  |  " + friend.getKey(),
+                    friend.getKey(), -1, online));
         }
         int index = 0;
         for (MarkerManager.Marker marker : MarkerManager.all()) {
             String detail = marker.dimension() + "  |  " + String.format(java.util.Locale.ROOT,
                     "%.1f, %.1f, %.1f", marker.x(), marker.y(), marker.z());
-            result.add(new Row("Waypoint  •  " + marker.name(), detail, null, index++));
+            result.add(new Row("Waypoint  •  " + marker.name(), detail, null, index++, false));
         }
         return result;
     }
@@ -67,10 +73,11 @@ public final class FriendsMarkersScreen extends Screen {
             int ry = listTop() + i * 42 - scroll;
             if (ry + 38 < listTop() || ry > listBottom()) continue;
             boolean hover = mouseX >= x + 12 && mouseX <= r - 12 && mouseY >= ry && mouseY <= ry + 38;
-            g.fill(x + 16, ry, r - 16, ry + 36, row.markerIndex() == selectedMarker ? 0xFF49305F : (hover ? 0xFF30283D : ROW));
+            g.fill(x + 16, ry, r - 16, ry + 36, row.markerIndex() >= 0 && row.markerIndex() == selectedMarker ? 0xFF49305F : (hover ? 0xFF30283D : ROW));
             g.drawString(font, row.label(), x + 24, ry + 6, TEXT, false);
-            g.drawString(font, row.detail(), x + 24, ry + 21, MUTED, false);
-            g.drawString(font, row.friendId() != null ? "×" : (row.markerIndex() == selectedMarker ? ">" : "✎"), r - 31, ry + 11, PURPLE, false);
+            g.drawString(font, row.detail(), x + 24, ry + 21,
+                    row.friendId() != null ? (row.online() ? 0xFF79DFA5 : MUTED) : MUTED, false);
+            g.drawString(font, row.friendId() != null ? "×" : (row.markerIndex() >= 0 && row.markerIndex() == selectedMarker ? ">" : "✎"), r - 31, ry + 11, PURPLE, false);
         }
         g.disableScissor();
         if (rows.isEmpty()) g.drawString(font, "No saved friends or waypoints yet.", x + 24, listTop() + 12, MUTED, false);
