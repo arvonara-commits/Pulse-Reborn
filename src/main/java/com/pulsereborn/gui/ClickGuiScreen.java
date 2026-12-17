@@ -3,6 +3,7 @@ package com.pulsereborn.gui;
 import com.pulsereborn.module.ModuleCategory;
 import com.pulsereborn.module.ModuleEntry;
 import com.pulsereborn.module.ModuleManager;
+import com.pulsereborn.client.PulseRebornClient;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -30,6 +31,7 @@ public final class ClickGuiScreen extends Screen {
     private String searchQuery = "";
     private boolean searchFocused;
     private ModuleEntry bindingModule;
+    private boolean reservedKeyWarning;
 
     public ClickGuiScreen() {
         super(Component.literal("Pulse Reborn"));
@@ -160,7 +162,9 @@ public final class ClickGuiScreen extends Screen {
 
         g.fill(x + 12, y + h - 34, x + w - 12, y + h - 33, 0xFF373142);
         g.drawString(font, "Pulse Reborn 0.4.0  |  Fabric", x + 17, y + h - 23, MUTED, false);
-        g.drawString(font, "Right Shift  •  Esc", x + w - 112, y + h - 23, PURPLE, false);
+        g.drawString(font, reservedKeyWarning ? "Reserved key — choose another" : "Right Shift  •  Esc",
+                reservedKeyWarning ? x + 17 : x + w - 112, y + h - 23,
+                reservedKeyWarning ? 0xFFFF8A8A : PURPLE, false);
         super.render(g, mouseX, mouseY, delta);
     }
 
@@ -179,6 +183,7 @@ public final class ClickGuiScreen extends Screen {
                 List<ModuleEntry> modules = visibleModules();
                 if (index >= 0 && index < modules.size()) {
                     bindingModule = modules.get(index);
+                    reservedKeyWarning = false;
                     searchFocused = false;
                     return true;
                 }
@@ -264,6 +269,11 @@ public final class ClickGuiScreen extends Screen {
                 return true;
             }
             if (key > 0) {
+                if (PulseRebornClient.isReservedKey(key)) {
+                    reservedKeyWarning = true;
+                    return true;
+                }
+                reservedKeyWarning = false;
                 for (ModuleEntry module : ModuleManager.all()) {
                     if (module != bindingModule && module.keybind() == key) module.setKeybind(-1);
                 }
