@@ -30,6 +30,7 @@ public final class ModuleManager {
         add("Clock", "Display local play-session clock", ModuleCategory.HUD);
         add("Direction", "Display the direction you are facing", ModuleCategory.HUD);
         add("Totem Counter", "Count totems in inventory and offhand", ModuleCategory.HUD);
+        add("Health", "Display current health and absorption", ModuleCategory.HUD);
         add("Ping", "Display server connection latency", ModuleCategory.HUD);
         add("Armor Status", "Display remaining durability of equipped armor", ModuleCategory.HUD);
 
