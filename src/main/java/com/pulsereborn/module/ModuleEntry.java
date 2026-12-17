@@ -33,6 +33,9 @@ public final class ModuleEntry {
         if ("FullBright".equals(name)) {
             com.pulsereborn.feature.FullBrightFeature.setEnabled(enabled);
         }
+        if ("Auto Tool".equals(name) && !enabled) {
+            com.pulsereborn.feature.AutoToolFeature.reset();
+        }
         if ("No View Bobbing".equals(name)) {
             com.pulsereborn.feature.ViewBobbingFeature.setEnabled(enabled);
         }
