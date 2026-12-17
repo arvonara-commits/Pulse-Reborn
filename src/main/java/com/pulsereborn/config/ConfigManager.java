@@ -46,7 +46,8 @@ public final class ConfigManager {
                     HudLayout.loadPosition(module.name(),
                             parseInt(properties.getProperty("hud." + module.name() + ".x"), HudLayout.x(module.name())),
                             parseInt(properties.getProperty("hud." + module.name() + ".y"), HudLayout.y(module.name())));
-                    HudLayout.loadScale(module.name(), parseInt(properties.getProperty("hud." + module.name() + ".scale"), 100));
+                    String scale = properties.getProperty("hud." + module.name() + ".scale");
+                    if (scale != null) HudLayout.loadScale(module.name(), parseInt(scale, 100));
                     String color = properties.getProperty("hud." + module.name() + ".color");
                     if (color != null) {
                         try { HudLayout.loadColor(module.name(), (int) Long.parseLong(color, 16)); }
