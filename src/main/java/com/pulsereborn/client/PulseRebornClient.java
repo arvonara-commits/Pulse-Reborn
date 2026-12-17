@@ -21,12 +21,11 @@ public final class PulseRebornClient implements ClientModInitializer {
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> FullBrightFeature.restore());
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player != null && isEnabled("Toggle Sprint")) {
-                boolean movingForward = client.options.keyUp.isDown() || client.options.keyDown.isDown();
+                boolean movingForward = client.options.keyUp.isDown();
                 boolean crouching = client.options.keyShift.isDown();
-                if (movingForward && !crouching && !client.player.isPassenger()
-                        && !client.player.isFallFlying()) {
-                    client.player.setSprinting(true);
-                }
+                boolean canAutoSprint = movingForward && !crouching && !client.player.isPassenger()
+                        && !client.player.isFallFlying();
+                client.player.setSprinting(canAutoSprint);
             }
 
             if (client.getWindow() == null) return;
