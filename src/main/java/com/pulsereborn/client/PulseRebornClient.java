@@ -9,12 +9,14 @@ import com.pulsereborn.feature.HudFeature;
 import com.pulsereborn.feature.QuickMarkerFeature;
 import com.pulsereborn.feature.FriendManager;
 import com.pulsereborn.feature.MarkerManager;
+import com.pulsereborn.feature.ZoomFeature;
 import com.pulsereborn.module.ModuleManager;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public final class PulseRebornClient implements ClientModInitializer {
@@ -26,12 +28,13 @@ public final class PulseRebornClient implements ClientModInitializer {
     private boolean removeFriendWasPressed;
     private boolean removeWaypointWasPressed;
     private boolean managerWasPressed;
+    private boolean copyCoordinatesWasPressed;
 
     @Override
     public void onInitializeClient() {
         HudFeature.register();
         ConfigManager.load();
-        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> FullBrightFeature.restore());
+        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> { FullBrightFeature.restore(); ZoomFeature.restore(); });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player != null && isEnabled("Toggle Sprint")) {
                 boolean movingForward = client.options.keyUp.isDown();
@@ -42,6 +45,17 @@ public final class PulseRebornClient implements ClientModInitializer {
             }
 
             if (client.getWindow() == null) return;
+            boolean zoomHeld = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_C) == GLFW.GLFW_PRESS;
+            ZoomFeature.update(isEnabled("Zoom") && zoomHeld && client.screen == null);
+
+            boolean copyCoordinatesPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_B) == GLFW.GLFW_PRESS;
+            if (copyCoordinatesPressed && !copyCoordinatesWasPressed && client.screen == null && client.player != null) {
+                String coordinates = String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f",
+                        client.player.getX(), client.player.getY(), client.player.getZ());
+                client.keyboardHandler.setClipboard(coordinates);
+                client.player.displayClientMessage(Component.literal("Coordinates copied: " + coordinates), true);
+            }
+            copyCoordinatesWasPressed = copyCoordinatesPressed;
             boolean quickMarkerPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_G) == GLFW.GLFW_PRESS;
             if (quickMarkerPressed && !quickMarkerWasPressed && client.screen == null) {
                 QuickMarkerFeature.place(client);
