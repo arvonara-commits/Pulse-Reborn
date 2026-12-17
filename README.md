@@ -39,5 +39,6 @@ When the Notifications module is enabled, Pulse Reborn displays a short animated
 ### Friends & Waypoints manager
 
 - `F8` — open the in-game Friends & Waypoints manager.
-- Click a saved friend or waypoint to remove it; changes are saved automatically.
+- Click a friend to remove it, or select a waypoint to rename it.
+- Type a waypoint name and press Enter to save; Backspace edits; Delete removes the selected waypoint.
 - Friends HUD lists up to four online friends at once.
