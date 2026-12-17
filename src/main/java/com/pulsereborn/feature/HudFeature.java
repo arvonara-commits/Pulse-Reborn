@@ -81,8 +81,9 @@ public final class HudFeature {
                         && module.category() != com.pulsereborn.module.ModuleCategory.SETTINGS) {
                     int w = client.font.width(module.name());
                     g.fill(right - w - 7, y - 2, right + 3, y + 10, PANEL);
-                    g.fill(right + 1, y - 2, right + 3, y + 10, PURPLE);
-                    g.drawString(client.font, module.name(), right - w - 3, y, TEXT, true);
+                    int accent = HudLayout.color("Array List", PURPLE);
+                    g.fill(right + 1, y - 2, right + 3, y + 10, accent);
+                    g.drawString(client.font, module.name(), right - w - 3, y, HudLayout.color("Array List", TEXT), true);
                     y += 13;
                 }
             }
@@ -97,11 +98,12 @@ public final class HudFeature {
         if (!enabled(module)) return;
         int x = HudLayout.x(module);
         int y = HudLayout.y(module);
+        int accent = HudLayout.color(module, PURPLE);
         if (panel) {
             g.fill(x - 4, y - 3, x + client.font.width(value) + 5, y + 12, PANEL);
-            g.fill(x - 4, y - 3, x - 2, y + 12, PURPLE);
+            g.fill(x - 4, y - 3, x - 2, y + 12, accent);
         }
-        g.drawString(client.font, value, x, y, color, true);
+        g.drawString(client.font, value, x, y, HudLayout.color(module, color), true);
     }
 
     private static boolean enabled(String name) {
