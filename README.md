@@ -18,6 +18,8 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 - H: open the HUD editor
 - G: place a temporary 30-second quick marker
 - Enable Zoom in Visuals and hold C to zoom the local camera; the previous FOV is restored on release or when disabled
+- Enable Target HUD in the HUD category to show the living entity under your crosshair, its health and distance; its position can be moved in the HUD editor
+- Enable Copy Coordinates in Misc and press B to copy your current XYZ coordinates
 - B: copy current XYZ coordinates to the clipboard with an on-screen confirmation
 - M: save a permanent waypoint at your current position
 - F6: add the player currently targeted by your crosshair to Friends
