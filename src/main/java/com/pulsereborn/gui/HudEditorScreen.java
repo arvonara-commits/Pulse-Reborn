@@ -39,6 +39,8 @@ public final class HudEditorScreen extends Screen {
         g.fill(x, y, r, y + 3, PURPLE);
         g.drawString(font, "HUD Editor", x + 14, y + 13, PURPLE, false);
         g.drawString(font, "Click a widget to toggle it", x + 14, y + 29, MUTED, false);
+        g.fill(r - 111, y + 10, r - 12, y + 31, 0xFF30283D);
+        g.drawString(font, "Reset positions", r - 104, y + 17, PURPLE, false);
 
         List<ModuleEntry> widgets = ModuleManager.byCategory(ModuleCategory.HUD);
         int rowY = y + 54;
@@ -92,6 +94,15 @@ public final class HudEditorScreen extends Screen {
             return super.mouseClicked(click, doubleClick);
         }
         if (click.button() != 0) return super.mouseClicked(click, doubleClick);
+
+        int panelRight = right();
+        int panelTop = top();
+        if (click.x() >= panelRight - 111 && click.x() <= panelRight - 12
+                && click.y() >= panelTop + 10 && click.y() <= panelTop + 31) {
+            HudLayout.resetPositions();
+            ConfigManager.save();
+            return true;
+        }
 
         List<ModuleEntry> widgets = ModuleManager.byCategory(ModuleCategory.HUD);
         for (ModuleEntry module : widgets) {
