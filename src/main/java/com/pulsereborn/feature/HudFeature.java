@@ -46,6 +46,26 @@ public final class HudFeature {
                     String.format(java.util.Locale.ROOT, "World Time: %02d:%02d", hours, minutes), TEXT, false);
         }
 
+        if (enabled("Biome") && client.level != null) {
+            String biome = client.level.getBiome(client.player.blockPosition()).unwrapKey()
+                    .map(key -> key.location().toString()).orElse("unknown");
+            int separator = biome.indexOf(':');
+            if (separator >= 0) biome = biome.substring(separator + 1);
+            drawText(client, g, "Biome", "Biome: " + biome, TEXT, false);
+        }
+
+        if (enabled("Day Counter") && client.level != null) {
+            long day = Math.floorDiv(client.level.getDayTime(), 24000L) + 1L;
+            drawText(client, g, "Day Counter", "Day: " + day, TEXT, false);
+        }
+
+        if (enabled("Chunk Coordinates")) {
+            int chunkX = client.player.blockPosition().getX() >> 4;
+            int chunkZ = client.player.blockPosition().getZ() >> 4;
+            drawText(client, g, "Chunk Coordinates",
+                    "Chunk: " + chunkX + " / " + chunkZ, TEXT, false);
+        }
+
         if (enabled("Direction")) {
             String[] directions = {"S", "SW", "W", "NW", "N", "NE", "E", "SE"};
             int directionIndex = Math.floorMod((int) Math.floor((client.player.getYRot() + 22.5F) / 45.0F), 8);
