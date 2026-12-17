@@ -14,6 +14,8 @@ public final class HudLayout {
     private static final Map<String, Integer> POSITIONS_X = new HashMap<>();
     private static final Map<String, Integer> POSITIONS_Y = new HashMap<>();
     private static final Map<String, Integer> COLORS = new HashMap<>();
+    private static final Map<String, Integer> SCALES = new HashMap<>();
+    private static final int[] SCALE_STEPS = {75, 90, 100, 110, 125, 150};
     private static final int[] PALETTE = {0xFFB36BFF, 0xFF6BCBFF, 0xFFFF79B0, 0xFF79DFA5, 0xFFFFC45C, 0xFFF4F0FA};
 
     private HudLayout() {}
@@ -36,6 +38,19 @@ public final class HudLayout {
 
     public static int color(String name, int fallback) { return COLORS.getOrDefault(name, fallback); }
     public static boolean hasCustomColor(String name) { return COLORS.containsKey(name); }
+    public static int scale(String name) { return SCALES.getOrDefault(name, 100); }
+    public static boolean hasCustomScale(String name) { return SCALES.containsKey(name); }
+    public static void setScale(String name, int percent) {
+        int clamped = Math.max(50, Math.min(200, percent));
+        SCALES.put(name, clamped);
+    }
+    public static void loadScale(String name, int percent) { setScale(name, percent); }
+    public static void cycleScale(String name) {
+        int current = scale(name);
+        int index = 0;
+        for (int i = 0; i < SCALE_STEPS.length; i++) if (SCALE_STEPS[i] == current) { index = i; break; }
+        SCALES.put(name, SCALE_STEPS[(index + 1) % SCALE_STEPS.length]);
+    }
     public static void setColor(String name, int color) { COLORS.put(name, color | 0xFF000000); }
     public static void loadColor(String name, int color) { setColor(name, color); }
     public static void cycleColor(String name) {
