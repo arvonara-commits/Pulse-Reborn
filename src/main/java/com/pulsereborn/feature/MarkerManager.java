@@ -15,7 +15,11 @@ public final class MarkerManager {
         if (client == null || client.player == null || client.level == null) return;
         if (MARKERS.size() >= 20) MARKERS.remove(0);
         String dimension = client.level.dimension().identifier().toString();
-        MARKERS.add(new Marker("Marker " + (MARKERS.size() + 1), dimension,
+        int nextNumber = 1;
+        java.util.Set<String> usedNames = MARKERS.stream().map(Marker::name)
+                .collect(java.util.stream.Collectors.toSet());
+        while (usedNames.contains("Marker " + nextNumber)) nextNumber++;
+        MARKERS.add(new Marker("Marker " + nextNumber, dimension,
                 client.player.getX(), client.player.getY(), client.player.getZ()));
     }
 
