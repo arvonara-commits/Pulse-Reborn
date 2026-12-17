@@ -65,7 +65,7 @@ public final class HudFeature {
                     String label = "Armor " + (slot + 1) + ": " + percent + "%";
                     int color = percent <= 20 ? 0xFFFF5555 : percent <= 50 ? 0xFFFFC45C : TEXT;
                     g.fill(x - 4, y - 2, x + client.font.width(label) + 5, y + 10, PANEL);
-                    g.drawString(client.font, label, x, y, color, true);
+                    g.drawString(client.font, label, x, y, HudLayout.color("Armor Status", color), true);
                     y += 14;
                 }
                 slot++;
