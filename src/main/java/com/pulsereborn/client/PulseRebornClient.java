@@ -11,6 +11,7 @@ import com.pulsereborn.feature.FriendManager;
 import com.pulsereborn.feature.MarkerManager;
 import com.pulsereborn.feature.ZoomFeature;
 import com.pulsereborn.feature.ViewBobbingFeature;
+import com.pulsereborn.feature.AutoToolFeature;
 import com.pulsereborn.module.ModuleManager;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.api.ClientModInitializer;
@@ -48,6 +49,7 @@ public final class PulseRebornClient implements ClientModInitializer {
                 client.player.setSprinting(canAutoSprint);
             }
 
+            AutoToolFeature.tick(isEnabled("Auto Tool"));
             if (client.getWindow() == null) return;
             for (com.pulsereborn.module.ModuleEntry module : ModuleManager.all()) {
                 int key = module.keybind();
