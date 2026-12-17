@@ -26,6 +26,8 @@ public final class ConfigManager {
         loading = true;
         try (InputStream input = Files.newInputStream(FILE)) {
             properties.load(input);
+            FriendManager.load(properties.getProperty("friends.list"));
+            MarkerManager.load(MarkerManager.parse(properties.getProperty("markers.list")));
             HudLayout.loadPosition(
                     parseInt(properties.getProperty("hud.x"), 7),
                     parseInt(properties.getProperty("hud.y"), 7));
