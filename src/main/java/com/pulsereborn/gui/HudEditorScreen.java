@@ -55,7 +55,7 @@ public final class HudEditorScreen extends Screen {
                     module.enabled() ? PURPLE : MUTED, false);
         }
 
-        g.drawString(font, "Left-drag: move  |  Right-click: color", x + 14, y + 278, MUTED, false);
+        g.drawString(font, "Drag: move  |  Right: color  |  Middle: scale", x + 14, y + 278, MUTED, false);
         g.drawString(font, "H / Esc — close", x + 14, y + 289, MUTED, false);
 
         for (ModuleEntry module : widgets) {
@@ -68,15 +68,36 @@ public final class HudEditorScreen extends Screen {
             int previewWidth = font.width(preview) + 10;
             boolean selected = module.name().equals(draggingWidget);
             int bg = selected ? 0xF04A2868 : 0xD9161420;
-            g.fill(previewLeft - 4, wy - 3, previewLeft + previewWidth, wy + 14, bg);
-            g.fill(previewLeft - 4, wy - 3, previewLeft - 2, wy + 14, module.enabled() ? PURPLE : 0xFF77717F);
-            g.drawString(font, preview, previewLeft + 2, wy + 1, module.enabled() ? HudLayout.color(module.name(), PURPLE) : MUTED, true);
+            float previewScale = HudLayout.scale(module.name()) / 100.0F;
+            g.pose().pushPose();
+            g.pose().translate(previewLeft, wy, 0.0F);
+            g.pose().scale(previewScale, previewScale, 1.0F);
+            g.fill(-4, -3, previewWidth, 14, bg);
+            g.fill(-4, -3, -2, 14, module.enabled() ? PURPLE : 0xFF77717F);
+            g.drawString(font, preview, 2, 1, module.enabled() ? HudLayout.color(module.name(), PURPLE) : MUTED, true);
+            g.pose().popPose();
         }
         super.render(g, mouseX, mouseY, delta);
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean doubleClick) {
+        if (click.button() == 2) {
+            for (ModuleEntry module : ModuleManager.byCategory(ModuleCategory.HUD)) {
+                int anchorX = HudLayout.x(module.name());
+                int wy = previewY(module.name());
+                boolean rightAnchored = isRightAnchored(module.name());
+                int wx = rightAnchored && !HudLayout.hasCustomX(module.name()) ? width - 7 : anchorX;
+                int previewLeft = rightAnchored ? wx - font.width(module.name()) - 6 : wx;
+                if (click.x() >= previewLeft - 4 && click.x() <= previewLeft + font.width(module.name()) + 6
+                        && click.y() >= wy - 3 && click.y() <= wy + 14) {
+                    HudLayout.cycleScale(module.name());
+                    ConfigManager.save();
+                    return true;
+                }
+            }
+            return super.mouseClicked(click, doubleClick);
+        }
         if (click.button() == 1) {
             for (ModuleEntry module : ModuleManager.byCategory(ModuleCategory.HUD)) {
                 int anchorX = HudLayout.x(module.name());
