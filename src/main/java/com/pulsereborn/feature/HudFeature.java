@@ -46,12 +46,13 @@ public final class HudFeature {
 
         if (enabled("Totem Counter")) {
             int totems = 0;
-            for (var stack : client.player.getInventory().items) {
+            var inventory = client.player.getInventory();
+            for (int slot = 0; slot < 36; slot++) {
+                var stack = inventory.getItem(slot);
                 if (stack.is(Items.TOTEM_OF_UNDYING)) totems += stack.getCount();
             }
-            for (var stack : client.player.getInventory().offhand) {
-                if (stack.is(Items.TOTEM_OF_UNDYING)) totems += stack.getCount();
-            }
+            var offhand = inventory.getItem(40);
+            if (offhand.is(Items.TOTEM_OF_UNDYING)) totems += offhand.getCount();
             drawText(client, g, "Totem Counter", "Totems: " + totems, TEXT, false);
         }
 
