@@ -12,6 +12,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.util.Properties;
 
 /** Persists client module states in config/pulse-reborn.properties. */
@@ -74,8 +76,14 @@ public final class ConfigManager {
         }
         try {
             Files.createDirectories(FILE.getParent());
-            try (OutputStream output = Files.newOutputStream(FILE)) {
+            Path temporary = FILE.resolveSibling(FILE.getFileName() + ".tmp");
+            try (OutputStream output = Files.newOutputStream(temporary)) {
                 properties.store(output, "Pulse Reborn client settings");
+            }
+            try {
+                Files.move(temporary, FILE, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException ignored) {
+                Files.move(temporary, FILE, StandardCopyOption.REPLACE_EXISTING);
             }
         } catch (IOException exception) {
             System.err.println("[Pulse Reborn] Could not save config: " + exception.getMessage());
