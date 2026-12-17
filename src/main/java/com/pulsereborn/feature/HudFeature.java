@@ -7,6 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
@@ -41,6 +42,13 @@ public final class HudFeature {
         if (enabled("Waypoint HUD")) {
             String waypointText = MarkerManager.nearestText(client);
             if (!waypointText.isEmpty()) drawText(client, g, "Waypoint HUD", waypointText, PURPLE, false);
+        }        if (enabled("Target HUD") && client.crosshairPickEntity instanceof LivingEntity target
+                && target != client.player && target.isAlive()) {
+            double distance = client.player.distanceTo(target);
+            String targetText = String.format(java.util.Locale.ROOT, "%s  |  %.1f HP  |  %.1fm",
+                    target.getName().getString(), target.getHealth(), distance);
+            int targetColor = target.getHealth() <= 6.0F ? 0xFFFF7777 : PURPLE;
+            drawText(client, g, "Target HUD", targetText, targetColor, false);
         }
         if (enabled("Quick Marker Display") && QuickMarkerFeature.isActive()) {
             String markerText = QuickMarkerFeature.displayText(client);
