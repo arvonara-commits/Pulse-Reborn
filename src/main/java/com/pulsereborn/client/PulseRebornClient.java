@@ -2,6 +2,7 @@ package com.pulsereborn.client;
 
 import com.pulsereborn.gui.ClickGuiScreen;
 import com.pulsereborn.gui.HudEditorScreen;
+import com.pulsereborn.gui.FriendsMarkersScreen;
 import com.pulsereborn.config.ConfigManager;
 import com.pulsereborn.feature.FullBrightFeature;
 import com.pulsereborn.feature.HudFeature;
@@ -24,6 +25,7 @@ public final class PulseRebornClient implements ClientModInitializer {
     private boolean friendWasPressed;
     private boolean removeFriendWasPressed;
     private boolean removeWaypointWasPressed;
+    private boolean managerWasPressed;
 
     @Override
     public void onInitializeClient() {
@@ -70,6 +72,12 @@ public final class PulseRebornClient implements ClientModInitializer {
                 if (MarkerManager.removeLast()) ConfigManager.save();
             }
             removeWaypointWasPressed = removeWaypointPressed;
+            boolean managerPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_F8) == GLFW.GLFW_PRESS;
+            if (managerPressed && !managerWasPressed && client.screen == null) {
+                client.setScreen(new FriendsMarkersScreen());
+            }
+            managerWasPressed = managerPressed;
+
             boolean pressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
             if (pressed && !wasPressed && client.screen == null) {
                 client.setScreen(new ClickGuiScreen());
