@@ -30,6 +30,11 @@ public final class ConfigManager {
             for (ModuleEntry module : ModuleManager.all()) {
                 String value = properties.getProperty("module." + module.name());
                 if (value != null) module.setEnabled(Boolean.parseBoolean(value));
+                if (module.category() == com.pulsereborn.module.ModuleCategory.HUD) {
+                    HudLayout.loadPosition(module.name(),
+                            parseInt(properties.getProperty("hud." + module.name() + ".x"), HudLayout.x(module.name())),
+                            parseInt(properties.getProperty("hud." + module.name() + ".y"), HudLayout.y(module.name())));
+                }
             }
         } catch (IOException exception) {
             System.err.println("[Pulse Reborn] Could not load config: " + exception.getMessage());
@@ -51,6 +56,10 @@ public final class ConfigManager {
         }
         properties.setProperty("hud.x", Integer.toString(HudLayout.x()));
         properties.setProperty("hud.y", Integer.toString(HudLayout.y()));
+        for (ModuleEntry module : ModuleManager.byCategory(com.pulsereborn.module.ModuleCategory.HUD)) {
+            properties.setProperty("hud." + module.name() + ".x", Integer.toString(HudLayout.x(module.name())));
+            properties.setProperty("hud." + module.name() + ".y", Integer.toString(HudLayout.y(module.name())));
+        }
         try {
             Files.createDirectories(FILE.getParent());
             try (OutputStream output = Files.newOutputStream(FILE)) {
