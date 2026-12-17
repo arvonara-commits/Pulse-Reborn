@@ -35,15 +35,16 @@ public final class FriendsMarkersScreen extends Screen {
     private List<Row> rows() {
         List<Row> result = new ArrayList<>();
         Minecraft client = Minecraft.getInstance();
+        java.util.Set<UUID> onlineIds = client.level == null ? java.util.Set.of()
+                : client.level.players().stream().map(player -> player.getUUID())
+                        .collect(java.util.stream.Collectors.toSet());
         List<Map.Entry<UUID, String>> friends = new ArrayList<>(FriendManager.all().entrySet());
         friends.sort(java.util.Comparator
-                .<Map.Entry<UUID, String>, Boolean>comparing(friend -> client.level != null
-                        && client.level.players().stream().anyMatch(player -> player.getUUID().equals(friend.getKey())))
+                .<Map.Entry<UUID, String>, Boolean>comparing(friend -> onlineIds.contains(friend.getKey()))
                 .reversed()
                 .thenComparing(Map.Entry::getValue, String.CASE_INSENSITIVE_ORDER));
         for (Map.Entry<UUID, String> friend : friends) {
-            boolean online = client.level != null && client.level.players().stream()
-                    .anyMatch(player -> player.getUUID().equals(friend.getKey()));
+            boolean online = onlineIds.contains(friend.getKey());
             result.add(new Row("Friend  •  " + friend.getValue(),
                     (online ? "ONLINE" : "OFFLINE") + "  |  " + friend.getKey(),
                     friend.getKey(), -1, online));
