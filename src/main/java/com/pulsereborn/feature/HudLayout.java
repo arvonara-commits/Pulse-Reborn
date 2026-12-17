@@ -20,6 +20,7 @@ public final class HudLayout {
     public static int y() { return y; }
 
     public static int x(String name) { return POSITIONS_X.getOrDefault(name, x); }
+    public static boolean hasCustomX(String name) { return POSITIONS_X.containsKey(name); }
     public static int y(String name) {
         if (POSITIONS_Y.containsKey(name)) return POSITIONS_Y.get(name);
         int index = 0;
