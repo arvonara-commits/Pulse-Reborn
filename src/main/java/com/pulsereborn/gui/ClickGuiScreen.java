@@ -1,0 +1,161 @@
+package com.pulsereborn.gui;
+
+import com.pulsereborn.module.ModuleCategory;
+import com.pulsereborn.module.ModuleEntry;
+import com.pulsereborn.module.ModuleManager;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+import java.util.List;
+
+/** Main Pulse Reborn click GUI. All controls in this screen are client-side UI toggles. */
+public final class ClickGuiScreen extends Screen {
+    private static final int PURPLE = 0xFF9B5CFF;
+    private static final int PURPLE_DARK = 0xFF54218A;
+    private static final int PANEL = 0xF014141D;
+    private static final int SIDEBAR = 0xE91D1B29;
+    private static final int ROW = 0xE9252432;
+    private static final int ROW_HOVER = 0xFF30283D;
+    private static final int TEXT = 0xFFF2EFF8;
+    private static final int MUTED = 0xFFAAA4B7;
+
+    private ModuleCategory selected = ModuleCategory.VISUALS;
+    private int scroll;
+
+    public ClickGuiScreen() {
+        super(Component.literal("Pulse Reborn"));
+    }
+
+    private int panelWidth() { return Math.min(560, Math.max(300, width - 32)); }
+    private int panelHeight() { return Math.min(370, Math.max(240, height - 32)); }
+    private int left() { return (width - panelWidth()) / 2; }
+    private int top() { return (height - panelHeight()) / 2; }
+    private int sidebarWidth() { return Math.min(150, panelWidth() / 3); }
+    private int listTop() { return top() + 94; }
+    private int listBottom() { return top() + panelHeight() - 42; }
+    private int rowHeight() { return 43; }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
+        renderBackground(g, mouseX, mouseY, delta);
+        int x = left(), y = top(), w = panelWidth(), h = panelHeight();
+        int side = sidebarWidth();
+
+        g.fill(x, y, x + w, y + h, PANEL);
+        g.fill(x, y, x + w, y + 3, PURPLE);
+        g.fill(x, y + 3, x + side, y + h - 1, SIDEBAR);
+        g.fill(x + side, y + 3, x + side + 1, y + h - 1, 0xFF373142);
+
+        g.drawString(font, "Pulse Reborn", x + 17, y + 15, PURPLE, false);
+        g.drawString(font, "v0.4.0  •  CLIENT", x + 17, y + 30, MUTED, false);
+        g.drawString(font, "×", x + w - 24, y + 14, PURPLE, false);
+        g.drawString(font, "Rise. Play. Create.", x + 17, y + 43, MUTED, false);
+
+        int categoryY = y + 58;
+        for (ModuleCategory category : ModuleCategory.values()) {
+            int cy = categoryY + category.ordinal() * 37;
+            boolean active = selected == category;
+            if (active) {
+                g.fill(x + 9, cy - 5, x + side - 9, cy + 25, PURPLE_DARK);
+                g.fill(x + 9, cy - 5, x + 12, cy + 25, PURPLE);
+            }
+            g.drawString(font, category.title(), x + 22, cy + 5, active ? TEXT : MUTED, false);
+        }
+
+        int contentX = x + side + 17;
+        int contentRight = x + w - 17;
+        g.drawString(font, selected.title(), contentX, y + 59, TEXT, false);
+        g.fill(contentX, y + 77, contentRight, y + 79, 0xFF383342);
+        g.fill(contentX, y + 77, contentX + 58, y + 79, PURPLE);
+
+        List<ModuleEntry> modules = ModuleManager.byCategory(selected);
+        int row = rowHeight();
+        g.enableScissor(contentX, listTop(), contentRight, listBottom());
+        for (int i = 0; i < modules.size(); i++) {
+            ModuleEntry module = modules.get(i);
+            int ry = listTop() + i * row - scroll;
+            if (ry + row - 4 < listTop() || ry > listBottom()) continue;
+            boolean hovered = mouseX >= contentX && mouseX <= contentRight
+                    && mouseY >= ry && mouseY <= ry + row - 4;
+            g.fill(contentX, ry, contentRight, ry + row - 4, hovered ? ROW_HOVER : ROW);
+            g.drawString(font, module.name(), contentX + 11, ry + 6, TEXT, false);
+            g.drawString(font, module.description(), contentX + 11, ry + 20, MUTED, false);
+
+            int toggleRight = contentRight - 10;
+            int toggleLeft = toggleRight - 31;
+            int toggleY = ry + 13;
+            g.fill(toggleLeft, toggleY, toggleRight, toggleY + 15,
+                    module.enabled() ? PURPLE : 0xFF55515F);
+            int knobX = module.enabled() ? toggleRight - 12 : toggleLeft + 2;
+            g.fill(knobX, toggleY + 2, knobX + 11, toggleY + 13, 0xFFFFFFFF);
+        }
+        g.disableScissor();
+        int visibleHeight = Math.max(1, listBottom() - listTop());
+        int contentHeight = modules.size() * row;
+        if (contentHeight > visibleHeight) {
+            int trackX = contentRight - 4;
+            g.fill(trackX, listTop(), trackX + 3, listBottom(), 0xFF393342);
+            int thumbHeight = Math.max(18, visibleHeight * visibleHeight / contentHeight);
+            int thumbTravel = visibleHeight - thumbHeight;
+            int maxScroll = contentHeight - visibleHeight;
+            int thumbY = listTop() + (maxScroll == 0 ? 0 : thumbTravel * scroll / maxScroll);
+            g.fill(trackX, thumbY, trackX + 3, thumbY + thumbHeight, PURPLE);
+        }
+
+        g.fill(x + 12, y + h - 34, x + w - 12, y + h - 33, 0xFF373142);
+        g.drawString(font, "Pulse Reborn 0.4.0  |  Fabric", x + 17, y + h - 23, MUTED, false);
+        g.drawString(font, "Right Shift  •  Esc", x + w - 112, y + h - 23, PURPLE, false);
+        super.render(g, mouseX, mouseY, delta);
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+        int x = left(), y = top(), side = sidebarWidth();
+        int w = panelWidth();
+        if (mouseX >= x + w - 38 && mouseX <= x + w - 8 && mouseY >= y + 6 && mouseY <= y + 34) {
+            onClose();
+            return true;
+        }
+        int categoryY = y + 58;
+        for (ModuleCategory category : ModuleCategory.values()) {
+            int cy = categoryY + category.ordinal() * 37;
+            if (mouseX >= x + 9 && mouseX <= x + side - 9
+                    && mouseY >= cy - 5 && mouseY <= cy + 25) {
+                selected = category;
+                scroll = 0;
+                return true;
+            }
+        }
+
+        int contentX = x + side + 17;
+        int contentRight = x + panelWidth() - 17;
+        if (mouseX >= contentX && mouseX <= contentRight
+                && mouseY >= listTop() && mouseY <= listBottom()) {
+            int index = (int) ((mouseY - listTop() + scroll) / rowHeight());
+            List<ModuleEntry> modules = ModuleManager.byCategory(selected);
+            if (index >= 0 && index < modules.size()) {
+                modules.get(index).toggle();
+                return true;
+            }
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+        if (mouseX < left() + sidebarWidth() || mouseX > left() + panelWidth() - 10
+                || mouseY < listTop() || mouseY > listBottom()) return false;
+        int visibleHeight = Math.max(0, listBottom() - listTop());
+        int contentHeight = ModuleManager.byCategory(selected).size() * rowHeight();
+        int maxScroll = Math.max(0, contentHeight - visibleHeight);
+        scroll = Math.max(0, Math.min(maxScroll, scroll - (int) (verticalAmount * rowHeight())));
+        return true;
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+}
