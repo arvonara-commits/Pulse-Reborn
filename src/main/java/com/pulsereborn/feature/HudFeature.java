@@ -89,6 +89,9 @@ public final class HudFeature {
                 lineY += 13;
             }
         }
+        if (enabled("Notifications")) {
+            NotificationFeature.render(client, graphics);
+        }
     }
 
     private static boolean enabled(String name) {
