@@ -42,13 +42,16 @@ public final class HudFeature {
         if (enabled("Waypoint HUD")) {
             String waypointText = MarkerManager.nearestText(client);
             if (!waypointText.isEmpty()) drawText(client, g, "Waypoint HUD", waypointText, PURPLE, false);
-        }        if (enabled("Target HUD") && client.crosshairPickEntity instanceof LivingEntity target
+        }
+        if (enabled("Target HUD") && client.crosshairPickEntity instanceof LivingEntity target
                 && target != client.player && target.isAlive()) {
             double distance = client.player.distanceTo(target);
             String targetText = String.format(java.util.Locale.ROOT, "%s  |  %.1f HP  |  %.1fm",
                     target.getName().getString(), target.getHealth(), distance);
             int targetColor = target.getHealth() <= 6.0F ? 0xFFFF7777 : PURPLE;
             drawText(client, g, "Target HUD", targetText, targetColor, false);
+            if (enabled("HUD Bars")) drawBar(g, "Target HUD", HudLayout.x("Target HUD"),
+                    HudLayout.y("Target HUD") + 11, target.getHealth() / Math.max(1.0F, target.getMaxHealth()), targetColor);
         }
         if (enabled("Quick Marker Display") && QuickMarkerFeature.isActive()) {
             String markerText = QuickMarkerFeature.displayText(client);
