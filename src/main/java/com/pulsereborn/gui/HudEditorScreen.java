@@ -80,7 +80,7 @@ public final class HudEditorScreen extends Screen {
         if (click.button() == 1) {
             for (ModuleEntry module : ModuleManager.byCategory(ModuleCategory.HUD)) {
                 int anchorX = HudLayout.x(module.name());
-                int wy = HudLayout.y(module.name());
+                int wy = previewY(module.name());
                 boolean rightAnchored = isRightAnchored(module.name());
                 int wx = rightAnchored && !HudLayout.hasCustomX(module.name()) ? width - 7 : anchorX;
                 int previewLeft = rightAnchored ? wx - font.width(module.name()) - 6 : wx;
@@ -107,7 +107,7 @@ public final class HudEditorScreen extends Screen {
         List<ModuleEntry> widgets = ModuleManager.byCategory(ModuleCategory.HUD);
         for (ModuleEntry module : widgets) {
             int anchorX = HudLayout.x(module.name());
-            int wy = HudLayout.y(module.name());
+            int wy = previewY(module.name());
             boolean rightAnchored = isRightAnchored(module.name());
             int wx = rightAnchored && !HudLayout.hasCustomX(module.name()) ? width - 7 : anchorX;
             int previewLeft = rightAnchored ? wx - font.width(module.name()) - 6 : wx;
