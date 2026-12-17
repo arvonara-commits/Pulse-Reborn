@@ -8,7 +8,7 @@ GitHub Actions runs `gradle build` on pushes and pull requests. A successful bui
 
 ## Current project status
 
-The current development branch includes the Fabric client core, module registry, ClickGUI, persistent module configuration, independent HUD widget positions, HUD editor, animated module notifications, optional HUD background panels, Toggle Sprint, FullBright, and Armor Status with per-piece durability bars.
+The current development branch includes the Fabric client core, module registry, ClickGUI, persistent module configuration, independent HUD widget positions, HUD editor, animated module notifications, optional HUD background panels, compass direction display, Toggle Sprint, FullBright, and Armor Status with per-piece durability bars.
 
 HUD widget colors can be changed from the HUD editor. Many Visuals and Combat modules are still planned and are not implemented; do not treat their presence in a category as a working feature. This is a development build, not a finished 1.0.0 release.
 
