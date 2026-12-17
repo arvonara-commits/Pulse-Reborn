@@ -55,12 +55,14 @@ public final class HudFeature {
         if (enabled("Clock")) {
             String clock = "Time: " + LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
             graphics.drawString(client.font, clock, x, y, TEXT, true);
+            y += 10;
         }
         if (enabled("Ping") && client.getConnection() != null) {
             var playerInfo = client.getConnection().getPlayerInfo(client.player.getUUID());
             if (playerInfo != null) {
                 String ping = "Ping: " + playerInfo.getLatency() + " ms";
                 graphics.drawString(client.font, ping, x, y, TEXT, true);
+                y += 10;
             }
         }
         if (enabled("Array List")) {
