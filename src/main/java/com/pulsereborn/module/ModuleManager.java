@@ -29,6 +29,7 @@ public final class ModuleManager {
         add("FPS Counter", "Display frames per second", ModuleCategory.HUD);
         add("Clock", "Display local play-session clock", ModuleCategory.HUD);
         add("Ping", "Display server connection latency", ModuleCategory.HUD);
+        add("Armor Status", "Display remaining durability of equipped armor", ModuleCategory.HUD);
 
         add("Toggle Sprint", "Auto-sprint while moving forward", ModuleCategory.MOVEMENT);
         add("Motion View", "Display movement information", ModuleCategory.MOVEMENT);
