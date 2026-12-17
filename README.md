@@ -16,6 +16,7 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 
 - Right Shift: open the ClickGUI
 - H: open the HUD editor
+- G: place a temporary 30-second quick marker
 - HUD editor, left-drag a preview: move that widget
 - HUD editor, right-click a preview: cycle its accent color
 - HUD editor, click “Reset positions”: restore automatic widget placement
@@ -23,6 +24,12 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 - Escape: close the current screen
 
 HUD positions and custom colors are stored in `config/pulse-reborn.properties`.
+
+## Quick markers
+
+- Press G during gameplay to place a local marker at your current position.
+- The marker shows distance, coordinates and remaining time in the HUD.
+- It expires automatically after 30 seconds; placing another marker replaces it.
 
 ## Notifications
 
