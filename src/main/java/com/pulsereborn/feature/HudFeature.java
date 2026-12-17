@@ -52,6 +52,14 @@ public final class HudFeature {
             drawText(client, g, "Health", healthText, TEXT, false);
         }
 
+        if (enabled("XP Level")) {
+            int level = client.player.experienceLevel;
+            float progress = client.player.experienceProgress;
+            drawText(client, g, "XP Level",
+                    String.format(java.util.Locale.ROOT, "Level: %d  Progress: %.0f%%", level, progress * 100.0F),
+                    TEXT, false);
+        }
+
         if (enabled("Food Level")) {
             var foodData = client.player.getFoodData();
             int foodLevel = foodData.getFoodLevel();
