@@ -19,7 +19,9 @@ import org.lwjgl.glfw.GLFW;
 public final class PulseRebornClient implements ClientModInitializer {
     private boolean wasPressed;
     private boolean hudEditorWasPressed;
-    private boolean quickMarkerWasPressed;\n    private boolean waypointWasPressed;\n    private boolean friendWasPressed;
+    private boolean quickMarkerWasPressed;
+    private boolean waypointWasPressed;
+    private boolean friendWasPressed;
 
     @Override
     public void onInitializeClient() {
@@ -40,7 +42,20 @@ public final class PulseRebornClient implements ClientModInitializer {
             if (quickMarkerPressed && !quickMarkerWasPressed && client.screen == null) {
                 QuickMarkerFeature.place(client);
             }
-            quickMarkerWasPressed = quickMarkerPressed;\n\n            boolean waypointPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_M) == GLFW.GLFW_PRESS;\n            if (waypointPressed && !waypointWasPressed && client.screen == null && client.player != null) {\n                MarkerManager.addCurrent(client);\n                ConfigManager.save();\n            }\n            waypointWasPressed = waypointPressed;\n\n            boolean friendPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_F6) == GLFW.GLFW_PRESS;\n            if (friendPressed && !friendWasPressed && client.screen == null && client.crosshairPickEntity instanceof Player target) {\n                if (FriendManager.add(target)) ConfigManager.save();\n            }\n            friendWasPressed = friendPressed;
+            quickMarkerWasPressed = quickMarkerPressed;
+
+            boolean waypointPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_M) == GLFW.GLFW_PRESS;
+            if (waypointPressed && !waypointWasPressed && client.screen == null && client.player != null) {
+                MarkerManager.addCurrent(client);
+                ConfigManager.save();
+            }
+            waypointWasPressed = waypointPressed;
+
+            boolean friendPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_F6) == GLFW.GLFW_PRESS;
+            if (friendPressed && !friendWasPressed && client.screen == null && client.crosshairPickEntity instanceof Player target) {
+                if (FriendManager.add(target)) ConfigManager.save();
+            }
+            friendWasPressed = friendPressed;
             boolean pressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
             if (pressed && !wasPressed && client.screen == null) {
                 client.setScreen(new ClickGuiScreen());
