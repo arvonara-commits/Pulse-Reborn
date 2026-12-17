@@ -16,7 +16,11 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 
 - Right Shift: open the ClickGUI
 - H: open the HUD editor
-- G: place a temporary 30-second quick marker\n- M: save a permanent waypoint at your current position\n- F6: add the player currently targeted by your crosshair to Friends\n- F7: remove the targeted player from Friends\n- N: delete the most recently saved permanent waypoint
+- G: place a temporary 30-second quick marker
+- M: save a permanent waypoint at your current position
+- F6: add the player currently targeted by your crosshair to Friends
+- F7: remove the targeted player from Friends
+- N: delete the most recently saved permanent waypoint
 - HUD editor, left-drag a preview: move that widget
 - HUD editor, right-click a preview: cycle its accent color
 - HUD editor, click “Reset positions”: restore automatic widget placement
@@ -25,7 +29,15 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 
 HUD positions and custom colors are stored in `config/pulse-reborn.properties`.
 
-## Friends and waypoints\n\n- F6 adds the player under your crosshair to the local friend list by UUID; F7 removes them.\n- Enable Friends HUD to display an online friend.\n- M saves a waypoint at your current position (up to 20); N removes the most recently saved waypoint.\n- Enable Waypoint HUD to show the nearest saved waypoint in the same dimension.\n- Friend entries and waypoints are stored in the client config.\n\n## Quick markers
+## Friends and waypoints
+
+- F6 adds the player under your crosshair to the local friend list by UUID; F7 removes them.
+- Enable Friends HUD to display an online friend.
+- M saves a waypoint at your current position (up to 20); N removes the most recently saved waypoint.
+- Enable Waypoint HUD to show the nearest saved waypoint in the same dimension.
+- Friend entries and waypoints are stored in the client config.
+
+## Quick markers
 
 - Press G during gameplay to place a local marker at your current position.
 - The marker shows distance, coordinates and remaining time in the HUD.
@@ -42,3 +54,4 @@ When the Notifications module is enabled, Pulse Reborn displays a short animated
 - Click a friend to remove it, or select a waypoint to rename it.
 - Type a waypoint name and press Enter to save; Backspace edits; Delete removes the selected waypoint.
 - Friends HUD lists up to four online friends at once.
+- The F8 manager marks saved friends as ONLINE or OFFLINE; status is based on the current world player list.
