@@ -5,6 +5,7 @@ import com.pulsereborn.module.ModuleManager;
 import com.pulsereborn.feature.HudLayout;
 import com.pulsereborn.feature.FriendManager;
 import com.pulsereborn.feature.MarkerManager;
+import com.pulsereborn.feature.ZoomFeature;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -28,6 +29,7 @@ public final class ConfigManager {
         loading = true;
         try (InputStream input = Files.newInputStream(FILE)) {
             properties.load(input);
+            ZoomFeature.setZoomFov(parseInt(properties.getProperty("zoom.fov"), 30));
             FriendManager.load(properties.getProperty("friends.list"));
             MarkerManager.load(MarkerManager.parse(properties.getProperty("markers.list")));
             HudLayout.loadPosition(
@@ -68,6 +70,7 @@ public final class ConfigManager {
             properties.setProperty("module." + module.name(), Boolean.toString(module.enabled()));
             properties.setProperty("keybind." + module.name(), Integer.toString(module.keybind()));
         }
+        properties.setProperty("zoom.fov", Integer.toString(ZoomFeature.zoomFov()));
         properties.setProperty("friends.list", FriendManager.serialize());
         properties.setProperty("markers.list", MarkerManager.serialize());
         properties.setProperty("hud.x", Integer.toString(HudLayout.x()));
