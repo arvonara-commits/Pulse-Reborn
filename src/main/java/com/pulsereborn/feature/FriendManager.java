@@ -16,7 +16,7 @@ public final class FriendManager {
         if (player == null) return false;
         UUID id = player.getUUID();
         if (FRIENDS.containsKey(id)) return false;
-        FRIENDS.put(id, player.getGameProfile().name());
+        FRIENDS.put(id, player.getName().getString());
         return true;
     }
 
@@ -50,7 +50,7 @@ public final class FriendManager {
         if (client == null || client.level == null) return "";
         return client.level.players().stream()
                 .filter(player -> isFriend(player.getUUID()))
-                .map(player -> "Friend: " + player.getGameProfile().name())
+                .map(player -> "Friend: " + player.getName().getString())
                 .findFirst().orElse("");
     }
 }
