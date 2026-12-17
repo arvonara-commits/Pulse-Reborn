@@ -58,6 +58,8 @@ public final class ModuleManager {
         add("HUD Backgrounds", "Show subtle panels behind HUD widgets", ModuleCategory.HUD);
         add("HUD Bars", "Show progress bars for health, hunger and experience", ModuleCategory.HUD);
         add("Quick Marker Display", "Show temporary G-key marker with distance and countdown", ModuleCategory.HUD);
+        add("Friends HUD", "Show online friends in the HUD", ModuleCategory.HUD);
+        add("Waypoint HUD", "Show the nearest saved marker and distance", ModuleCategory.HUD);
 
         add("Menu Animation", "Planned: ClickGUI panel animation (not implemented)", ModuleCategory.SETTINGS);
         add("Compact Mode", "Use a more compact module list", ModuleCategory.SETTINGS);
