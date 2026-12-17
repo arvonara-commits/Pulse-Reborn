@@ -1,0 +1,56 @@
+package com.pulsereborn.feature;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/** Persistent client-side friend list keyed by player UUID. */
+public final class FriendManager {
+    private static final Map<UUID, String> FRIENDS = new LinkedHashMap<>();
+    private FriendManager() {}
+
+    public static boolean add(Player player) {
+        if (player == null) return false;
+        UUID id = player.getUUID();
+        if (FRIENDS.containsKey(id)) return false;
+        FRIENDS.put(id, player.getGameProfile().name());
+        return true;
+    }
+
+    public static void load(String encoded) {
+        FRIENDS.clear();
+        if (encoded == null || encoded.isBlank()) return;
+        for (String entry : encoded.split(";")) {
+            int split = entry.indexOf('=');
+            if (split <= 0 || split == entry.length() - 1) continue;
+            try {
+                FRIENDS.put(UUID.fromString(entry.substring(0, split)),
+                        entry.substring(split + 1).replace("%3B", ";").replace("%3D", "="));
+            } catch (IllegalArgumentException ignored) { }
+        }
+    }
+
+    public static String serialize() {
+        StringBuilder out = new StringBuilder();
+        for (var entry : FRIENDS.entrySet()) {
+            if (!out.isEmpty()) out.append(';');
+            String safeName = entry.getValue().replace(";", "%3B").replace("=", "%3D");
+            out.append(entry.getKey()).append('=').append(safeName);
+        }
+        return out.toString();
+    }
+
+    public static boolean isFriend(UUID id) { return FRIENDS.containsKey(id); }
+    public static Map<UUID, String> all() { return Map.copyOf(FRIENDS); }
+
+    public static String onlineSummary(Minecraft client) {
+        if (client == null || client.level == null) return "";
+        return client.level.players().stream()
+                .filter(player -> isFriend(player.getUUID()))
+                .map(player -> "Friend: " + player.getGameProfile().name())
+                .findFirst().orElse("");
+    }
+}
