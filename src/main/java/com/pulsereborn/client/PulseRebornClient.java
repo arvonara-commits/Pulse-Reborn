@@ -1,0 +1,30 @@
+package com.pulsereborn.client;
+
+import com.pulsereborn.gui.ClickGuiScreen;
+import com.pulsereborn.config.ConfigManager;
+import com.pulsereborn.feature.FullBrightFeature;
+import com.pulsereborn.feature.HudFeature;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.Minecraft;
+import org.lwjgl.glfw.GLFW;
+
+public final class PulseRebornClient implements ClientModInitializer {
+    private boolean wasPressed;
+
+    @Override
+    public void onInitializeClient() {
+        HudFeature.register();
+        ConfigManager.load();
+        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> FullBrightFeature.restore());
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.getWindow() == null) return;
+            boolean pressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+            if (pressed && !wasPressed && client.screen == null) {
+                client.setScreen(new ClickGuiScreen());
+            }
+            wasPressed = pressed;
+        });
+    }
+}
