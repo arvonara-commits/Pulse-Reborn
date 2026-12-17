@@ -32,6 +32,7 @@ public final class ModuleManager {
         add("Biome", "Display the current biome name", ModuleCategory.HUD);
         add("Day Counter", "Display the current in-game day number", ModuleCategory.HUD);
         add("Chunk Coordinates", "Display current chunk X and Z", ModuleCategory.HUD);
+        add("Portal Coordinates", "Convert coordinates between Overworld and Nether", ModuleCategory.HUD);
         add("Dimension", "Display the current dimension identifier", ModuleCategory.HUD);
         add("Light Level", "Display local block light level", ModuleCategory.HUD);
         add("World Time", "Display the current in-game world time", ModuleCategory.HUD);
