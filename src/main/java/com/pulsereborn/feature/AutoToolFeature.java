@@ -43,7 +43,7 @@ public final class AutoToolFeature {
 
     private static void restore(Minecraft client) {
         if (client.player != null && originalSlot >= 0
-                && client.player.getInventory().selected == lastAutoSlot) {
+                && client.player.getInventory().getSelectedSlot() == lastAutoSlot) {
             client.player.getInventory().setSelectedSlot(originalSlot);
         }
         originalSlot = -1;
