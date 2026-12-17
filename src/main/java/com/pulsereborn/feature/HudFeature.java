@@ -64,9 +64,15 @@ public final class HudFeature {
                     int percent = Math.round(remaining * 100.0F / stack.getMaxDamage());
                     String label = "Armor " + (slot + 1) + ": " + percent + "%";
                     int color = percent <= 20 ? 0xFFFF5555 : percent <= 50 ? 0xFFFFC45C : TEXT;
-                    if (enabled("HUD Backgrounds")) g.fill(x - 4, y - 2, x + client.font.width(label) + 5, y + 10, PANEL);
+                    if (enabled("HUD Backgrounds")) g.fill(x - 4, y - 2, x + client.font.width(label) + 5, y + 13, PANEL);
                     g.drawString(client.font, label, x, y, HudLayout.color("Armor Status", color), true);
-                    y += 14;
+                    int barWidth = 38;
+                    int barY = y + 10;
+                    g.fill(x, barY, x + barWidth, barY + 3, 0xFF393342);
+                    int fillWidth = Math.round(barWidth * percent / 100.0F);
+                    int barColor = percent <= 20 ? 0xFFFF5555 : percent <= 50 ? 0xFFFFC45C : HudLayout.color("Armor Status", PURPLE);
+                    if (fillWidth > 0) g.fill(x, barY, x + fillWidth, barY + 3, barColor);
+                    y += 19;
                 }
                 slot++;
             }
