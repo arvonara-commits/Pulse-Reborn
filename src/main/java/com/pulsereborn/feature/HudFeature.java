@@ -32,8 +32,8 @@ public final class HudFeature {
         Minecraft client = Minecraft.getInstance();
         if (client == null || client.player == null || client.options.hideGui) return;
 
-        int x = 7;
-        int y = 7;
+        int x = HudLayout.x();
+        int y = HudLayout.y();
         if (enabled("Watermark")) {
             String label = "Pulse Reborn 0.4.0";
             graphics.fill(x - 4, y - 3, x + client.font.width(label) + 5, y + 12, PANEL);
