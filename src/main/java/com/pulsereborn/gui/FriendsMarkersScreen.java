@@ -92,6 +92,9 @@ public final class FriendsMarkersScreen extends Screen {
             Row row = rows.get(index);
             if (row.friendId() != null) {
                 if (FriendManager.removeById(row.friendId())) ConfigManager.save();
+                selectedMarker = -1;
+                renameBuffer = "";
+                renameEditing = false;
             } else {
                 selectedMarker = row.markerIndex();
                 renameBuffer = MarkerManager.all().get(selectedMarker).name();
