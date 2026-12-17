@@ -2,7 +2,7 @@ package com.pulsereborn.feature;
 
 import net.minecraft.client.Minecraft;
 
-/** Client-side brightness helper. Uses the vanilla gamma option and restores its prior value. */
+/** Client-side brightness helper. Uses an elevated client-side gamma value and restores its prior value. */
 public final class FullBrightFeature {
     private static Double previousGamma;
     private static boolean enabled;
@@ -16,8 +16,8 @@ public final class FullBrightFeature {
 
         if (value) {
             previousGamma = minecraft.options.gamma().get();
-            // Vanilla's supported maximum. This does not bypass server rules or alter gameplay.
-            minecraft.options.gamma().set(1.0);
+            // High gamma affects only local rendering; the previous setting is restored when disabled.
+            minecraft.options.gamma().set(100.0);
         } else if (previousGamma != null) {
             minecraft.options.gamma().set(previousGamma);
             previousGamma = null;
