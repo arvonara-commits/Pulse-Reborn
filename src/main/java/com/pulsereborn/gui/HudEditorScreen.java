@@ -60,8 +60,8 @@ public final class HudEditorScreen extends Screen {
             int anchorX = HudLayout.x(module.name());
             int wy = HudLayout.y(module.name());
             String preview = module.name();
-            boolean rightAnchored = isRightAnchored(module.name()) && !HudLayout.hasCustomX(module.name());
-            int wx = rightAnchored ? width - 7 : anchorX;
+            boolean rightAnchored = isRightAnchored(module.name());
+            int wx = rightAnchored && !HudLayout.hasCustomX(module.name()) ? width - 7 : anchorX;
             int previewLeft = rightAnchored ? wx - font.width(preview) - 6 : wx;
             int previewWidth = font.width(preview) + 10;
             boolean selected = module.name().equals(draggingWidget);
@@ -81,8 +81,8 @@ public final class HudEditorScreen extends Screen {
         for (ModuleEntry module : widgets) {
             int anchorX = HudLayout.x(module.name());
             int wy = HudLayout.y(module.name());
-            boolean rightAnchored = isRightAnchored(module.name()) && !HudLayout.hasCustomX(module.name());
-            int wx = rightAnchored ? width - 7 : anchorX;
+            boolean rightAnchored = isRightAnchored(module.name());
+            int wx = rightAnchored && !HudLayout.hasCustomX(module.name()) ? width - 7 : anchorX;
             int previewLeft = rightAnchored ? wx - font.width(module.name()) - 6 : wx;
             int previewRight = previewLeft + font.width(module.name()) + 6;
             if (click.x() >= previewLeft - 4 && click.x() <= previewRight
