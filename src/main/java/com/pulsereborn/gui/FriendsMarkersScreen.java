@@ -25,6 +25,7 @@ public final class FriendsMarkersScreen extends Screen {
     private int scroll;
     private int selectedMarker = -1;
     private String renameBuffer = "";
+    private boolean renameEditing;
 
     private record Row(String label, String detail, UUID friendId, int markerIndex) {}
 
@@ -94,6 +95,7 @@ public final class FriendsMarkersScreen extends Screen {
             } else {
                 selectedMarker = row.markerIndex();
                 renameBuffer = MarkerManager.all().get(selectedMarker).name();
+                renameEditing = false;
             }
             return true;
         }
@@ -105,8 +107,12 @@ public final class FriendsMarkersScreen extends Screen {
     public boolean charTyped(CharacterEvent event) {
         int codePoint = event.codepoint();
         if (selectedMarker >= 0 && Character.isValidCodePoint(codePoint)
-                && !Character.isISOControl(codePoint) && renameBuffer.length() < 24) {
-            renameBuffer += Character.toString(codePoint);
+                && !Character.isISOControl(codePoint)) {
+            if (!renameEditing) {
+                renameBuffer = "";
+                renameEditing = true;
+            }
+            if (renameBuffer.length() < 24) renameBuffer += Character.toString(codePoint);
             return true;
         }
         return super.charTyped(event);
@@ -117,17 +123,24 @@ public final class FriendsMarkersScreen extends Screen {
         int keyCode = event.key();
         if (selectedMarker >= 0) {
             if (keyCode == 259) {
+                renameEditing = true;
                 if (!renameBuffer.isEmpty()) renameBuffer = renameBuffer.substring(0, renameBuffer.length() - 1);
                 return true;
             }
             if (keyCode == 257 || keyCode == 335) {
-                if (MarkerManager.rename(selectedMarker, renameBuffer)) ConfigManager.save();
+                if (MarkerManager.rename(selectedMarker, renameBuffer)) {
+                    ConfigManager.save();
+                    selectedMarker = -1;
+                    renameBuffer = "";
+                    renameEditing = false;
+                }
                 return true;
             }
             if (keyCode == 261) {
                 if (MarkerManager.removeAt(selectedMarker)) ConfigManager.save();
                 selectedMarker = -1;
                 renameBuffer = "";
+                renameEditing = false;
                 return true;
             }
         }
