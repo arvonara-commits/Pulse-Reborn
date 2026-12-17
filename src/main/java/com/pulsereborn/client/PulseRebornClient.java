@@ -30,6 +30,8 @@ public final class PulseRebornClient implements ClientModInitializer {
     private boolean removeWaypointWasPressed;
     private boolean managerWasPressed;
     private boolean copyCoordinatesWasPressed;
+    private boolean zoomInWasPressed;
+    private boolean zoomOutWasPressed;
     private final java.util.Map<Integer, Boolean> keybindStates = new java.util.HashMap<>();
 
     @Override
@@ -56,7 +58,22 @@ public final class PulseRebornClient implements ClientModInitializer {
                 keybindStates.put(key, down);
             }
             boolean zoomHeld = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_C) == GLFW.GLFW_PRESS;
-            ZoomFeature.update(isEnabled("Zoom") && zoomHeld && client.screen == null);
+            boolean zoomActive = isEnabled("Zoom") && zoomHeld && client.screen == null;
+            ZoomFeature.update(zoomActive);
+            boolean zoomInPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_EQUAL) == GLFW.GLFW_PRESS
+                    || GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_KP_ADD) == GLFW.GLFW_PRESS;
+            boolean zoomOutPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_MINUS) == GLFW.GLFW_PRESS
+                    || GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_KP_SUBTRACT) == GLFW.GLFW_PRESS;
+            if (zoomActive && client.player != null && zoomInPressed && !zoomInWasPressed) {
+                ZoomFeature.setZoomFov(ZoomFeature.zoomFov() - 5);
+                client.player.displayClientMessage(Component.literal("Zoom FOV: " + ZoomFeature.zoomFov()), true);
+            }
+            if (zoomActive && client.player != null && zoomOutPressed && !zoomOutWasPressed) {
+                ZoomFeature.setZoomFov(ZoomFeature.zoomFov() + 5);
+                client.player.displayClientMessage(Component.literal("Zoom FOV: " + ZoomFeature.zoomFov()), true);
+            }
+            zoomInWasPressed = zoomInPressed;
+            zoomOutWasPressed = zoomOutPressed;
 
             boolean copyCoordinatesPressed = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_B) == GLFW.GLFW_PRESS;
             if (isEnabled("Copy Coordinates") && copyCoordinatesPressed && !copyCoordinatesWasPressed && client.screen == null && client.player != null) {
@@ -121,7 +138,9 @@ public final class PulseRebornClient implements ClientModInitializer {
                 || key == GLFW.GLFW_KEY_G || key == GLFW.GLFW_KEY_M
                 || key == GLFW.GLFW_KEY_N || key == GLFW.GLFW_KEY_F6
                 || key == GLFW.GLFW_KEY_F7 || key == GLFW.GLFW_KEY_F8
-                || key == GLFW.GLFW_KEY_B || key == GLFW.GLFW_KEY_C;
+                || key == GLFW.GLFW_KEY_B || key == GLFW.GLFW_KEY_C
+                || key == GLFW.GLFW_KEY_EQUAL || key == GLFW.GLFW_KEY_MINUS
+                || key == GLFW.GLFW_KEY_KP_ADD || key == GLFW.GLFW_KEY_KP_SUBTRACT;
     }
 
     private static boolean isEnabled(String name) {
