@@ -45,6 +45,7 @@ public final class NotificationFeature {
 
             int animatedLeft = left + slide;
             int animatedRight = right + slide;
+            int accent = entry.enabled() ? HudLayout.color("Notifications", 0xFFB36BFF) : 0xFF8A8495;
             graphics.fill(animatedLeft, y, animatedRight, y + 22, withAlpha(0x00161420, alpha));
             graphics.fill(animatedLeft, y, animatedLeft + 3, y + 22,
                     withAlpha(accent, alpha));
@@ -52,7 +53,7 @@ public final class NotificationFeature {
                     withAlpha(0x00F4F0FA, alpha), true);
             int progressWidth = Math.max(0, Math.round((textWidth + 24) * (1.0F - age / (float) LIFETIME_MS)));
             graphics.fill(animatedLeft, y + 20, animatedLeft + progressWidth, y + 22,
-                    withAlpha(entry.enabled() ? 0x00B36BFF : 0x008A8495, alpha));
+                    withAlpha(accent, alpha));
             y += 27;
         }
     }
