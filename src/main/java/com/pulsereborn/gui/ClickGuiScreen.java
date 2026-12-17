@@ -35,7 +35,11 @@ public final class ClickGuiScreen extends Screen {
     private int sidebarWidth() { return Math.min(150, panelWidth() / 3); }
     private int listTop() { return top() + 94; }
     private int listBottom() { return top() + panelHeight() - 42; }
-    private int rowHeight() { return 43; }
+    private int rowHeight() { return isEnabled("Compact Mode") ? 32 : 43; }
+
+    private static boolean isEnabled(String name) {
+        return ModuleManager.all().stream().anyMatch(module -> module.name().equals(name) && module.enabled());
+    }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
