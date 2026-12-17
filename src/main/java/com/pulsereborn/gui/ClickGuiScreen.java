@@ -5,6 +5,7 @@ import com.pulsereborn.module.ModuleEntry;
 import com.pulsereborn.module.ModuleManager;
 import com.pulsereborn.client.PulseRebornClient;
 import com.pulsereborn.feature.ZoomFeature;
+import com.pulsereborn.feature.FullBrightFeature;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -129,8 +130,11 @@ public final class ClickGuiScreen extends Screen {
                     && mouseY >= ry && mouseY <= ry + row - 4;
             g.fill(contentX, ry, contentRight, ry + row - 4, hovered ? ROW_HOVER : ROW);
             g.drawString(font, module.name(), contentX + 11, ry + 6, TEXT, false);
-            if ("Zoom".equals(module.name())) {
-                g.drawString(font, "FOV: " + ZoomFeature.zoomFov(), contentX + 11, ry + 20, MUTED, false);
+            if ("Zoom".equals(module.name()) || "FullBright".equals(module.name())) {
+                String setting = "Zoom".equals(module.name())
+                        ? "FOV: " + ZoomFeature.zoomFov()
+                        : "Gamma: " + FullBrightFeature.gammaPercent() + "%";
+                g.drawString(font, setting, contentX + 11, ry + 20, MUTED, false);
                 int minusX = contentX + 83;
                 int plusX = contentX + 108;
                 int controlY = ry + (rowHeight() == 32 ? 14 : 17);
@@ -242,13 +246,16 @@ public final class ClickGuiScreen extends Screen {
                 ModuleEntry clicked = modules.get(index);
                 int rowY = listTop() + index * rowHeight() - scroll;
                 int controlY = rowY + (rowHeight() == 32 ? 14 : 17);
-                if ("Zoom".equals(clicked.name()) && mouseY >= controlY && mouseY <= controlY + 15) {
+                if (("Zoom".equals(clicked.name()) || "FullBright".equals(clicked.name()))
+                        && mouseY >= controlY && mouseY <= controlY + 15) {
                     if (mouseX >= contentX + 83 && mouseX <= contentX + 103) {
-                        ZoomFeature.setZoomFov(ZoomFeature.zoomFov() - 5);
+                        if ("Zoom".equals(clicked.name())) ZoomFeature.setZoomFov(ZoomFeature.zoomFov() - 5);
+                        else FullBrightFeature.setGammaPercent(FullBrightFeature.gammaPercent() - 5);
                         return true;
                     }
                     if (mouseX >= contentX + 108 && mouseX <= contentX + 128) {
-                        ZoomFeature.setZoomFov(ZoomFeature.zoomFov() + 5);
+                        if ("Zoom".equals(clicked.name())) ZoomFeature.setZoomFov(ZoomFeature.zoomFov() + 5);
+                        else FullBrightFeature.setGammaPercent(FullBrightFeature.gammaPercent() + 5);
                         return true;
                     }
                 }
