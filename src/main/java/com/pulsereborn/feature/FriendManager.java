@@ -43,7 +43,7 @@ public final class FriendManager {
         return out.toString();
     }
 
-    public static boolean isFriend(UUID id) { return FRIENDS.containsKey(id); }
+    public static boolean remove(Player player) { return player != null && FRIENDS.remove(player.getUUID()) != null; }\n\n    public static boolean isFriend(UUID id) { return FRIENDS.containsKey(id); }
     public static Map<UUID, String> all() { return Map.copyOf(FRIENDS); }
 
     public static String onlineSummary(Minecraft client) {
