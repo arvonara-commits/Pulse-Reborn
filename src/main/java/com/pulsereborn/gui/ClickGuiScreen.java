@@ -133,10 +133,11 @@ public final class ClickGuiScreen extends Screen {
                 g.drawString(font, "FOV: " + ZoomFeature.zoomFov(), contentX + 11, ry + 20, MUTED, false);
                 int minusX = contentX + 83;
                 int plusX = contentX + 108;
-                g.fill(minusX, ry + 17, minusX + 20, ry + 34, 0xFF393342);
-                g.fill(plusX, ry + 17, plusX + 20, ry + 34, PURPLE_DARK);
-                g.drawString(font, "-", minusX + 7, ry + 21, TEXT, false);
-                g.drawString(font, "+", plusX + 6, ry + 21, TEXT, false);
+                int controlY = ry + (rowHeight() == 32 ? 14 : 17);
+                g.fill(minusX, controlY, minusX + 20, controlY + 15, 0xFF393342);
+                g.fill(plusX, controlY, plusX + 20, controlY + 15, PURPLE_DARK);
+                g.drawString(font, "-", minusX + 7, controlY + 4, TEXT, false);
+                g.drawString(font, "+", plusX + 6, controlY + 4, TEXT, false);
             } else {
                 g.drawString(font, module.description(), contentX + 11, ry + 20, MUTED, false);
             }
@@ -240,7 +241,8 @@ public final class ClickGuiScreen extends Screen {
             if (index >= 0 && index < modules.size()) {
                 ModuleEntry clicked = modules.get(index);
                 int rowY = listTop() + index * rowHeight() - scroll;
-                if ("Zoom".equals(clicked.name()) && mouseY >= rowY + 17 && mouseY <= rowY + 34) {
+                int controlY = rowY + (rowHeight() == 32 ? 14 : 17);
+                if ("Zoom".equals(clicked.name()) && mouseY >= controlY && mouseY <= controlY + 15) {
                     if (mouseX >= contentX + 83 && mouseX <= contentX + 103) {
                         ZoomFeature.setZoomFov(ZoomFeature.zoomFov() - 5);
                         return true;
