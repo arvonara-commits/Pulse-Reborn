@@ -48,7 +48,7 @@ public final class HudFeature {
 
         if (enabled("Biome") && client.level != null) {
             String biome = client.level.getBiome(client.player.blockPosition()).unwrapKey()
-                    .map(key -> key.location().toString()).orElse("unknown");
+                    .map(key -> key.identifier().toString()).orElse("unknown");
             int separator = biome.indexOf(':');
             if (separator >= 0) biome = biome.substring(separator + 1);
             drawText(client, g, "Biome", "Biome: " + biome, TEXT, false);
@@ -60,7 +60,7 @@ public final class HudFeature {
         }
 
         if (enabled("Dimension") && client.level != null) {
-            String dimension = client.level.dimension().location().toString();
+            String dimension = client.level.dimension().identifier().toString();
             int separator = dimension.indexOf(':');
             if (separator >= 0) dimension = dimension.substring(separator + 1);
             drawText(client, g, "Dimension", "Dimension: " + dimension, TEXT, false);
