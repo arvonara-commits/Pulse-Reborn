@@ -22,6 +22,7 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 - Enable Target HUD in the HUD category to show the living entity under your crosshair, its health and distance; its position can be moved in the HUD editor
 - Enable Keystrokes in the HUD category to display live WASD, Space and Shift states; move and recolor it in the HUD editor
 - In ClickGUI, use the Enabled filter to show only active modules; switch it off to browse the full category
+- ClickGUI category labels show active-module counts; filtered module rows always toggle the correct entry
 - Enable Copy Coordinates in Misc and press B to copy your current XYZ coordinates
 - B: copy current XYZ coordinates to the clipboard with an on-screen confirmation
 - M: save a permanent waypoint at your current position
