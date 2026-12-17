@@ -75,7 +75,23 @@ public final class HudEditorScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean doubleClick) {
-        if (click.button() == 1) {\n            for (ModuleEntry module : ModuleManager.byCategory(ModuleCategory.HUD)) {\n                int anchorX = HudLayout.x(module.name());\n                int wy = HudLayout.y(module.name());\n                boolean rightAnchored = isRightAnchored(module.name());\n                int wx = rightAnchored && !HudLayout.hasCustomX(module.name()) ? width - 7 : anchorX;\n                int previewLeft = rightAnchored ? wx - font.width(module.name()) - 6 : wx;\n                if (click.x() >= previewLeft - 4 && click.x() <= previewLeft + font.width(module.name()) + 6\n                        && click.y() >= wy - 3 && click.y() <= wy + 14) {\n                    HudLayout.cycleColor(module.name());\n                    ConfigManager.save();\n                    return true;\n                }\n            }\n            return super.mouseClicked(click, doubleClick);\n        }\n        if (click.button() != 0) return super.mouseClicked(click, doubleClick);
+        if (click.button() == 1) {
+            for (ModuleEntry module : ModuleManager.byCategory(ModuleCategory.HUD)) {
+                int anchorX = HudLayout.x(module.name());
+                int wy = HudLayout.y(module.name());
+                boolean rightAnchored = isRightAnchored(module.name());
+                int wx = rightAnchored && !HudLayout.hasCustomX(module.name()) ? width - 7 : anchorX;
+                int previewLeft = rightAnchored ? wx - font.width(module.name()) - 6 : wx;
+                if (click.x() >= previewLeft - 4 && click.x() <= previewLeft + font.width(module.name()) + 6
+                        && click.y() >= wy - 3 && click.y() <= wy + 14) {
+                    HudLayout.cycleColor(module.name());
+                    ConfigManager.save();
+                    return true;
+                }
+            }
+            return super.mouseClicked(click, doubleClick);
+        }
+        if (click.button() != 0) return super.mouseClicked(click, doubleClick);
 
         List<ModuleEntry> widgets = ModuleManager.byCategory(ModuleCategory.HUD);
         for (ModuleEntry module : widgets) {
