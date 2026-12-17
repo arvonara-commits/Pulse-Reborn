@@ -8,19 +8,20 @@ GitHub Actions runs `gradle build` on pushes and pull requests. A successful bui
 
 ## Current project status
 
-This repository is an early development scaffold. The ClickGUI, module registry, basic HUD display, configuration persistence, and FullBright option are present in the current source tree. Most other listed module names are placeholders and are not implemented yet.
+The current development branch includes the Fabric client core, module registry, ClickGUI, persistent module configuration, independent HUD widget positions, HUD editor, animated module notifications, Toggle Sprint, FullBright, and Armor Status.
+
+HUD widget colors can be changed from the HUD editor. Many Visuals and Combat modules are still planned and are not implemented; do not treat their presence in a category as a working feature. This is a development build, not a finished 1.0.0 release.
 
 ## Controls
 
 - Right Shift: open the ClickGUI
-- Escape: close the ClickGUI
+- H: open the HUD editor
+- HUD editor, left-drag a preview: move that widget
+- HUD editor, right-click a preview: cycle its accent color
+- Escape: close the current screen
 
-Do not treat this development build as a finished 1.0.0 release.
+HUD positions and custom colors are stored in `config/pulse-reborn.properties`.
 
-CI uses the current Gradle setup action and Gradle 9.2.
+## Notifications
 
-Build runner pins Gradle 9.2.1 to match the Loom 1.14 minimum.
-
-## Client notifications
-
-When the Notifications module is enabled, Pulse Reborn displays a short on-screen message whenever a module is enabled or disabled.
+When the Notifications module is enabled, Pulse Reborn displays a short animated on-screen message whenever a module is enabled or disabled.
