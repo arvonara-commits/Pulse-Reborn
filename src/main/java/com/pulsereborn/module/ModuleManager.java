@@ -6,22 +6,22 @@ import java.util.List;
 public final class ModuleManager {
     private static final List<ModuleEntry> MODULES = new ArrayList<>();
     static {
-        add("Fog", "Client-side fog display option", ModuleCategory.VISUALS);
-        add("World Color", "Adjust world color presentation", ModuleCategory.VISUALS);
+        add("Fog", "Planned: fog display option (not implemented)", ModuleCategory.VISUALS);
+        add("World Color", "Planned: world color effect (not implemented)", ModuleCategory.VISUALS);
         add("FullBright", "Brighter client-side world view", ModuleCategory.VISUALS);
-        add("Custom Sky", "Customize the sky appearance", ModuleCategory.VISUALS);
-        add("China Hat", "Decorative player cosmetic", ModuleCategory.VISUALS);
-        add("Target Spheres", "Decorative target particles", ModuleCategory.VISUALS);
-        add("Target HUD", "Display target information", ModuleCategory.VISUALS);
-        add("Trails", "Decorative movement trails", ModuleCategory.VISUALS);
-        add("Particles", "Customize ambient particles", ModuleCategory.VISUALS);
-        add("HitParticles", "Customize hit particle visuals", ModuleCategory.VISUALS);
-        add("Damage Color", "Change damage overlay color", ModuleCategory.VISUALS);
-        add("Tracers", "Visual lines to entities", ModuleCategory.VISUALS);
-        add("2D ESP", "2D entity outlines", ModuleCategory.VISUALS);
-        add("NameTags", "Customize name tag display", ModuleCategory.VISUALS);
-        add("Item ESP", "Highlight dropped items", ModuleCategory.VISUALS);
-        add("NoRender", "Hide selected visual effects", ModuleCategory.VISUALS);
+        add("Custom Sky", "Planned: sky customization (not implemented)", ModuleCategory.VISUALS);
+        add("China Hat", "Planned: player cosmetic (not implemented)", ModuleCategory.VISUALS);
+        add("Target Spheres", "Planned: target effect (not implemented)", ModuleCategory.VISUALS);
+        add("Target HUD", "Planned: target info (not implemented)", ModuleCategory.VISUALS);
+        add("Trails", "Planned: movement trails (not implemented)", ModuleCategory.VISUALS);
+        add("Particles", "Planned: particle controls (not implemented)", ModuleCategory.VISUALS);
+        add("HitParticles", "Planned: hit effects (not implemented)", ModuleCategory.VISUALS);
+        add("Damage Color", "Planned: damage tint (not implemented)", ModuleCategory.VISUALS);
+        add("Tracers", "Planned: entity lines (not implemented)", ModuleCategory.VISUALS);
+        add("2D ESP", "Planned: entity boxes (not implemented)", ModuleCategory.VISUALS);
+        add("NameTags", "Planned: name tags (not implemented)", ModuleCategory.VISUALS);
+        add("Item ESP", "Planned: item highlight (not implemented)", ModuleCategory.VISUALS);
+        add("NoRender", "Planned: hide effects (not implemented)", ModuleCategory.VISUALS);
 
         add("Array List", "Show enabled module names", ModuleCategory.HUD);
         add("Watermark", "Show Pulse Reborn branding", ModuleCategory.HUD);
@@ -30,7 +30,7 @@ public final class ModuleManager {
         add("Clock", "Display local play-session clock", ModuleCategory.HUD);
         add("Ping", "Display server connection latency", ModuleCategory.HUD);
 
-        add("Toggle Sprint", "Remember sprint key state", ModuleCategory.MOVEMENT);
+        add("Toggle Sprint", "Auto-sprint while moving forward", ModuleCategory.MOVEMENT);
         add("Motion View", "Display movement information", ModuleCategory.MOVEMENT);
 
         add("Block Outline", "Customize block selection outline", ModuleCategory.RENDER);
