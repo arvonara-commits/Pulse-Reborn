@@ -93,7 +93,6 @@ public final class HudEditorScreen extends Screen {
     public boolean mouseDragged(MouseButtonEvent click, double dragX, double dragY) {
         if (draggingHud && click.button() == 0) {
             HudLayout.setPosition((int) (click.x() - dragOffsetX), (int) (click.y() - dragOffsetY));
-            ConfigManager.save();
             return true;
         }
         return super.mouseDragged(click, dragX, dragY);
@@ -103,6 +102,7 @@ public final class HudEditorScreen extends Screen {
     public boolean mouseReleased(MouseButtonEvent click) {
         if (click.button() == 0 && draggingHud) {
             draggingHud = false;
+            ConfigManager.save();
             return true;
         }
         return super.mouseReleased(click);
