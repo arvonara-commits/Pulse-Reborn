@@ -9,6 +9,8 @@ import net.minecraft.world.item.Items;
 /** Moves a carried shield into an empty offhand without replacing other offhand items. */
 public final class AutoShieldFeature {
     private static long lastEquipTick = Long.MIN_VALUE;
+    private static net.minecraft.client.multiplayer.ClientLevel lastLevel;
+    private static java.util.UUID lastPlayerId;
 
     private AutoShieldFeature() {}
 
@@ -22,6 +24,11 @@ public final class AutoShieldFeature {
         // Do not race Auto Totem when health is critical and a totem is available.
         if (player.getHealth() + player.getAbsorptionAmount() <= AutoTotemFeature.healthThreshold() && hasTotem(player)) return;
 
+        if (client.level != lastLevel || !player.getUUID().equals(lastPlayerId)) {
+            lastLevel = client.level;
+            lastPlayerId = player.getUUID();
+            lastEquipTick = Long.MIN_VALUE;
+        }
         long now = client.level.getGameTime();
         if (lastEquipTick != Long.MIN_VALUE && now >= lastEquipTick && now - lastEquipTick < 40L) return;
 
@@ -60,5 +67,7 @@ public final class AutoShieldFeature {
 
     public static void reset() {
         lastEquipTick = Long.MIN_VALUE;
+        lastLevel = null;
+        lastPlayerId = null;
     }
 }
