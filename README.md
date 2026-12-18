@@ -77,4 +77,4 @@ When the Notifications module is enabled, Pulse Reborn displays a short animated
 
 ## Movement
 
-Enable Auto Walk in Movement to keep moving forward without holding the forward key. Physical forward input and remapped forward keys remain supported. Enable Auto Jump to repeatedly jump while moving forward; the physical jump key and its remapping are preserved.
+Enable Auto Walk in Movement to keep moving forward without holding the forward key. Physical W input remains supported. Enable Auto Jump to repeatedly jump while moving forward; physical Space input is preserved.
