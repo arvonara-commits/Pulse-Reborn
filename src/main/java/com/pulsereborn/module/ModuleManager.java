@@ -59,7 +59,7 @@ public final class ModuleManager {
 
         add("Sound Settings", "Planned: client sound preferences (not implemented)", ModuleCategory.MISC);
         add("Copy Coordinates", "Copy your current XYZ coordinates to the clipboard", ModuleCategory.MISC);
-        add("Auto Tool", "Select the fastest hotbar tool while mining blocks", ModuleCategory.MISC);
+        add("Auto Tool", "Select the fastest hotbar tool while mining blocks", ModuleCategory.MISC);\n        add("Auto Eat", "Automatically eat food from the hotbar when hungry", ModuleCategory.MISC);
         add("Auto Swap", "Swap offhand totem with a named sphere or talisman using its keybind", ModuleCategory.MISC);
         add("Notifications", "Show animated client notifications", ModuleCategory.HUD);
         add("HUD Backgrounds", "Show subtle panels behind HUD widgets", ModuleCategory.HUD);
