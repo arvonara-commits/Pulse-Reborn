@@ -10,6 +10,7 @@ public final class AutoRefillFeature {
     private static final int LOW_STACK_THRESHOLD = 8;
     private static long lastRefillTick = Long.MIN_VALUE;
     private static final ItemStack[] LAST_HOTBAR_STACKS = new ItemStack[9];
+    private static java.util.UUID lastPlayerId;
 
     private AutoRefillFeature() {}
 
@@ -18,6 +19,11 @@ public final class AutoRefillFeature {
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null
                 || client.screen != null || player.isDeadOrDying()) return;
+
+        if (!player.getUUID().equals(lastPlayerId)) {
+            reset();
+            lastPlayerId = player.getUUID();
+        }
 
         long now = client.level.getGameTime();
         if (lastRefillTick != Long.MIN_VALUE && now >= lastRefillTick && now - lastRefillTick < 10L) return;
