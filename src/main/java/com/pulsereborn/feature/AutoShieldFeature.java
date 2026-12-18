@@ -21,13 +21,28 @@ public final class AutoShieldFeature {
         long now = client.level.getGameTime();
         if (lastEquipTick != Long.MIN_VALUE && now >= lastEquipTick && now - lastEquipTick < 40L) return;
 
+        int bestSlot = -1;
+        float bestDurability = -1.0F;
+        // Search main inventory and hotbar; prefer the most durable shield.
         for (int slot = 9; slot <= 44; slot++) {
-            if (!player.inventoryMenu.getSlot(slot).getItem().is(Items.SHIELD)) continue;
+            var stack = player.inventoryMenu.getSlot(slot).getItem();
+            if (stack.isEmpty() || !stack.is(Items.SHIELD)) continue;
+            float durability = stack.isDamageableItem()
+                    ? (stack.getMaxDamage() - stack.getDamageValue()) * 100.0F / stack.getMaxDamage()
+                    : 100.0F;
+            // On equal durability, prefer the hotbar for quicker access during combat.
+            boolean hotbar = slot >= 36;
+            boolean bestIsHotbar = bestSlot >= 36;
+            if (durability > bestDurability || (durability == bestDurability && hotbar && !bestIsHotbar)) {
+                bestDurability = durability;
+                bestSlot = slot;
+            }
+        }
+        if (bestSlot >= 0) {
             client.gameMode.handleInventoryMouseClick(
-                    player.inventoryMenu.containerId, slot, 40, ClickType.SWAP, player);
+                    player.inventoryMenu.containerId, bestSlot, 40, ClickType.SWAP, player);
             lastEquipTick = now;
             player.displayClientMessage(Component.literal("Auto Shield: equipped in offhand"), true);
-            return;
         }
     }
 
