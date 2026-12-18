@@ -15,6 +15,7 @@ import com.pulsereborn.feature.AutoToolFeature;
 import com.pulsereborn.feature.AutoSwapFeature;
 import com.pulsereborn.feature.AutoEatFeature;
 import com.pulsereborn.feature.AutoTotemFeature;
+import com.pulsereborn.feature.AutoArmorFeature;
 import com.pulsereborn.module.ModuleManager;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.api.ClientModInitializer;
@@ -68,6 +69,7 @@ public final class PulseRebornClient implements ClientModInitializer {
             AutoToolFeature.tick(isEnabled("Auto Tool"));
             AutoEatFeature.tick(isEnabled("Auto Eat"));
             AutoTotemFeature.tick(isEnabled("Auto Totem"));
+            AutoArmorFeature.tick(isEnabled("Auto Armor"));
             if (client.getWindow() == null) return;
             for (com.pulsereborn.module.ModuleEntry module : ModuleManager.all()) {
                 int key = module.keybind();
