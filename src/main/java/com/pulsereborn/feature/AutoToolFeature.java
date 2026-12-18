@@ -8,11 +8,22 @@ public final class AutoToolFeature {
     private static int originalSlot = -1;
     private static int lastAutoSlot = -1;
     private static boolean manualOverride;
+    private static net.minecraft.world.entity.player.Player lastPlayer;
+    private static net.minecraft.client.multiplayer.ClientLevel lastLevel;
 
     private AutoToolFeature() {}
 
     public static void tick(boolean enabled) {
         Minecraft client = Minecraft.getInstance();
+        if (client.player != null && client.level != null
+                && (client.player != lastPlayer || client.level != lastLevel)) {
+            // Do not apply a previous player's saved hotbar slot to a respawn/new session.
+            originalSlot = -1;
+            lastAutoSlot = -1;
+            manualOverride = false;
+            lastPlayer = client.player;
+            lastLevel = client.level;
+        }
         if (!enabled || client.player == null || client.level == null || client.screen != null
                 || client.hitResult == null || !client.options.keyAttack.isDown()
                 || !(client.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)) {
@@ -69,6 +80,8 @@ public final class AutoToolFeature {
         originalSlot = -1;
         lastAutoSlot = -1;
         manualOverride = false;
+        lastPlayer = null;
+        lastLevel = null;
     }
 
     public static void reset() {
