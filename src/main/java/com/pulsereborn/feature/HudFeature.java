@@ -281,7 +281,7 @@ public final class HudFeature {
                     weakestPiece = armorNames[i];
                 }
             }
-            if (weakestPiece != null && weakestPercent <= 20) {
+            if (weakestPiece != null && weakestPercent <= DurabilityWarningFeature.threshold()) {
                 drawText(client, g, "Durability Warning",
                         weakestPiece + " durability: " + weakestPercent + "%", 0xFFFF5555, true);
             }
