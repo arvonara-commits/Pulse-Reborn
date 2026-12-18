@@ -54,6 +54,7 @@ public final class ModuleManager {
         add("Auto Swap", "Swap offhand totem with a named sphere or talisman using its keybind", ModuleCategory.MISC);
         add("Auto Totem", "Equip a carried totem in the offhand at critical health", ModuleCategory.COMBAT);
         add("Auto Armor", "Equip armor from inventory into empty armor slots", ModuleCategory.COMBAT);
+        add("Auto Shield", "Equip a carried shield into an empty offhand", ModuleCategory.COMBAT);
         add("Notifications", "Show animated client notifications", ModuleCategory.HUD);
         add("HUD Backgrounds", "Show subtle panels behind HUD widgets", ModuleCategory.HUD);
         add("HUD Bars", "Show progress bars for health, hunger and experience", ModuleCategory.HUD);
