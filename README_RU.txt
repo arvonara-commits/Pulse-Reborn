@@ -28,13 +28,13 @@ GitHub Actions автоматически собирает JAR при push и pu
 ## ClickGUI и настройки
 
 В ClickGUI доступны категории модулей, строка поиска, фильтр Enabled и индивидуальные назначения клавиш.
-Zoom, FullBright, Auto Totem и Auto Refill имеют кнопки −/+ для настройки прямо в строке модуля.
+Zoom, FullBright, Auto Totem, Auto Refill, Auto Eat и Durability Warning имеют кнопки −/+ для настройки прямо в строке модуля.
 Настройки и состояние модулей сохраняются в config/pulse-reborn.properties.
 
 ## HUD
 
 В категории HUD доступны Watermark, Array List, FPS, Coordinates, Clock, Direction, Biome, Dimension, World Time, Day Counter, Chunk Coordinates, Portal Coordinates, Light Level, Ping, Health, Food Level, XP Level, Armor Status, Totem Counter, Totem Warning, Held Item, Offhand Item, Arrow Counter, Rocket Counter, Target HUD, Keystrokes, Armor Warning, Durability Warning, Friends HUD и Waypoint HUD.
-Также доступны HUD Backgrounds, HUD Bars, Notifications и Quick Marker Display.
+Также доступны HUD Backgrounds, HUD Bars, Notifications и Quick Marker Display. Durability Warning показывает красное предупреждение о самой изношенной надетой броне при достижении настраиваемого порога 1–100% (по умолчанию 20%).
 
 В редакторе HUD:
 - ЛКМ и перетаскивание — переместить виджет.
