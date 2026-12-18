@@ -53,6 +53,7 @@ public final class AutoRefillFeature {
             if (replacement < 0) continue;
 
             // SWAP button 0-8 targets the corresponding hotbar slot.
+            if (!InventoryActionGate.tryAcquire(client)) return;
             client.gameMode.handleInventoryMouseClick(
                     player.inventoryMenu.containerId, replacement, hotbar, ClickType.SWAP, player);
             lastRefillTick = now;
