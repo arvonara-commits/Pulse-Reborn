@@ -54,7 +54,7 @@ public final class AutoEatFeature {
     private static int findFood(Player player) {
         for (int slot = 0; slot < 9; slot++) {
             ItemStack stack = player.getInventory().getItem(slot);
-            if (!stack.isEmpty() && stack.isEdible()) return slot;
+            if (!stack.isEmpty() && stack.has(DataComponents.FOOD)) return slot;
         }
         return -1;
     }
