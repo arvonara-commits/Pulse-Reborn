@@ -25,15 +25,17 @@ public final class AutoTotemFeature {
 
         long now = client.level.getGameTime();
         if (lastAttemptTick != Long.MIN_VALUE && now >= lastAttemptTick && now - lastAttemptTick < 40L) return;
-        lastAttemptTick = now;
-
         int totemSlot = findTotemSlot(player);
         if (totemSlot < 0) {
+            lastAttemptTick = now;
             player.displayClientMessage(Component.literal("Auto Totem: no totem found in inventory"), true);
             return;
         }
 
+        // A different inventory module may own this tick. Do not start the 40-tick
+        // cooldown until the swap is actually allowed, so the emergency action retries promptly.
         if (!InventoryActionGate.tryAcquire(client)) return;
+        lastAttemptTick = now;
         client.gameMode.handleInventoryMouseClick(
                 player.inventoryMenu.containerId, totemSlot, 40, ClickType.SWAP, player);
         player.displayClientMessage(Component.literal("Auto Totem: equipped in offhand"), true);
