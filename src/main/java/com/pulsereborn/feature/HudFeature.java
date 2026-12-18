@@ -259,22 +259,24 @@ public final class HudFeature {
         }
 
         if (enabled("Durability Warning")) {
-            String warning = null;
-            for (var entry : List.of(
-                    new java.util.AbstractMap.SimpleEntry<>("Helmet", client.player.getItemBySlot(EquipmentSlot.HEAD)),
-                    new java.util.AbstractMap.SimpleEntry<>("Chestplate", client.player.getItemBySlot(EquipmentSlot.CHEST)),
-                    new java.util.AbstractMap.SimpleEntry<>("Leggings", client.player.getItemBySlot(EquipmentSlot.LEGS)),
-                    new java.util.AbstractMap.SimpleEntry<>("Boots", client.player.getItemBySlot(EquipmentSlot.FEET)))) {
-                var stack = entry.getValue();
+            String weakestPiece = null;
+            int weakestPercent = 101;
+            String[] armorNames = {"Helmet", "Chestplate", "Leggings", "Boots"};
+            EquipmentSlot[] armorSlots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+            for (int i = 0; i < armorSlots.length; i++) {
+                var stack = client.player.getItemBySlot(armorSlots[i]);
                 if (stack.isEmpty() || stack.getMaxDamage() <= 0) continue;
                 int remaining = Math.max(0, stack.getMaxDamage() - stack.getDamageValue());
                 int percent = Math.round(remaining * 100.0F / stack.getMaxDamage());
-                if (percent <= 20) {
-                    warning = entry.getKey() + " durability: " + percent + "%";
-                    break;
+                if (percent < weakestPercent) {
+                    weakestPercent = percent;
+                    weakestPiece = armorNames[i];
                 }
             }
-            if (warning != null) drawText(client, g, "Durability Warning", warning, 0xFFFF5555, true);
+            if (weakestPiece != null && weakestPercent <= 20) {
+                drawText(client, g, "Durability Warning",
+                        weakestPiece + " durability: " + weakestPercent + "%", 0xFFFF5555, true);
+            }
         }
 
         if (enabled("Armor Status")) {
