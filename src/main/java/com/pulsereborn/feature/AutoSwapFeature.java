@@ -24,8 +24,12 @@ public final class AutoSwapFeature {
             return;
         }
 
-        // Prefer hotbar items so the swap uses the most accessible matching item.
-        int targetSlot = findTargetSlot(player, holdingTotem, 36, 44);
+        // Prioritize the center hotbar slot (key 5), visually below the offhand slot.
+        int targetSlot = findTargetSlot(player, holdingTotem, 40, 40);
+        if (targetSlot < 0) {
+            targetSlot = findTargetSlot(player, holdingTotem, 36, 39);
+            if (targetSlot < 0) targetSlot = findTargetSlot(player, holdingTotem, 41, 44);
+        }
         if (targetSlot < 0) targetSlot = findTargetSlot(player, holdingTotem, 9, 35);
 
         if (targetSlot < 0) {
