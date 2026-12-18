@@ -1,0 +1,50 @@
+package com.pulsereborn.feature;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.component.Equippable;
+import net.minecraft.core.component.DataComponents;
+
+/** Fills empty armor slots from the player's inventory. */
+public final class AutoArmorFeature {
+    private static long lastEquipTick = Long.MIN_VALUE;
+
+    private AutoArmorFeature() {}
+
+    public static void tick(boolean enabled) {
+        Minecraft client = Minecraft.getInstance();
+        Player player = client.player;
+        if (!enabled || player == null || client.level == null || client.gameMode == null
+                || client.screen != null || player.isDeadOrDying()) return;
+
+        long now = client.level.getGameTime();
+        if (lastEquipTick != Long.MIN_VALUE && now >= lastEquipTick && now - lastEquipTick < 10L) return;
+        for (EquipmentSlot armorSlot : new EquipmentSlot[]{
+                EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            if (!player.getItemBySlot(armorSlot).isEmpty()) continue;
+            int candidate = findArmorSlot(player, armorSlot);
+            if (candidate < 0) continue;
+            client.gameMode.handleInventoryMouseClick(
+                    player.inventoryMenu.containerId, candidate, 0, ClickType.QUICK_MOVE, player);
+            lastEquipTick = now;
+            return;
+        }
+    }
+
+    private static int findArmorSlot(Player player, EquipmentSlot target) {
+        // Player inventory menu slots 9-35 are the main inventory; 36-44 are the hotbar.
+        for (int slot = 9; slot <= 44; slot++) {
+            var stack = player.inventoryMenu.getSlot(slot).getItem();
+            if (stack.isEmpty()) continue;
+            Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+            if (equippable != null && equippable.slot() == target) return slot;
+        }
+        return -1;
+    }
+
+    public static void reset() {
+        lastEquipTick = Long.MIN_VALUE;
+    }
+}
