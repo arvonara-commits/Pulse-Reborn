@@ -42,6 +42,7 @@ public final class AutoShieldFeature {
             }
         }
         if (bestSlot >= 0) {
+            if (!InventoryActionGate.tryAcquire(client)) return;
             client.gameMode.handleInventoryMouseClick(
                     player.inventoryMenu.containerId, bestSlot, 40, ClickType.SWAP, player);
             lastEquipTick = now;
