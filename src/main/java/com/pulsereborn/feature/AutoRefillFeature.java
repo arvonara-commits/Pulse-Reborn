@@ -1,0 +1,55 @@
+package com.pulsereborn.feature;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.ItemStack;
+
+/** Replaces low, stackable hotbar stacks with matching larger stacks from the main inventory. */
+public final class AutoRefillFeature {
+    private static final int LOW_STACK_THRESHOLD = 8;
+    private static long lastRefillTick = Long.MIN_VALUE;
+
+    private AutoRefillFeature() {}
+
+    public static void tick(boolean enabled) {
+        Minecraft client = Minecraft.getInstance();
+        Player player = client.player;
+        if (!enabled || player == null || client.level == null || client.gameMode == null
+                || client.screen != null || player.isDeadOrDying()) return;
+
+        long now = client.level.getGameTime();
+        if (lastRefillTick != Long.MIN_VALUE && now >= lastRefillTick && now - lastRefillTick < 10L) return;
+
+        for (int hotbar = 0; hotbar < 9; hotbar++) {
+            ItemStack current = player.getInventory().getItem(hotbar);
+            if (current.isEmpty() || !current.isStackable() || current.getCount() > LOW_STACK_THRESHOLD) continue;
+
+            int replacement = findMatchingStack(player, current);
+            if (replacement < 0) continue;
+
+            // SWAP button 0-8 targets the corresponding hotbar slot.
+            client.gameMode.handleInventoryMouseClick(
+                    player.inventoryMenu.containerId, replacement, hotbar, ClickType.SWAP, player);
+            lastRefillTick = now;
+            return;
+        }
+    }
+
+    private static int findMatchingStack(Player player, ItemStack hotbarStack) {
+        for (int menuSlot = 9; menuSlot <= 35; menuSlot++) {
+            ItemStack candidate = player.inventoryMenu.getSlot(menuSlot).getItem();
+            if (candidate.isEmpty() || !candidate.isStackable()) continue;
+            if (candidate.getItem() == hotbarStack.getItem()
+                    && candidate.getComponents().equals(hotbarStack.getComponents())
+                    && candidate.getCount() > hotbarStack.getCount()) {
+                return menuSlot;
+            }
+        }
+        return -1;
+    }
+
+    public static void reset() {
+        lastRefillTick = Long.MIN_VALUE;
+    }
+}
