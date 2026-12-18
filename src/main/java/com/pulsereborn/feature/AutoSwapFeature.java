@@ -7,14 +7,21 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.inventory.ClickType;
 
 import java.util.Locale;
+import java.util.UUID;
+import net.minecraft.client.multiplayer.ClientLevel;
 
 public final class AutoSwapFeature {
     private static boolean pendingSwap;
+    private static UUID pendingPlayerId;
+    private static ClientLevel pendingLevel;
 
     private AutoSwapFeature() {}
 
     public static void swap(Minecraft client) {
+        if (client == null || client.player == null || client.level == null) return;
         pendingSwap = true;
+        pendingPlayerId = client.player.getUUID();
+        pendingLevel = client.level;
         attemptSwap(client);
     }
 
@@ -24,8 +31,10 @@ public final class AutoSwapFeature {
     }
 
     private static void attemptSwap(Minecraft client) {
-        if (client == null || client.player == null || client.gameMode == null || client.screen != null) {
-            pendingSwap = false;
+        if (client == null || client.player == null || client.level == null || client.gameMode == null || client.screen != null
+                || pendingLevel != client.level || pendingPlayerId == null
+                || !pendingPlayerId.equals(client.player.getUUID())) {
+            reset();
             return;
         }
         Player player = client.player;
@@ -34,7 +43,7 @@ public final class AutoSwapFeature {
         boolean holdingSwapItem = isSphereOrTalisman(offhand);
 
         if (!holdingTotem && !holdingSwapItem) {
-            pendingSwap = false;
+            reset();
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                     "Auto Swap: put a totem, sphere or talisman in your offhand first"), true);
             return;
@@ -46,19 +55,25 @@ public final class AutoSwapFeature {
         if (targetSlot < 0) targetSlot = findTargetSlot(player, holdingTotem, 36, 44);
 
         if (targetSlot < 0) {
-            pendingSwap = false;
+            reset();
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                     holdingTotem ? "Auto Swap: sphere/talisman not found" : "Auto Swap: totem not found"), true);
             return;
         }
 
         if (!InventoryActionGate.tryAcquire(client)) return;
-        pendingSwap = false;
+        reset();
         String targetName = player.inventoryMenu.getSlot(targetSlot).getItem().getHoverName().getString();
         client.gameMode.handleInventoryMouseClick(
                 player.inventoryMenu.containerId, targetSlot, 40, ClickType.SWAP, player);
         player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                 "Auto Swap: " + targetName), true);
+    }
+
+    public static void reset() {
+        pendingSwap = false;
+        pendingPlayerId = null;
+        pendingLevel = null;
     }
 
     private static int findTargetSlot(Player player, boolean holdingTotem, int first, int last) {
