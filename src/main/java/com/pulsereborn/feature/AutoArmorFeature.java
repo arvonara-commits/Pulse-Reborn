@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.item.component.Equippable;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.core.component.DataComponents;
 
 /** Fills empty armor slots from the player's inventory. */
