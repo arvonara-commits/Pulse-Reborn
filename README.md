@@ -73,3 +73,8 @@ When the Notifications module is enabled, Pulse Reborn displays a short animated
 - Waypoint rows show whether the marker belongs to the current dimension and its distance when nearby in that dimension.
 - Duplicate or empty waypoint names are rejected with an on-screen message.
 - Client settings are written through a temporary file and replaced atomically when the filesystem supports it.
+
+
+## Movement
+
+Enable Auto Walk in Movement to keep moving forward without holding the forward key. Physical forward input and remapped forward keys remain supported.
