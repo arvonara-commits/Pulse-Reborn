@@ -34,10 +34,11 @@ public final class AutoSwapFeature {
             return;
         }
 
+        String targetName = player.inventoryMenu.getSlot(targetSlot).getItem().getHoverName().getString();
         client.gameMode.handleInventoryMouseClick(
                 player.inventoryMenu.containerId, targetSlot, 40, ClickType.SWAP, player);
         player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                holdingTotem ? "Swapped to sphere/talisman" : "Swapped to totem"), true);
+                "Auto Swap: " + targetName), true);
     }
 
     private static int findTargetSlot(Player player, boolean holdingTotem, int first, int last) {
