@@ -3,6 +3,7 @@ package com.pulsereborn.feature;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.core.component.DataComponents;
 import org.lwjgl.glfw.GLFW;
 
@@ -63,14 +64,17 @@ public final class AutoEatFeature {
     private static int findFood(Player player) {
         int bestSlot = -1;
         int bestNutrition = -1;
+        float bestSaturation = -1.0F;
         for (int slot = 0; slot < 9; slot++) {
             ItemStack stack = player.getInventory().getItem(slot);
-            if (stack.isEmpty()) continue;
+            if (stack.isEmpty() || stack.getItem() instanceof BlockItem) continue;
             var food = stack.get(DataComponents.FOOD);
             if (food == null) continue;
             int nutrition = food.nutrition();
-            if (nutrition > bestNutrition) {
+            float saturation = food.saturation();
+            if (nutrition > bestNutrition || (nutrition == bestNutrition && saturation > bestSaturation)) {
                 bestNutrition = nutrition;
+                bestSaturation = saturation;
                 bestSlot = slot;
             }
         }
