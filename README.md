@@ -39,11 +39,12 @@ HUD widget colors can be changed from the HUD editor. Only implemented modules a
 - N: delete the most recently saved permanent waypoint
 - HUD editor, left-drag a preview: move that widget (the quick marker preview starts at its bottom-left HUD location)
 - HUD editor, right-click a preview: cycle its accent color
+- HUD editor, middle-click a text-widget preview: cycle its text and panel scale (75–150%); non-text widgets do not offer scale controls
 - HUD editor, click “Reset positions”: restore automatic widget placement
 - HUD category, enable “HUD Backgrounds”: show subtle panels behind HUD widgets
 - Escape: close the current screen
 
-HUD positions and custom colors are stored in `config/pulse-reborn.properties`.
+HUD positions and custom colors are stored in `config/pulse-reborn.properties`. Automatic HUD anchors remain automatic after saving; legacy default-position entries are migrated so right-aligned widgets stay right-aligned.
 
 ## Friends and waypoints
 
