@@ -18,6 +18,9 @@ public final class AutoShieldFeature {
         if (!enabled || player == null || client.level == null || client.gameMode == null
                 || client.screen != null || player.isDeadOrDying() || !player.getOffhandItem().isEmpty()) return;
 
+        // Do not race Auto Totem when health is critical and a totem is available.
+        if (player.getHealth() + player.getAbsorptionAmount() <= 10.0F && hasTotem(player)) return;
+
         long now = client.level.getGameTime();
         if (lastEquipTick != Long.MIN_VALUE && now >= lastEquipTick && now - lastEquipTick < 40L) return;
 
@@ -44,6 +47,13 @@ public final class AutoShieldFeature {
             lastEquipTick = now;
             player.displayClientMessage(Component.literal("Auto Shield: equipped in offhand"), true);
         }
+    }
+
+    private static boolean hasTotem(Player player) {
+        for (int slot = 9; slot <= 44; slot++) {
+            if (player.inventoryMenu.getSlot(slot).getItem().is(Items.TOTEM_OF_UNDYING)) return true;
+        }
+        return false;
     }
 
     public static void reset() {
