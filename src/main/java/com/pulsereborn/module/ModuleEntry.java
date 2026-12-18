@@ -45,6 +45,9 @@ public final class ModuleEntry {
         if ("Auto Armor".equals(name) && !enabled) {
             com.pulsereborn.feature.AutoArmorFeature.reset();
         }
+        if ("Auto Totem".equals(name) && !enabled) {
+            com.pulsereborn.feature.AutoTotemFeature.reset();
+        }
         if ("No View Bobbing".equals(name)) {
             com.pulsereborn.feature.ViewBobbingFeature.setEnabled(enabled);
         }
