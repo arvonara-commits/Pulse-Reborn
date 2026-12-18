@@ -52,7 +52,7 @@ public final class ModuleManager {
         add("Auto Eat", "Automatically eat food from the hotbar when hungry", ModuleCategory.MISC);
         add("Auto Refill", "Replace low stackable hotbar stacks from matching main-inventory stacks", ModuleCategory.MISC);
         add("Auto Swap", "Swap offhand totem with a named sphere or talisman using its keybind", ModuleCategory.MISC);
-        add("Auto Totem", "Equip a carried totem in the offhand at critical health", ModuleCategory.COMBAT);
+        add("Auto Totem", "Equip a carried totem in the offhand at the configured health threshold", ModuleCategory.COMBAT);
         add("Auto Armor", "Equip armor from inventory into empty armor slots", ModuleCategory.COMBAT);
         add("Auto Shield", "Equip the most durable carried shield into an empty offhand", ModuleCategory.COMBAT);
         add("Notifications", "Show animated client notifications", ModuleCategory.HUD);
