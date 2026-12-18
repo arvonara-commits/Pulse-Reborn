@@ -6,11 +6,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.client.multiplayer.ClientLevel;
+import java.util.UUID;
 
 /** Moves a carried totem into the offhand when health becomes critical. */
 public final class AutoTotemFeature {
     private static int healthThreshold = 10;
     private static long lastAttemptTick = Long.MIN_VALUE;
+    private static ClientLevel lastLevel;
+    private static UUID lastPlayerId;
 
     private AutoTotemFeature() {}
 
@@ -21,6 +25,14 @@ public final class AutoTotemFeature {
                 || client.screen != null || player.isDeadOrDying() || player.isSpectator()
                 || player.getHealth() + player.getAbsorptionAmount() > healthThreshold || isTotem(player.getOffhandItem())) {
             return;
+        }
+
+        UUID playerId = player.getUUID();
+        if (client.level != lastLevel || !playerId.equals(lastPlayerId)) {
+            // Cooldowns belong to a player/world session, not to the previous server or dimension.
+            lastLevel = client.level;
+            lastPlayerId = playerId;
+            lastAttemptTick = Long.MIN_VALUE;
         }
 
         long now = client.level.getGameTime();
@@ -64,6 +76,8 @@ public final class AutoTotemFeature {
 
     public static void reset() {
         lastAttemptTick = Long.MIN_VALUE;
+        lastLevel = null;
+        lastPlayerId = null;
     }
 
     private static boolean isTotem(ItemStack stack) {
