@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 public final class AutoRefillFeature {
     private static final int LOW_STACK_THRESHOLD = 8;
     private static long lastRefillTick = Long.MIN_VALUE;
+    private static final ItemStack[] LAST_HOTBAR_STACKS = new ItemStack[9];
 
     private AutoRefillFeature() {}
 
@@ -23,9 +24,13 @@ public final class AutoRefillFeature {
 
         for (int hotbar = 0; hotbar < 9; hotbar++) {
             ItemStack current = player.getInventory().getItem(hotbar);
-            if (current.isEmpty() || !current.isStackable() || current.getCount() > LOW_STACK_THRESHOLD) continue;
+            if (!current.isEmpty()) LAST_HOTBAR_STACKS[hotbar] = current.copy();
 
-            int replacement = findMatchingStack(player, current);
+            ItemStack reference = current.isEmpty() ? LAST_HOTBAR_STACKS[hotbar] : current;
+            if (reference == null || !reference.isStackable()
+                    || (!current.isEmpty() && current.getCount() > LOW_STACK_THRESHOLD)) continue;
+
+            int replacement = findMatchingStack(player, reference);
             if (replacement < 0) continue;
 
             // SWAP button 0-8 targets the corresponding hotbar slot.
@@ -51,5 +56,6 @@ public final class AutoRefillFeature {
 
     public static void reset() {
         lastRefillTick = Long.MIN_VALUE;
+        java.util.Arrays.fill(LAST_HOTBAR_STACKS, null);
     }
 }
