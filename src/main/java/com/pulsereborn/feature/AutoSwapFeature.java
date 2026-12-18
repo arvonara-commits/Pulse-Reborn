@@ -1,0 +1,64 @@
+package com.pulsereborn.feature;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.ClickType;
+
+import java.util.Locale;
+
+public final class AutoSwapFeature {
+    private AutoSwapFeature() {}
+
+    public static void swap(Minecraft client) {
+        if (client == null || client.player == null || client.gameMode == null || client.screen != null) return;
+        Player player = client.player;
+        ItemStack offhand = player.getOffhandItem();
+        boolean holdingTotem = isTotem(offhand);
+        boolean holdingSwapItem = isSphereOrTalisman(offhand);
+
+        if (!holdingTotem && !holdingSwapItem) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "Auto Swap: put a totem, sphere or talisman in your offhand first"), true);
+            return;
+        }
+
+        int targetSlot = -1;
+        for (int slot = 9; slot <= 44; slot++) {
+            ItemStack stack = player.inventoryMenu.getSlot(slot).getItem();
+            if (stack.isEmpty()) continue;
+            if (holdingTotem ? isSphereOrTalisman(stack) : isTotem(stack)) {
+                targetSlot = slot;
+                break;
+            }
+        }
+
+        if (targetSlot < 0) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    holdingTotem ? "Auto Swap: sphere/talisman not found" : "Auto Swap: totem not found"), true);
+            return;
+        }
+
+        client.gameMode.handleInventoryMouseClick(
+                player.inventoryMenu.containerId, targetSlot, 40, ClickType.SWAP, player);
+        player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                holdingTotem ? "Swapped to sphere/talisman" : "Swapped to totem"), true);
+    }
+
+    private static boolean isTotem(ItemStack stack) {
+        return containsAny(stack, "тотем", "totem");
+    }
+
+    private static boolean isSphereOrTalisman(ItemStack stack) {
+        return containsAny(stack, "сфер", "sphere", "orb", "талисман", "talisman");
+    }
+
+    private static boolean containsAny(ItemStack stack, String... words) {
+        if (stack == null || stack.isEmpty()) return false;
+        String name = stack.getHoverName().getString().toLowerCase(Locale.ROOT);
+        for (String word : words) {
+            if (name.contains(word)) return true;
+        }
+        return false;
+    }
+}
