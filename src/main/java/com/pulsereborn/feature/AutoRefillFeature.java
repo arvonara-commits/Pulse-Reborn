@@ -30,7 +30,7 @@ public final class AutoRefillFeature {
             if (reference == null || !reference.isStackable()
                     || (!current.isEmpty() && current.getCount() > LOW_STACK_THRESHOLD)) continue;
 
-            int replacement = findMatchingStack(player, reference);
+            int replacement = findMatchingStack(player, reference, current.isEmpty());
             if (replacement < 0) continue;
 
             // SWAP button 0-8 targets the corresponding hotbar slot.
@@ -41,7 +41,7 @@ public final class AutoRefillFeature {
         }
     }
 
-    private static int findMatchingStack(Player player, ItemStack hotbarStack) {
+    private static int findMatchingStack(Player player, ItemStack hotbarStack, boolean emptyHotbarSlot) {
         int bestSlot = -1;
         int bestCount = Integer.MAX_VALUE;
         // Prefer the smallest stack that can replace the current one, preserving larger reserves.
@@ -50,7 +50,7 @@ public final class AutoRefillFeature {
             if (candidate.isEmpty() || !candidate.isStackable()) continue;
             if (candidate.getItem() == hotbarStack.getItem()
                     && candidate.getComponents().equals(hotbarStack.getComponents())
-                    && candidate.getCount() > hotbarStack.getCount()
+                    && (emptyHotbarSlot || candidate.getCount() > hotbarStack.getCount())
                     && candidate.getCount() < bestCount) {
                 bestSlot = menuSlot;
                 bestCount = candidate.getCount();
