@@ -45,7 +45,7 @@ public final class PulseRebornClient implements ClientModInitializer {
     public void onInitializeClient() {
         HudFeature.register();
         ConfigManager.load();
-        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> { FullBrightFeature.restore(); ZoomFeature.restore(); ViewBobbingFeature.restore(); });
+        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> { FullBrightFeature.restore(); ZoomFeature.restore(); ViewBobbingFeature.restore(); com.pulsereborn.feature.InventoryActionGate.reset(); });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player != null && isEnabled("Toggle Sprint")) {
                 boolean movingForward = client.options.keyUp.isDown();
@@ -68,6 +68,7 @@ public final class PulseRebornClient implements ClientModInitializer {
                 client.options.keyJump.setDown(physicalJump || autoJump);
             }
 
+            AutoSwapFeature.tickPending(client);
             AutoToolFeature.tick(isEnabled("Auto Tool"));
             AutoEatFeature.tick(isEnabled("Auto Eat"));
             AutoTotemFeature.tick(isEnabled("Auto Totem"));
