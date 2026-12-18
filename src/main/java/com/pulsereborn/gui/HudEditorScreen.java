@@ -68,7 +68,7 @@ public final class HudEditorScreen extends Screen {
             g.fill(trackX, thumbY, trackX + 2, thumbY + thumbHeight, PURPLE);
         }
 
-        g.drawString(font, "Drag: move  |  Right: color  |  Middle: scale", x + 14, y + 278, MUTED, false);
+        g.drawString(font, "Drag: move  |  Right: color  |  Middle: scale text", x + 14, y + 278, MUTED, false);
         g.drawString(font, "H / Esc — close", x + 14, y + 289, MUTED, false);
 
         for (ModuleEntry module : widgets) {
@@ -81,7 +81,7 @@ public final class HudEditorScreen extends Screen {
             int previewWidth = font.width(preview) + 10;
             boolean selected = module.name().equals(draggingWidget);
             int bg = selected ? 0xF04A2868 : 0xD9161420;
-            float previewScale = HudLayout.scale(module.name()) / 100.0F;
+            float previewScale = supportsTextScale(module.name()) ? HudLayout.scale(module.name()) / 100.0F : 1.0F;
             g.pose().pushMatrix();
             g.pose().translate((float) previewLeft, (float) wy);
             g.pose().scale(previewScale, previewScale);
@@ -104,8 +104,10 @@ public final class HudEditorScreen extends Screen {
                 int previewLeft = rightAnchored ? wx - font.width(module.name()) - 6 : wx;
                 if (click.x() >= previewLeft - 4 && click.x() <= previewLeft + font.width(module.name()) + 6
                         && click.y() >= wy - 3 && click.y() <= wy + 14) {
-                    HudLayout.cycleScale(module.name());
-                    ConfigManager.save();
+                    if (supportsTextScale(module.name())) {
+                        HudLayout.cycleScale(module.name());
+                        ConfigManager.save();
+                    }
                     return true;
                 }
             }
@@ -209,6 +211,19 @@ public final class HudEditorScreen extends Screen {
 
     private static boolean isRightAnchored(String name) {
         return "Array List".equals(name) || "Notifications".equals(name);
+    }
+
+
+    private static boolean supportsTextScale(String name) {
+        return switch (name) {
+            case "Watermark", "Friends HUD", "Waypoint HUD", "Target HUD", "FPS Counter",
+                    "Coordinates", "Clock", "World Time", "Biome", "Day Counter", "Dimension",
+                    "Light Level", "Portal Coordinates", "Chunk Coordinates", "Direction",
+                    "Health", "XP Level", "Food Level", "Held Item", "Offhand Item",
+                    "Arrow Counter", "Rocket Counter", "Totem Counter", "Totem Warning",
+                    "Ping", "Motion View", "Durability Warning" -> true;
+            default -> false;
+        };
     }
 
     @Override
