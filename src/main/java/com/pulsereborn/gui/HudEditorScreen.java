@@ -45,6 +45,7 @@ public final class HudEditorScreen extends Screen {
 
         List<ModuleEntry> widgets = ModuleManager.byCategory(ModuleCategory.HUD);
         int rowY = y + 54;
+        g.enableScissor(x + 12, rowY, r - 12, y + 263);
         for (int i = 0; i < widgets.size(); i++) {
             ModuleEntry module = widgets.get(i);
             int topRow = rowY + i * 27 - listScroll;
@@ -55,6 +56,7 @@ public final class HudEditorScreen extends Screen {
             g.drawString(font, module.enabled() ? "ON" : "OFF", r - 43, topRow + 7,
                     module.enabled() ? PURPLE : MUTED, false);
         }
+        g.disableScissor();
 
         g.drawString(font, "Drag: move  |  Right: color  |  Middle: scale", x + 14, y + 278, MUTED, false);
         g.drawString(font, "H / Esc — close", x + 14, y + 289, MUTED, false);
