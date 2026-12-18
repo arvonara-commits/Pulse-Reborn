@@ -4,12 +4,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.component.DataComponents;
+import org.lwjgl.glfw.GLFW;
 
 /** Automatically eats food from the hotbar when the hunger bar is not full. */
 public final class AutoEatFeature {
     private static int originalSlot = -1;
     private static int autoSlot = -1;
     private static boolean startedUsingFood;
+    private static boolean ownsUseKey;
     private static boolean manualOverride;
 
     private AutoEatFeature() {}
@@ -17,7 +19,7 @@ public final class AutoEatFeature {
     public static void tick(boolean enabled) {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
-        if (!enabled || player == null || client.level == null || client.screen != null
+        if (!enabled || player == null || client.level == null || client.gameMode == null || client.screen != null
                 || player.isDeadOrDying() || !player.getFoodData().needsFood()) {
             stop(client);
             return;
@@ -28,7 +30,7 @@ public final class AutoEatFeature {
         int selected = player.getInventory().getSelectedSlot();
         if (autoSlot >= 0 && selected != autoSlot) {
             // Respect a manual hotbar change instead of fighting the player.
-            client.options.keyUse.setDown(false);
+            releaseUseKey(client);
             manualOverride = true;
             clearState(client, false);
             return;
@@ -52,6 +54,7 @@ public final class AutoEatFeature {
         }
 
         client.options.keyUse.setDown(true);
+        ownsUseKey = true;
         startedUsingFood = true;
     }
 
@@ -73,9 +76,22 @@ public final class AutoEatFeature {
     }
 
     private static void stop(Minecraft client) {
-        if (client != null) client.options.keyUse.setDown(false);
+        releaseUseKey(client);
         manualOverride = false;
         clearState(client, true);
+    }
+
+
+    private static void releaseUseKey(Minecraft client) {
+        if (client == null || client.options == null) {
+            ownsUseKey = false;
+            return;
+        }
+        boolean physicalUse = client.getWindow() != null
+                && GLFW.glfwGetMouseButton(client.getWindow().handle(), GLFW.GLFW_MOUSE_BUTTON_RIGHT) == GLFW.GLFW_PRESS;
+        if (ownsUseKey && !physicalUse) client.options.keyUse.setDown(false);
+        else if (physicalUse) client.options.keyUse.setDown(true);
+        ownsUseKey = false;
     }
 
     private static void clearState(Minecraft client, boolean restore) {
@@ -86,6 +102,7 @@ public final class AutoEatFeature {
         originalSlot = -1;
         autoSlot = -1;
         startedUsingFood = false;
+        ownsUseKey = false;
     }
 
     public static void reset() {
