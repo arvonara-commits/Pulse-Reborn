@@ -23,8 +23,7 @@ public final class AutoTotemFeature {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null
-                || client.screen != null || player.isDeadOrDying() || player.isSpectator()
-                || player.getHealth() + player.getAbsorptionAmount() > healthThreshold || isTotem(player.getOffhandItem())) {
+                || client.screen != null || player.isDeadOrDying() || player.isSpectator()) {
             return;
         }
 
@@ -36,6 +35,15 @@ public final class AutoTotemFeature {
             lastAttemptTick = Long.MIN_VALUE;
             lastMissingNoticeTick = Long.MIN_VALUE;
         }
+
+        // A recovered player starts a fresh emergency window. Do not let a previous
+        // low-health episode delay protection if health becomes critical again soon.
+        if (player.getHealth() + player.getAbsorptionAmount() > healthThreshold) {
+            lastAttemptTick = Long.MIN_VALUE;
+            lastMissingNoticeTick = Long.MIN_VALUE;
+            return;
+        }
+        if (isTotem(player.getOffhandItem())) return;
 
         long now = client.level.getGameTime();
         if (lastAttemptTick != Long.MIN_VALUE && now >= lastAttemptTick && now - lastAttemptTick < 40L) return;
