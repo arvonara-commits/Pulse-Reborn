@@ -239,7 +239,7 @@ public final class HudFeature {
             drawText(client, g, "Totem Counter", "Totems: " + totems, TEXT, false);
         }
 
-        if (enabled("Totem Warning") && client.player.getHealth() + client.player.getAbsorptionAmount() <= 10.0F
+        if (enabled("Totem Warning") && client.player.getHealth() + client.player.getAbsorptionAmount() <= AutoTotemFeature.healthThreshold()
                 && !client.player.getOffhandItem().is(Items.TOTEM_OF_UNDYING)) {
             boolean hasTotem = false;
             var inventory = client.player.getInventory();
