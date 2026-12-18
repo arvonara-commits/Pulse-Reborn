@@ -13,6 +13,7 @@ import java.util.UUID;
 public final class AutoTotemFeature {
     private static int healthThreshold = 10;
     private static long lastAttemptTick = Long.MIN_VALUE;
+    private static long lastMissingNoticeTick = Long.MIN_VALUE;
     private static ClientLevel lastLevel;
     private static UUID lastPlayerId;
 
@@ -33,14 +34,20 @@ public final class AutoTotemFeature {
             lastLevel = client.level;
             lastPlayerId = playerId;
             lastAttemptTick = Long.MIN_VALUE;
+            lastMissingNoticeTick = Long.MIN_VALUE;
         }
 
         long now = client.level.getGameTime();
         if (lastAttemptTick != Long.MIN_VALUE && now >= lastAttemptTick && now - lastAttemptTick < 40L) return;
         int totemSlot = findTotemSlot(player);
         if (totemSlot < 0) {
-            lastAttemptTick = now;
-            player.displayClientMessage(Component.literal("Auto Totem: no totem found in inventory"), true);
+            // Keep checking inventory every tick so a newly acquired totem is equipped
+            // immediately; throttle only the informational message, not the emergency scan.
+            if (lastMissingNoticeTick == Long.MIN_VALUE || now < lastMissingNoticeTick
+                    || now - lastMissingNoticeTick >= 40L) {
+                lastMissingNoticeTick = now;
+                player.displayClientMessage(Component.literal("Auto Totem: no totem found in inventory"), true);
+            }
             return;
         }
 
@@ -76,6 +83,7 @@ public final class AutoTotemFeature {
 
     public static void reset() {
         lastAttemptTick = Long.MIN_VALUE;
+        lastMissingNoticeTick = Long.MIN_VALUE;
         lastLevel = null;
         lastPlayerId = null;
     }
