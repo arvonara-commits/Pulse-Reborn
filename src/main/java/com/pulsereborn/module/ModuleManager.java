@@ -28,6 +28,7 @@ public final class ModuleManager {
         add("Light Level", "Display local block light level", ModuleCategory.HUD);
         add("World Time", "Display the current in-game world time", ModuleCategory.HUD);
         add("Totem Counter", "Count totems in inventory and offhand", ModuleCategory.HUD);
+        add("Totem Warning", "Warn when health is critical and no totem is equipped", ModuleCategory.HUD);
         add("Held Item", "Display held item name, stack count and durability", ModuleCategory.HUD);
         add("Offhand Item", "Display offhand item name, stack count and durability", ModuleCategory.HUD);
         add("Arrow Counter", "Count arrows in the inventory", ModuleCategory.HUD);
