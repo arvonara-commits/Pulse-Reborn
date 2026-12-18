@@ -9,6 +9,7 @@ public final class ModuleManager {
         add("FullBright", "Increase client-side gamma and restore the previous setting", ModuleCategory.VISUALS);
         add("Zoom", "Hold C to zoom the local camera", ModuleCategory.VISUALS);
         add("No View Bobbing", "Disable camera bobbing and restore the previous option when turned off", ModuleCategory.VISUALS);
+        add("Crosshair Dot", "Draw a small accent dot at the screen center", ModuleCategory.VISUALS);
         
 
         add("Array List", "Show enabled module names", ModuleCategory.HUD);
