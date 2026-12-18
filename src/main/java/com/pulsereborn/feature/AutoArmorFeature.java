@@ -34,14 +34,25 @@ public final class AutoArmorFeature {
     }
 
     private static int findArmorSlot(Player player, EquipmentSlot target) {
+        // Prefer the best-preserved matching piece instead of whichever slot is scanned first.
+        int bestSlot = -1;
+        float bestDurability = -1.0F;
         // Player inventory menu slots 9-35 are the main inventory; 36-44 are the hotbar.
         for (int slot = 9; slot <= 44; slot++) {
             var stack = player.inventoryMenu.getSlot(slot).getItem();
             if (stack.isEmpty()) continue;
             Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
-            if (equippable != null && equippable.slot() == target) return slot;
+            if (equippable == null || equippable.slot() != target) continue;
+
+            float durability = stack.isDamageableItem()
+                    ? (stack.getMaxDamage() - stack.getDamageValue()) * 100.0F / stack.getMaxDamage()
+                    : 100.0F;
+            if (durability > bestDurability) {
+                bestDurability = durability;
+                bestSlot = slot;
+            }
         }
-        return -1;
+        return bestSlot;
     }
 
     public static void reset() {
