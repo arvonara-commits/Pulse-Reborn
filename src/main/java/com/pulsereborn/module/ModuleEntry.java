@@ -36,6 +36,9 @@ public final class ModuleEntry {
         if ("Auto Tool".equals(name) && !enabled) {
             com.pulsereborn.feature.AutoToolFeature.reset();
         }
+        if ("Auto Eat".equals(name) && !enabled) {
+            com.pulsereborn.feature.AutoEatFeature.reset();
+        }
         if ("No View Bobbing".equals(name)) {
             com.pulsereborn.feature.ViewBobbingFeature.setEnabled(enabled);
         }
