@@ -34,6 +34,13 @@ public final class HudFeature {
         Minecraft client = Minecraft.getInstance();
         if (client == null || client.player == null || client.options.hideGui) return;
 
+        if (enabled("Crosshair Dot")) {
+            int centerX = g.guiWidth() / 2;
+            int centerY = g.guiHeight() / 2;
+            g.fill(centerX - 2, centerY - 2, centerX + 3, centerY + 3, 0xCC0A0810);
+            g.fill(centerX - 1, centerY - 1, centerX + 2, centerY + 2, PURPLE);
+        }
+
         drawText(client, g, "Watermark", "Pulse Reborn 0.4.0", PURPLE, true);
         if (enabled("Friends HUD")) {
             String friendsText = FriendManager.onlineSummary(client);
