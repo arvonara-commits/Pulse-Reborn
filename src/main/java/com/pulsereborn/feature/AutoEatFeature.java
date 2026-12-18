@@ -24,6 +24,7 @@ public final class AutoEatFeature {
         int selected = player.getInventory().getSelectedSlot();
         if (autoSlot >= 0 && selected != autoSlot) {
             // Respect a manual hotbar change instead of fighting the player.
+            client.options.keyUse.setDown(false);
             clearState(client, false);
             return;
         }
