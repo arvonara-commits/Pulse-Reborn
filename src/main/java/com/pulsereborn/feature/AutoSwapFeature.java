@@ -24,13 +24,10 @@ public final class AutoSwapFeature {
             return;
         }
 
-        // Prioritize the center hotbar slot (key 5), visually below the offhand slot.
-        int targetSlot = findTargetSlot(player, holdingTotem, 40, 40);
-        if (targetSlot < 0) {
-            targetSlot = findTargetSlot(player, holdingTotem, 36, 39);
-            if (targetSlot < 0) targetSlot = findTargetSlot(player, holdingTotem, 41, 44);
-        }
+        // Prioritize inventory slot directly below the offhand slot in the player inventory screen.
+        int targetSlot = findTargetSlot(player, holdingTotem, 13, 13);
         if (targetSlot < 0) targetSlot = findTargetSlot(player, holdingTotem, 9, 35);
+        if (targetSlot < 0) targetSlot = findTargetSlot(player, holdingTotem, 36, 44);
 
         if (targetSlot < 0) {
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
