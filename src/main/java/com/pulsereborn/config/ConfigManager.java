@@ -43,9 +43,13 @@ public final class ConfigManager {
                 String keybind = properties.getProperty("keybind." + module.name());
                 if (keybind != null) module.setKeybind(parseInt(keybind, -1));
                 if (module.category() == com.pulsereborn.module.ModuleCategory.HUD) {
-                    HudLayout.loadPosition(module.name(),
-                            parseInt(properties.getProperty("hud." + module.name() + ".x"), HudLayout.x(module.name())),
-                            parseInt(properties.getProperty("hud." + module.name() + ".y"), HudLayout.y(module.name())));
+                    String hudX = properties.getProperty("hud." + module.name() + ".x");
+                    String hudY = properties.getProperty("hud." + module.name() + ".y");
+                    if (hudX != null || hudY != null) {
+                        HudLayout.loadPosition(module.name(),
+                                parseInt(hudX, HudLayout.x(module.name())),
+                                parseInt(hudY, HudLayout.y(module.name())));
+                    }
                     String scale = properties.getProperty("hud." + module.name() + ".scale");
                     if (scale != null) HudLayout.loadScale(module.name(), parseInt(scale, 100));
                     String color = properties.getProperty("hud." + module.name() + ".color");
@@ -81,8 +85,10 @@ public final class ConfigManager {
         properties.setProperty("hud.x", Integer.toString(HudLayout.x()));
         properties.setProperty("hud.y", Integer.toString(HudLayout.y()));
         for (ModuleEntry module : ModuleManager.byCategory(com.pulsereborn.module.ModuleCategory.HUD)) {
-            properties.setProperty("hud." + module.name() + ".x", Integer.toString(HudLayout.x(module.name())));
-            properties.setProperty("hud." + module.name() + ".y", Integer.toString(HudLayout.y(module.name())));
+            if (HudLayout.hasCustomX(module.name()) || HudLayout.hasCustomY(module.name())) {
+                properties.setProperty("hud." + module.name() + ".x", Integer.toString(HudLayout.x(module.name())));
+                properties.setProperty("hud." + module.name() + ".y", Integer.toString(HudLayout.y(module.name())));
+            }
             if (HudLayout.hasCustomColor(module.name())) properties.setProperty("hud." + module.name() + ".color", Integer.toHexString(HudLayout.color(module.name(), 0xFFB36BFF)));
             if (HudLayout.hasCustomScale(module.name())) properties.setProperty("hud." + module.name() + ".scale", Integer.toString(HudLayout.scale(module.name())));
         }
