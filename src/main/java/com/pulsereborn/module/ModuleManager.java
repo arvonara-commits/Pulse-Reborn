@@ -49,7 +49,7 @@ public final class ModuleManager {
 
         add("Copy Coordinates", "Copy your current XYZ coordinates to the clipboard", ModuleCategory.MISC);
         add("Auto Tool", "Select the fastest hotbar tool while mining blocks", ModuleCategory.MISC);
-        add("Auto Eat", "Automatically eat food from the hotbar when hungry", ModuleCategory.MISC);
+        add("Auto Eat", "Eat from the hotbar when hunger reaches the configured level", ModuleCategory.MISC);
         add("Auto Refill", "Replace hotbar stacks at or below the configured count", ModuleCategory.MISC);
         add("Auto Swap", "Swap offhand totem with a named sphere or talisman using its keybind", ModuleCategory.MISC);
         add("Auto Totem", "Equip a carried totem in the offhand at the configured health threshold", ModuleCategory.COMBAT);
