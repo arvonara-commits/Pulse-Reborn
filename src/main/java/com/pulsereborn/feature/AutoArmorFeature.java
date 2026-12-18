@@ -17,7 +17,7 @@ public final class AutoArmorFeature {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null
-                || client.screen != null || player.isDeadOrDying()) return;
+                || client.screen != null || player.isDeadOrDying() || player.isSpectator()) return;
 
         long now = client.level.getGameTime();
         if (lastEquipTick != Long.MIN_VALUE && now >= lastEquipTick && now - lastEquipTick < 10L) return;
