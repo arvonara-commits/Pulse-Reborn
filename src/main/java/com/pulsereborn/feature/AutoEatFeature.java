@@ -3,6 +3,7 @@ package com.pulsereborn.feature;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.component.DataComponents;
 
 /** Automatically eats food from the hotbar when the hunger bar is not full. */
 public final class AutoEatFeature {
@@ -35,7 +36,7 @@ public final class AutoEatFeature {
         }
 
         if (autoSlot < 0 || player.getInventory().getItem(autoSlot).isEmpty()
-                || !player.getInventory().getItem(autoSlot).isEdible()) {
+                || !player.getInventory().getItem(autoSlot).has(DataComponents.FOOD)) {
             int foodSlot = findFood(player);
             if (foodSlot < 0) {
                 stop(client);
