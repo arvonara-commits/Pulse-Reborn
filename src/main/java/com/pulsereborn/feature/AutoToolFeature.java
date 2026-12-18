@@ -39,16 +39,26 @@ public final class AutoToolFeature {
         if (originalSlot < 0) originalSlot = selected;
 
         int bestSlot = selected;
-        float bestSpeed = client.player.getInventory().getItem(selected).getDestroySpeed(state);
+        var bestStack = client.player.getInventory().getItem(selected);
+        float bestSpeed = bestStack.getDestroySpeed(state);
+        float bestDurability = durabilityPercent(bestStack);
         for (int slot = 0; slot < 9; slot++) {
-            float speed = client.player.getInventory().getItem(slot).getDestroySpeed(state);
-            if (speed > bestSpeed) {
+            var candidate = client.player.getInventory().getItem(slot);
+            float speed = candidate.getDestroySpeed(state);
+            float durability = durabilityPercent(candidate);
+            if (speed > bestSpeed || (Float.compare(speed, bestSpeed) == 0 && durability > bestDurability)) {
                 bestSpeed = speed;
+                bestDurability = durability;
                 bestSlot = slot;
             }
         }
         client.player.getInventory().setSelectedSlot(bestSlot);
         lastAutoSlot = bestSlot;
+    }
+
+    private static float durabilityPercent(net.minecraft.world.item.ItemStack stack) {
+        if (stack.isEmpty() || !stack.isDamageableItem() || stack.getMaxDamage() <= 0) return 100.0F;
+        return Math.max(0, stack.getMaxDamage() - stack.getDamageValue()) * 100.0F / stack.getMaxDamage();
     }
 
     private static void restore(Minecraft client) {
