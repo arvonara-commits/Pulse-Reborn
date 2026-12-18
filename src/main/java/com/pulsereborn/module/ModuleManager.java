@@ -6,24 +6,10 @@ import java.util.List;
 public final class ModuleManager {
     private static final List<ModuleEntry> MODULES = new ArrayList<>();
     static {
-        add("Fog", "Planned: fog display option (not implemented)", ModuleCategory.VISUALS);
-        add("World Color", "Planned: world color effect (not implemented)", ModuleCategory.VISUALS);
         add("FullBright", "Increase client-side gamma and restore the previous setting", ModuleCategory.VISUALS);
         add("Zoom", "Hold C to zoom the local camera", ModuleCategory.VISUALS);
         add("No View Bobbing", "Disable camera bobbing and restore the previous option when turned off", ModuleCategory.VISUALS);
-        add("Custom Sky", "Planned: sky customization (not implemented)", ModuleCategory.VISUALS);
-        add("China Hat", "Planned: player cosmetic (not implemented)", ModuleCategory.VISUALS);
-        add("Target Spheres", "Planned: target effect (not implemented)", ModuleCategory.VISUALS);
         
-        add("Trails", "Planned: movement trails (not implemented)", ModuleCategory.VISUALS);
-        add("Particles", "Planned: particle controls (not implemented)", ModuleCategory.VISUALS);
-        add("HitParticles", "Planned: hit effects (not implemented)", ModuleCategory.VISUALS);
-        add("Damage Color", "Planned: damage tint (not implemented)", ModuleCategory.VISUALS);
-        add("Tracers", "Planned: entity lines (not implemented)", ModuleCategory.VISUALS);
-        add("2D ESP", "Planned: entity boxes (not implemented)", ModuleCategory.VISUALS);
-        add("NameTags", "Planned: name tags (not implemented)", ModuleCategory.VISUALS);
-        add("Item ESP", "Planned: item highlight (not implemented)", ModuleCategory.VISUALS);
-        add("NoRender", "Planned: hide effects (not implemented)", ModuleCategory.VISUALS);
 
         add("Array List", "Show enabled module names", ModuleCategory.HUD);
         add("Target HUD", "Show the targeted living entity health and distance", ModuleCategory.HUD);
@@ -56,10 +42,7 @@ public final class ModuleManager {
         add("Auto Jump", "Automatically jump while moving forward", ModuleCategory.MOVEMENT);
         add("Motion View", "Display movement information", ModuleCategory.MOVEMENT);
 
-        add("Block Outline", "Planned: custom block outline (not implemented)", ModuleCategory.RENDER);
-        add("Item Overlay", "Planned: held-item overlay options (not implemented)", ModuleCategory.RENDER);
 
-        add("Sound Settings", "Planned: client sound preferences (not implemented)", ModuleCategory.MISC);
         add("Copy Coordinates", "Copy your current XYZ coordinates to the clipboard", ModuleCategory.MISC);
         add("Auto Tool", "Select the fastest hotbar tool while mining blocks", ModuleCategory.MISC);
         add("Auto Eat", "Automatically eat food from the hotbar when hungry", ModuleCategory.MISC);
@@ -73,7 +56,6 @@ public final class ModuleManager {
         add("Friends HUD", "Show online friends in the HUD", ModuleCategory.HUD);
         add("Waypoint HUD", "Show the nearest saved marker and distance", ModuleCategory.HUD);
 
-        add("Menu Animation", "Planned: ClickGUI panel animation (not implemented)", ModuleCategory.SETTINGS);
         add("Compact Mode", "Use a more compact module list", ModuleCategory.SETTINGS);
     }
 
