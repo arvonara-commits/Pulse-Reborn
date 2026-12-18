@@ -28,7 +28,7 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 - ClickGUI category labels show active-module counts; filtered module rows always toggle the correct entry
 - Enable Copy Coordinates in Misc and press B to copy your current XYZ coordinates
 - Enable Auto Tool in Misc to select the fastest tool in your hotbar while mining; the previous slot is restored when mining stops. Manual hotbar changes are respected.
-- Enable Auto Eat in Misc to automatically eat from the first edible hotbar slot whenever hunger is not full; the original selected slot is restored when finished. Manual hotbar changes cancel Auto Eat without overriding your choice.
+- Enable Auto Eat in Misc to automatically eat from the hotbar when hunger is not full; it prefers the food with the highest nutrition value, restores the previous selected slot when finished, and cancels safely if you change slots manually.
 - Enable Auto Swap in Misc, then right-click its module row in ClickGUI to assign a key. Press that key to swap an offhand totem with the first inventory item whose custom name contains sphere/orb or талисман; press again to swap back when the offhand holds the sphere/talisman. The feature matches item display names, so server-specific naming matters. It prioritizes the main-inventory slot directly below the offhand slot in the player inventory screen; if that slot has no match, it checks the rest of the main inventory and then the hotbar.
 - B: copy current XYZ coordinates to the clipboard with an on-screen confirmation
 - M: save a permanent waypoint at your current position
