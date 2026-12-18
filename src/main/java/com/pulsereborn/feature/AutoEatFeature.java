@@ -10,6 +10,7 @@ public final class AutoEatFeature {
     private static int originalSlot = -1;
     private static int autoSlot = -1;
     private static boolean startedUsingFood;
+    private static boolean manualOverride;
 
     private AutoEatFeature() {}
 
@@ -22,10 +23,13 @@ public final class AutoEatFeature {
             return;
         }
 
+        if (manualOverride) return;
+
         int selected = player.getInventory().getSelectedSlot();
         if (autoSlot >= 0 && selected != autoSlot) {
             // Respect a manual hotbar change instead of fighting the player.
             client.options.keyUse.setDown(false);
+            manualOverride = true;
             clearState(client, false);
             return;
         }
@@ -70,6 +74,7 @@ public final class AutoEatFeature {
 
     private static void stop(Minecraft client) {
         if (client != null) client.options.keyUse.setDown(false);
+        manualOverride = false;
         clearState(client, true);
     }
 
