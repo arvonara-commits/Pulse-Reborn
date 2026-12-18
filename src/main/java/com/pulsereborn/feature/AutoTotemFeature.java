@@ -39,10 +39,13 @@ public final class AutoTotemFeature {
     }
 
     private static int findTotemSlot(Player player) {
-        // Player inventory menu: 9-35 main inventory, 36-44 hotbar.
-        for (int slot = 9; slot <= 44; slot++) {
-            ItemStack stack = player.inventoryMenu.getSlot(slot).getItem();
-            if (isTotem(stack)) return slot;
+        // Prefer the hotbar so an emergency swap uses an immediately accessible slot.
+        for (int slot = 36; slot <= 44; slot++) {
+            if (isTotem(player.inventoryMenu.getSlot(slot).getItem())) return slot;
+        }
+        // Fall back to the main inventory.
+        for (int slot = 9; slot <= 35; slot++) {
+            if (isTotem(player.inventoryMenu.getSlot(slot).getItem())) return slot;
         }
         return -1;
     }
