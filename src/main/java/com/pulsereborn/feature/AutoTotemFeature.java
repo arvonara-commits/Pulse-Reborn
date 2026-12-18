@@ -47,6 +47,10 @@ public final class AutoTotemFeature {
         return -1;
     }
 
+    public static void reset() {
+        lastAttemptTick = Long.MIN_VALUE;
+    }
+
     private static boolean isTotem(ItemStack stack) {
         return stack != null && !stack.isEmpty() && stack.is(Items.TOTEM_OF_UNDYING);
     }
