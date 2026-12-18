@@ -19,7 +19,7 @@ public final class AutoShieldFeature {
                 || client.screen != null || player.isDeadOrDying() || !player.getOffhandItem().isEmpty()) return;
 
         // Do not race Auto Totem when health is critical and a totem is available.
-        if (player.getHealth() + player.getAbsorptionAmount() <= 10.0F && hasTotem(player)) return;
+        if (player.getHealth() + player.getAbsorptionAmount() <= AutoTotemFeature.healthThreshold() && hasTotem(player)) return;
 
         long now = client.level.getGameTime();
         if (lastEquipTick != Long.MIN_VALUE && now >= lastEquipTick && now - lastEquipTick < 40L) return;
