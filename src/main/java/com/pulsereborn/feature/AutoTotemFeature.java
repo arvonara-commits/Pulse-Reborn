@@ -19,12 +19,12 @@ public final class AutoTotemFeature {
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null
                 || client.screen != null || player.isDeadOrDying()
-                || player.getHealth() > HEALTH_THRESHOLD || isTotem(player.getOffhandItem())) {
+                || player.getHealth() + player.getAbsorptionAmount() > HEALTH_THRESHOLD || isTotem(player.getOffhandItem())) {
             return;
         }
 
         long now = client.level.getGameTime();
-        if (lastAttemptTick != Long.MIN_VALUE && now - lastAttemptTick < 40L) return;
+        if (lastAttemptTick != Long.MIN_VALUE && now >= lastAttemptTick && now - lastAttemptTick < 40L) return;
         lastAttemptTick = now;
 
         int totemSlot = findTotemSlot(player);
