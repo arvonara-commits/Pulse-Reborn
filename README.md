@@ -18,7 +18,7 @@ HUD widget colors can be changed from the HUD editor. Only implemented modules a
 - H: open the HUD editor (scroll the module list to reach every HUD widget)
 - G: place a temporary 30-second quick marker
 - Enable Zoom in Visuals and hold C to zoom the local camera; adjust its FOV with −/+ in ClickGUI or +/= and − while zooming; the 10–70 value is saved and the previous FOV is restored on release or when disabled
-- Enable FullBright in Visuals to increase local gamma; adjust Gamma with −/+ in ClickGUI (10–100%, saved in config). Enable No View Bobbing in Visuals to disable camera movement bobbing; the original setting is restored when disabled or on client shutdown. Enable Crosshair Dot in Visuals to draw a small configurable purple accent dot at screen center
+- Enable FullBright in Visuals to increase local gamma; adjust Gamma with −/+ in ClickGUI (10–100%, saved in config). Enable No View Bobbing in Visuals to disable camera movement bobbing; the original setting is restored when disabled or on client shutdown. Enable Crosshair Dot in Visuals to draw a small purple accent dot at screen center
 - Enable Target HUD in the HUD category to show the living entity under your crosshair, its health and distance; its position can be moved in the HUD editor
 - Enable Keystrokes in the HUD category to display live WASD, Space and Shift states; move and recolor it in the HUD editor
 - In ClickGUI, use the Enabled filter to show only active modules; switch it off to browse the full category
