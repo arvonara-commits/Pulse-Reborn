@@ -26,6 +26,7 @@ public final class AutoArmorFeature {
             if (!player.getItemBySlot(armorSlot).isEmpty()) continue;
             int candidate = findArmorSlot(player, armorSlot);
             if (candidate < 0) continue;
+            if (!InventoryActionGate.tryAcquire(client)) return;
             client.gameMode.handleInventoryMouseClick(
                     player.inventoryMenu.containerId, candidate, 0, ClickType.QUICK_MOVE, player);
             lastEquipTick = now;
