@@ -53,6 +53,7 @@ public final class ModuleManager {
 
         add("Toggle Sprint", "Auto-sprint while moving forward", ModuleCategory.MOVEMENT);
         add("Auto Walk", "Hold forward while enabled; physical forward input still works", ModuleCategory.MOVEMENT);
+        add("Auto Jump", "Automatically jump while moving forward", ModuleCategory.MOVEMENT);
         add("Motion View", "Display movement information", ModuleCategory.MOVEMENT);
 
         add("Block Outline", "Planned: custom block outline (not implemented)", ModuleCategory.RENDER);
