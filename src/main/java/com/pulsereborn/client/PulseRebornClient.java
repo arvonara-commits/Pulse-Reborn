@@ -12,7 +12,7 @@ import com.pulsereborn.feature.MarkerManager;
 import com.pulsereborn.feature.ZoomFeature;
 import com.pulsereborn.feature.ViewBobbingFeature;
 import com.pulsereborn.feature.AutoToolFeature;
-import com.pulsereborn.feature.AutoSwapFeature;
+import com.pulsereborn.feature.AutoSwapFeature;\nimport com.pulsereborn.feature.AutoEatFeature;
 import com.pulsereborn.module.ModuleManager;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.api.ClientModInitializer;
@@ -50,7 +50,7 @@ public final class PulseRebornClient implements ClientModInitializer {
                 client.player.setSprinting(canAutoSprint);
             }
 
-            AutoToolFeature.tick(isEnabled("Auto Tool"));
+            AutoToolFeature.tick(isEnabled("Auto Tool"));\n            AutoEatFeature.tick(isEnabled("Auto Eat"));
             if (client.getWindow() == null) return;
             for (com.pulsereborn.module.ModuleEntry module : ModuleManager.all()) {
                 int key = module.keybind();
