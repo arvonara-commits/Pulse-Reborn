@@ -37,11 +37,16 @@ public final class ConfigManager {
             HudLayout.loadPosition(
                     parseInt(properties.getProperty("hud.x"), 7),
                     parseInt(properties.getProperty("hud.y"), 7));
+            java.util.Set<Integer> loadedKeybinds = new java.util.HashSet<>();
             for (ModuleEntry module : ModuleManager.all()) {
                 String value = properties.getProperty("module." + module.name());
                 if (value != null) module.setEnabled(Boolean.parseBoolean(value));
                 String keybind = properties.getProperty("keybind." + module.name());
-                if (keybind != null) module.setKeybind(parseInt(keybind, -1));
+                if (keybind != null) {
+                    int parsedKey = parseInt(keybind, -1);
+                    if (parsedKey >= 0 && !loadedKeybinds.add(parsedKey)) parsedKey = -1;
+                    module.setKeybind(parsedKey);
+                }
                 if (module.category() == com.pulsereborn.module.ModuleCategory.HUD) {
                     String hudX = properties.getProperty("hud." + module.name() + ".x");
                     String hudY = properties.getProperty("hud." + module.name() + ".y");
