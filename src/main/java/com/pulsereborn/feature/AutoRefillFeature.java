@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** Replaces low, stackable hotbar stacks with matching larger stacks from the main inventory. */
 public final class AutoRefillFeature {
-    private static final int LOW_STACK_THRESHOLD = 8;
+    private static int lowStackThreshold = 8;
     private static long lastRefillTick = Long.MIN_VALUE;
     private static final ItemStack[] LAST_HOTBAR_STACKS = new ItemStack[9];
     private static java.util.UUID lastPlayerId;
@@ -36,7 +36,7 @@ public final class AutoRefillFeature {
 
             ItemStack reference = current.isEmpty() ? LAST_HOTBAR_STACKS[hotbar] : current;
             if (reference == null || !reference.isStackable()
-                    || (!current.isEmpty() && current.getCount() > LOW_STACK_THRESHOLD)) continue;
+                    || (!current.isEmpty() && current.getCount() > lowStackThreshold)) continue;
 
             int replacement = findMatchingStack(player, reference, current.isEmpty());
             if (replacement < 0) continue;
@@ -65,6 +65,15 @@ public final class AutoRefillFeature {
             }
         }
         return bestSlot;
+    }
+
+    public static int lowStackThreshold() {
+        return lowStackThreshold;
+    }
+
+    public static void setLowStackThreshold(int value) {
+        lowStackThreshold = Math.max(1, Math.min(63, value));
+        com.pulsereborn.config.ConfigManager.save();
     }
 
     public static void reset() {
