@@ -42,16 +42,21 @@ public final class AutoRefillFeature {
     }
 
     private static int findMatchingStack(Player player, ItemStack hotbarStack) {
+        int bestSlot = -1;
+        int bestCount = Integer.MAX_VALUE;
+        // Prefer the smallest stack that can replace the current one, preserving larger reserves.
         for (int menuSlot = 9; menuSlot <= 35; menuSlot++) {
             ItemStack candidate = player.inventoryMenu.getSlot(menuSlot).getItem();
             if (candidate.isEmpty() || !candidate.isStackable()) continue;
             if (candidate.getItem() == hotbarStack.getItem()
                     && candidate.getComponents().equals(hotbarStack.getComponents())
-                    && candidate.getCount() > hotbarStack.getCount()) {
-                return menuSlot;
+                    && candidate.getCount() > hotbarStack.getCount()
+                    && candidate.getCount() < bestCount) {
+                bestSlot = menuSlot;
+                bestCount = candidate.getCount();
             }
         }
-        return -1;
+        return bestSlot;
     }
 
     public static void reset() {
