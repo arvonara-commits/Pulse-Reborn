@@ -52,11 +52,20 @@ public final class AutoEatFeature {
     }
 
     private static int findFood(Player player) {
+        int bestSlot = -1;
+        int bestNutrition = -1;
         for (int slot = 0; slot < 9; slot++) {
             ItemStack stack = player.getInventory().getItem(slot);
-            if (!stack.isEmpty() && stack.has(DataComponents.FOOD)) return slot;
+            if (stack.isEmpty()) continue;
+            var food = stack.get(DataComponents.FOOD);
+            if (food == null) continue;
+            int nutrition = food.nutrition();
+            if (nutrition > bestNutrition) {
+                bestNutrition = nutrition;
+                bestSlot = slot;
+            }
         }
-        return -1;
+        return bestSlot;
     }
 
     private static void stop(Minecraft client) {
