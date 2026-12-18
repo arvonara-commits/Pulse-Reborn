@@ -11,6 +11,7 @@ public final class AutoRefillFeature {
     private static long lastRefillTick = Long.MIN_VALUE;
     private static final ItemStack[] LAST_HOTBAR_STACKS = new ItemStack[9];
     private static java.util.UUID lastPlayerId;
+    private static net.minecraft.client.multiplayer.ClientLevel lastLevel;
 
     private AutoRefillFeature() {}
 
@@ -20,9 +21,10 @@ public final class AutoRefillFeature {
         if (!enabled || player == null || client.level == null || client.gameMode == null
                 || client.screen != null || player.isDeadOrDying()) return;
 
-        if (!player.getUUID().equals(lastPlayerId)) {
+        if (!player.getUUID().equals(lastPlayerId) || client.level != lastLevel) {
             reset();
             lastPlayerId = player.getUUID();
+            lastLevel = client.level;
         }
 
         long now = client.level.getGameTime();
@@ -68,5 +70,7 @@ public final class AutoRefillFeature {
     public static void reset() {
         lastRefillTick = Long.MIN_VALUE;
         java.util.Arrays.fill(LAST_HOTBAR_STACKS, null);
+        lastPlayerId = null;
+        lastLevel = null;
     }
 }
