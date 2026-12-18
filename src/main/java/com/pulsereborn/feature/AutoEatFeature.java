@@ -8,6 +8,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** Automatically eats food from the hotbar when the hunger bar is not full. */
 public final class AutoEatFeature {
+    private static int hungerThreshold = 18;
     private static int originalSlot = -1;
     private static int autoSlot = -1;
     private static boolean startedUsingFood;
@@ -20,7 +21,8 @@ public final class AutoEatFeature {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null || client.screen != null
-                || player.isDeadOrDying() || !player.getFoodData().needsFood()) {
+                || player.isDeadOrDying() || !player.getFoodData().needsFood()
+                || player.getFoodData().getFoodLevel() > hungerThreshold) {
             stop(client);
             return;
         }
@@ -103,6 +105,15 @@ public final class AutoEatFeature {
         autoSlot = -1;
         startedUsingFood = false;
         ownsUseKey = false;
+    }
+
+    public static int hungerThreshold() {
+        return hungerThreshold;
+    }
+
+    public static void setHungerThreshold(int value) {
+        hungerThreshold = Math.max(1, Math.min(20, value));
+        com.pulsereborn.config.ConfigManager.save();
     }
 
     public static void reset() {
