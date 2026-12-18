@@ -64,6 +64,7 @@ public final class ModuleManager {
         add("Auto Tool", "Select the fastest hotbar tool while mining blocks", ModuleCategory.MISC);
         add("Auto Eat", "Automatically eat food from the hotbar when hungry", ModuleCategory.MISC);
         add("Auto Swap", "Swap offhand totem with a named sphere or talisman using its keybind", ModuleCategory.MISC);
+        add("Auto Totem", "Equip a carried totem in the offhand at critical health", ModuleCategory.COMBAT);
         add("Notifications", "Show animated client notifications", ModuleCategory.HUD);
         add("HUD Backgrounds", "Show subtle panels behind HUD widgets", ModuleCategory.HUD);
         add("HUD Bars", "Show progress bars for health, hunger and experience", ModuleCategory.HUD);
