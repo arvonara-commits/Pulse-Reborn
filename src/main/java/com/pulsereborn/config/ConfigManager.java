@@ -7,6 +7,7 @@ import com.pulsereborn.feature.FriendManager;
 import com.pulsereborn.feature.MarkerManager;
 import com.pulsereborn.feature.ZoomFeature;
 import com.pulsereborn.feature.FullBrightFeature;
+import com.pulsereborn.feature.AutoTotemFeature;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -32,6 +33,7 @@ public final class ConfigManager {
             properties.load(input);
             ZoomFeature.setZoomFov(parseInt(properties.getProperty("zoom.fov"), 30));
             FullBrightFeature.setGammaPercent(parseInt(properties.getProperty("fullbright.gamma"), 100));
+            AutoTotemFeature.setHealthThreshold(parseInt(properties.getProperty("autototem.threshold"), 10));
             FriendManager.load(properties.getProperty("friends.list"));
             MarkerManager.load(MarkerManager.parse(properties.getProperty("markers.list")));
             HudLayout.loadPosition(
@@ -93,6 +95,7 @@ public final class ConfigManager {
         }
         properties.setProperty("zoom.fov", Integer.toString(ZoomFeature.zoomFov()));
         properties.setProperty("fullbright.gamma", Integer.toString(FullBrightFeature.gammaPercent()));
+        properties.setProperty("autototem.threshold", Integer.toString(AutoTotemFeature.healthThreshold()));
         properties.setProperty("friends.list", FriendManager.serialize());
         properties.setProperty("markers.list", MarkerManager.serialize());
         properties.setProperty("hud.x", Integer.toString(HudLayout.x()));
