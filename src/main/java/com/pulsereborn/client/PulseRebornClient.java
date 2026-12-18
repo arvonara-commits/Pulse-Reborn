@@ -68,10 +68,12 @@ public final class PulseRebornClient implements ClientModInitializer {
                 client.options.keyJump.setDown(physicalJump || autoJump);
             }
 
+            // Emergency totem protection gets first access to the shared inventory-action gate.
+            // A queued manual Auto Swap must never starve Auto Totem while health is critical.
+            AutoTotemFeature.tick(isEnabled("Auto Totem"));
             AutoSwapFeature.tickPending(client);
             AutoToolFeature.tick(isEnabled("Auto Tool"));
             AutoEatFeature.tick(isEnabled("Auto Eat"));
-            AutoTotemFeature.tick(isEnabled("Auto Totem"));
             AutoArmorFeature.tick(isEnabled("Auto Armor"));
             AutoRefillFeature.tick(isEnabled("Auto Refill"));
             AutoShieldFeature.tick(isEnabled("Auto Shield"));
