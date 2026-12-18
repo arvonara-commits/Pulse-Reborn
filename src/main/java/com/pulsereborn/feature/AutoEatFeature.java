@@ -15,12 +15,23 @@ public final class AutoEatFeature {
     private static boolean startedUsingFood;
     private static boolean ownsUseKey;
     private static boolean manualOverride;
+    private static Player lastPlayer;
+    private static net.minecraft.client.multiplayer.ClientLevel lastLevel;
 
     private AutoEatFeature() {}
 
     public static void tick(boolean enabled) {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
+        if (player != null && client.level != null
+                && (player != lastPlayer || client.level != lastLevel)) {
+            // Never restore a previous session's hotbar slot onto a respawned/new player.
+            releaseUseKey(client);
+            clearState(client, false);
+            manualOverride = false;
+            lastPlayer = player;
+            lastLevel = client.level;
+        }
         if (!enabled || player == null || client.level == null || client.gameMode == null || client.screen != null
                 || player.isDeadOrDying() || player.isSpectator() || !player.getFoodData().needsFood()
                 || player.getFoodData().getFoodLevel() > hungerThreshold) {
@@ -85,6 +96,8 @@ public final class AutoEatFeature {
         releaseUseKey(client);
         manualOverride = false;
         clearState(client, true);
+        lastPlayer = null;
+        lastLevel = null;
     }
 
 
