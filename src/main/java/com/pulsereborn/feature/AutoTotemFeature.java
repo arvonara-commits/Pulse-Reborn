@@ -33,6 +33,7 @@ public final class AutoTotemFeature {
             return;
         }
 
+        if (!InventoryActionGate.tryAcquire(client)) return;
         client.gameMode.handleInventoryMouseClick(
                 player.inventoryMenu.containerId, totemSlot, 40, ClickType.SWAP, player);
         player.displayClientMessage(Component.literal("Auto Totem: equipped in offhand"), true);
