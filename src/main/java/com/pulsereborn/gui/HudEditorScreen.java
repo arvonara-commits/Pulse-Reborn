@@ -22,6 +22,7 @@ public final class HudEditorScreen extends Screen {
     private String draggingWidget;
     private double dragOffsetX;
     private double dragOffsetY;
+    private int listScroll;
 
     public HudEditorScreen() {
         super(Component.literal("Pulse Reborn HUD Editor"));
@@ -46,7 +47,7 @@ public final class HudEditorScreen extends Screen {
         int rowY = y + 54;
         for (int i = 0; i < widgets.size(); i++) {
             ModuleEntry module = widgets.get(i);
-            int topRow = rowY + i * 27;
+            int topRow = rowY + i * 27 - listScroll;
             boolean hovered = mouseX >= x + 12 && mouseX <= r - 12
                     && mouseY >= topRow && mouseY < topRow + 23;
             g.fill(x + 12, topRow, r - 12, topRow + 23, hovered ? 0xFF30283D : ROW);
@@ -144,16 +145,27 @@ public final class HudEditorScreen extends Screen {
 
         int x = left(), y = top();
         int rowY = y + 54;
-        int index = (int) ((click.y() - rowY) / 27.0);
+        int index = (int) ((click.y() - rowY + listScroll) / 27.0);
         if (click.x() >= x + 12 && click.x() <= right() - 12
                 && click.y() >= rowY && index >= 0 && index < widgets.size()
-                && click.y() < rowY + widgets.size() * 27) {
+                && click.y() < y + 263) {
             widgets.get(index).toggle();
             return true;
         }
         return super.mouseClicked(click, doubleClick);
     }
 
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+        int listTop = top() + 54;
+        int listBottom = top() + 263;
+        if (mouseX < left() + 12 || mouseX > right() - 12 || mouseY < listTop || mouseY > listBottom) return false;
+        int visibleHeight = listBottom - listTop;
+        int contentHeight = ModuleManager.byCategory(ModuleCategory.HUD).size() * 27;
+        int maxScroll = Math.max(0, contentHeight - visibleHeight);
+        listScroll = Math.max(0, Math.min(maxScroll, listScroll - (int) (verticalAmount * 27)));
+        return true;
+    }
     @Override
     public boolean mouseDragged(MouseButtonEvent click, double dragX, double dragY) {
         if (draggingWidget != null && click.button() == 0) {
