@@ -42,6 +42,16 @@ public final class AutoSwapFeature {
         boolean holdingTotem = isTotem(offhand);
         boolean holdingSwapItem = isSphereOrTalisman(offhand);
 
+        // Never let a queued manual swap remove the emergency totem Auto Totem
+        // just equipped while the player is still below the critical-health threshold.
+        if (holdingTotem && player.getHealth() + player.getAbsorptionAmount()
+                <= AutoTotemFeature.healthThreshold()) {
+            reset();
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "Auto Swap: keeping emergency totem equipped"), true);
+            return;
+        }
+
         if (!holdingTotem && !holdingSwapItem) {
             reset();
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
