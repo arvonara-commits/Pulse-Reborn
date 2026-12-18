@@ -38,6 +38,7 @@ public final class ModuleManager {
         add("XP Level", "Display experience level and progress", ModuleCategory.HUD);
         add("Ping", "Display server connection latency", ModuleCategory.HUD);
         add("Armor Status", "Display remaining durability of equipped armor", ModuleCategory.HUD);
+        add("Durability Warning", "Warn when equipped armor reaches 20 percent durability", ModuleCategory.HUD);
 
         add("Toggle Sprint", "Auto-sprint while moving forward", ModuleCategory.MOVEMENT);
         add("Auto Walk", "Hold forward while enabled; physical forward input still works", ModuleCategory.MOVEMENT);
