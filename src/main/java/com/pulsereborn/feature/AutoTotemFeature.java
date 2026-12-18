@@ -1,0 +1,53 @@
+package com.pulsereborn.feature;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/** Moves a carried totem into the offhand when health becomes critical. */
+public final class AutoTotemFeature {
+    private static final float HEALTH_THRESHOLD = 10.0F;
+    private static long lastAttemptTick = Long.MIN_VALUE;
+
+    private AutoTotemFeature() {}
+
+    public static void tick(boolean enabled) {
+        Minecraft client = Minecraft.getInstance();
+        Player player = client.player;
+        if (!enabled || player == null || client.level == null || client.gameMode == null
+                || client.screen != null || player.isDeadOrDying()
+                || player.getHealth() > HEALTH_THRESHOLD || isTotem(player.getOffhandItem())) {
+            return;
+        }
+
+        long now = client.level.getGameTime();
+        if (lastAttemptTick != Long.MIN_VALUE && now - lastAttemptTick < 40L) return;
+        lastAttemptTick = now;
+
+        int totemSlot = findTotemSlot(player);
+        if (totemSlot < 0) {
+            player.displayClientMessage(Component.literal("Auto Totem: no totem found in inventory"), true);
+            return;
+        }
+
+        client.gameMode.handleInventoryMouseClick(
+                player.inventoryMenu.containerId, totemSlot, 40, ClickType.SWAP, player);
+        player.displayClientMessage(Component.literal("Auto Totem: equipped in offhand"), true);
+    }
+
+    private static int findTotemSlot(Player player) {
+        // Player inventory menu: 9-35 main inventory, 36-44 hotbar.
+        for (int slot = 9; slot <= 44; slot++) {
+            ItemStack stack = player.inventoryMenu.getSlot(slot).getItem();
+            if (isTotem(stack)) return slot;
+        }
+        return -1;
+    }
+
+    private static boolean isTotem(ItemStack stack) {
+        return stack != null && !stack.isEmpty() && stack.is(Items.TOTEM_OF_UNDYING);
+    }
+}
