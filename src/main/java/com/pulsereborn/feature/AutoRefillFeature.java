@@ -19,7 +19,11 @@ public final class AutoRefillFeature {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null
-                || player.isDeadOrDying()) return;
+                || player.isDeadOrDying() || player.isSpectator()) {
+            // Never carry hotbar snapshots across a disabled, dead, disconnected or spectator state.
+            reset();
+            return;
+        }
 
         // Inventory edits are intentional while a screen is open; discard stale snapshots
         // so an emptied hotbar slot is not immediately refilled against the player's choice.
