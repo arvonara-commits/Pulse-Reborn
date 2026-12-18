@@ -39,6 +39,12 @@ public final class ModuleEntry {
         if ("Auto Eat".equals(name) && !enabled) {
             com.pulsereborn.feature.AutoEatFeature.reset();
         }
+        if ("Auto Refill".equals(name) && !enabled) {
+            com.pulsereborn.feature.AutoRefillFeature.reset();
+        }
+        if ("Auto Armor".equals(name) && !enabled) {
+            com.pulsereborn.feature.AutoArmorFeature.reset();
+        }
         if ("No View Bobbing".equals(name)) {
             com.pulsereborn.feature.ViewBobbingFeature.setEnabled(enabled);
         }
