@@ -1,0 +1,78 @@
+package com.pulsereborn.feature;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+
+/** Automatically eats food from the hotbar when the hunger bar is not full. */
+public final class AutoEatFeature {
+    private static int originalSlot = -1;
+    private static int autoSlot = -1;
+    private static boolean startedUsingFood;
+
+    private AutoEatFeature() {}
+
+    public static void tick(boolean enabled) {
+        Minecraft client = Minecraft.getInstance();
+        Player player = client.player;
+        if (!enabled || player == null || client.level == null || client.screen != null
+                || player.isDeadOrDying() || !player.getFoodData().needsFood()) {
+            stop(client);
+            return;
+        }
+
+        int selected = player.getInventory().getSelectedSlot();
+        if (autoSlot >= 0 && selected != autoSlot) {
+            // Respect a manual hotbar change instead of fighting the player.
+            clearState(client, false);
+            return;
+        }
+
+        if (player.isUsingItem() && !startedUsingFood) {
+            stop(client);
+            return;
+        }
+
+        if (autoSlot < 0 || player.getInventory().getItem(autoSlot).isEmpty()
+                || !player.getInventory().getItem(autoSlot).isEdible()) {
+            int foodSlot = findFood(player);
+            if (foodSlot < 0) {
+                stop(client);
+                return;
+            }
+            if (originalSlot < 0) originalSlot = selected;
+            autoSlot = foodSlot;
+            player.getInventory().setSelectedSlot(foodSlot);
+        }
+
+        client.options.keyUse.setDown(true);
+        startedUsingFood = true;
+    }
+
+    private static int findFood(Player player) {
+        for (int slot = 0; slot < 9; slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (!stack.isEmpty() && stack.isEdible()) return slot;
+        }
+        return -1;
+    }
+
+    private static void stop(Minecraft client) {
+        if (client != null) client.options.keyUse.setDown(false);
+        clearState(client, true);
+    }
+
+    private static void clearState(Minecraft client, boolean restore) {
+        if (restore && client != null && client.player != null && originalSlot >= 0
+                && client.player.getInventory().getSelectedSlot() == autoSlot) {
+            client.player.getInventory().setSelectedSlot(originalSlot);
+        }
+        originalSlot = -1;
+        autoSlot = -1;
+        startedUsingFood = false;
+    }
+
+    public static void reset() {
+        stop(Minecraft.getInstance());
+    }
+}
