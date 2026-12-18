@@ -22,7 +22,7 @@ public final class AutoEatFeature {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null || client.screen != null
-                || player.isDeadOrDying() || !player.getFoodData().needsFood()
+                || player.isDeadOrDying() || player.isSpectator() || !player.getFoodData().needsFood()
                 || player.getFoodData().getFoodLevel() > hungerThreshold) {
             stop(client);
             return;
