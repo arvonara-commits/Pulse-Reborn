@@ -28,7 +28,7 @@ GitHub Actions автоматически собирает JAR при push и pu
 ## ClickGUI и настройки
 
 В ClickGUI доступны категории модулей, строка поиска, фильтр Enabled и индивидуальные назначения клавиш.
-Zoom, FullBright, Auto Totem, Auto Refill, Auto Eat и Durability Warning имеют кнопки −/+ для настройки прямо в строке модуля. При открытом экране очищает запомненные слоты, чтобы не мешать ручному управлению инвентарём.
+Zoom, FullBright, Auto Totem, Auto Refill, Auto Eat и Durability Warning имеют кнопки −/+ для настройки прямо в строке модуля. Auto Refill сбрасывает снимки хотбара, пока открыт любой экран, чтобы не мешать ручному управлению инвентарём.
 Настройки и состояние модулей сохраняются в config/pulse-reborn.properties.
 
 ## HUD
