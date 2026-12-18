@@ -57,7 +57,11 @@ public final class ConfigManager {
                         // Treat an exact default match as automatic so right-anchored widgets stay anchored.
                         boolean matchesAutomaticAnchor = savedX == HudLayout.x(module.name())
                                 && savedY == HudLayout.y(module.name());
-                        if (!matchesAutomaticAnchor) HudLayout.loadPosition(module.name(), savedX, savedY);
+                        boolean looksLikeLegacyDefaultGrid = savedX == 7 && savedY >= 7
+                                && (savedY - 7) % 16 == 0 && savedY <= 7 + 48 * 16;
+                        if (!matchesAutomaticAnchor && !looksLikeLegacyDefaultGrid) {
+                            HudLayout.loadPosition(module.name(), savedX, savedY);
+                        }
                     }
                     String scale = properties.getProperty("hud." + module.name() + ".scale");
                     if (scale != null) HudLayout.loadScale(module.name(), parseInt(scale, 100));
