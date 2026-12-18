@@ -9,16 +9,32 @@ import net.minecraft.world.inventory.ClickType;
 import java.util.Locale;
 
 public final class AutoSwapFeature {
+    private static boolean pendingSwap;
+
     private AutoSwapFeature() {}
 
     public static void swap(Minecraft client) {
-        if (client == null || client.player == null || client.gameMode == null || client.screen != null) return;
+        pendingSwap = true;
+        attemptSwap(client);
+    }
+
+    /** Retries a user-requested swap on the next tick if another module used the inventory first. */
+    public static void tickPending(Minecraft client) {
+        if (pendingSwap) attemptSwap(client);
+    }
+
+    private static void attemptSwap(Minecraft client) {
+        if (client == null || client.player == null || client.gameMode == null || client.screen != null) {
+            pendingSwap = false;
+            return;
+        }
         Player player = client.player;
         ItemStack offhand = player.getOffhandItem();
         boolean holdingTotem = isTotem(offhand);
         boolean holdingSwapItem = isSphereOrTalisman(offhand);
 
         if (!holdingTotem && !holdingSwapItem) {
+            pendingSwap = false;
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                     "Auto Swap: put a totem, sphere or talisman in your offhand first"), true);
             return;
@@ -30,16 +46,14 @@ public final class AutoSwapFeature {
         if (targetSlot < 0) targetSlot = findTargetSlot(player, holdingTotem, 36, 44);
 
         if (targetSlot < 0) {
+            pendingSwap = false;
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                     holdingTotem ? "Auto Swap: sphere/talisman not found" : "Auto Swap: totem not found"), true);
             return;
         }
 
-        if (!InventoryActionGate.tryAcquire(client)) {
-            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                    "Auto Swap: inventory action queued; try again next tick"), true);
-            return;
-        }
+        if (!InventoryActionGate.tryAcquire(client)) return;
+        pendingSwap = false;
         String targetName = player.inventoryMenu.getSlot(targetSlot).getItem().getHoverName().getString();
         client.gameMode.handleInventoryMouseClick(
                 player.inventoryMenu.containerId, targetSlot, 40, ClickType.SWAP, player);
