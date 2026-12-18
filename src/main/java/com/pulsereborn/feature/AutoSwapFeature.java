@@ -3,6 +3,7 @@ package com.pulsereborn.feature;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.inventory.ClickType;
 
 import java.util.Locale;
@@ -46,7 +47,8 @@ public final class AutoSwapFeature {
     }
 
     private static boolean isTotem(ItemStack stack) {
-        return containsAny(stack, "тотем", "totem");
+        return stack != null && !stack.isEmpty()
+                && (stack.is(Items.TOTEM_OF_UNDYING) || containsAny(stack, "тотем", "totem"));
     }
 
     private static boolean isSphereOrTalisman(ItemStack stack) {
