@@ -19,7 +19,14 @@ public final class AutoRefillFeature {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null
-                || client.screen != null || player.isDeadOrDying()) return;
+                || player.isDeadOrDying()) return;
+
+        // Inventory edits are intentional while a screen is open; discard stale snapshots
+        // so an emptied hotbar slot is not immediately refilled against the player's choice.
+        if (client.screen != null) {
+            java.util.Arrays.fill(LAST_HOTBAR_STACKS, null);
+            return;
+        }
 
         if (!player.getUUID().equals(lastPlayerId) || client.level != lastLevel) {
             reset();
