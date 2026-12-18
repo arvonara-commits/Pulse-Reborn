@@ -258,6 +258,25 @@ public final class HudFeature {
                     String.format(java.util.Locale.ROOT, "Speed: %.2f m/s  Y: %.2f", speed, velocity.y * 20.0), TEXT, false);
         }
 
+        if (enabled("Durability Warning")) {
+            String warning = null;
+            for (var entry : List.of(
+                    new java.util.AbstractMap.SimpleEntry<>("Helmet", client.player.getItemBySlot(EquipmentSlot.HEAD)),
+                    new java.util.AbstractMap.SimpleEntry<>("Chestplate", client.player.getItemBySlot(EquipmentSlot.CHEST)),
+                    new java.util.AbstractMap.SimpleEntry<>("Leggings", client.player.getItemBySlot(EquipmentSlot.LEGS)),
+                    new java.util.AbstractMap.SimpleEntry<>("Boots", client.player.getItemBySlot(EquipmentSlot.FEET)))) {
+                var stack = entry.getValue();
+                if (stack.isEmpty() || stack.getMaxDamage() <= 0) continue;
+                int remaining = Math.max(0, stack.getMaxDamage() - stack.getDamageValue());
+                int percent = Math.round(remaining * 100.0F / stack.getMaxDamage());
+                if (percent <= 20) {
+                    warning = entry.getKey() + " durability: " + percent + "%";
+                    break;
+                }
+            }
+            if (warning != null) drawText(client, g, "Durability Warning", warning, 0xFFFF5555, true);
+        }
+
         if (enabled("Armor Status")) {
             int x = HudLayout.x("Armor Status");
             int y = HudLayout.y("Armor Status");
