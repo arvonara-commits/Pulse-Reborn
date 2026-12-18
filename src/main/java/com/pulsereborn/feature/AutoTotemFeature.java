@@ -18,7 +18,7 @@ public final class AutoTotemFeature {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null
-                || client.screen != null || player.isDeadOrDying()
+                || client.screen != null || player.isDeadOrDying() || player.isSpectator()
                 || player.getHealth() + player.getAbsorptionAmount() > healthThreshold || isTotem(player.getOffhandItem())) {
             return;
         }
