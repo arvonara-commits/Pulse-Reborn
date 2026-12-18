@@ -33,6 +33,9 @@ public final class ModuleEntry {
         if ("FullBright".equals(name)) {
             com.pulsereborn.feature.FullBrightFeature.setEnabled(enabled);
         }
+        if ("Auto Swap".equals(name) && !enabled) {
+            com.pulsereborn.feature.AutoSwapFeature.reset();
+        }
         if ("Auto Tool".equals(name) && !enabled) {
             com.pulsereborn.feature.AutoToolFeature.reset();
         }
