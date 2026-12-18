@@ -287,6 +287,21 @@ public final class HudFeature {
             }
         }
 
+        if (enabled("Armor Warning")) {
+            StringBuilder missing = new StringBuilder();
+            EquipmentSlot[] requiredSlots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+            String[] requiredNames = {"Helmet", "Chestplate", "Leggings", "Boots"};
+            for (int i = 0; i < requiredSlots.length; i++) {
+                if (client.player.getItemBySlot(requiredSlots[i]).isEmpty()) {
+                    if (!missing.isEmpty()) missing.append(", ");
+                    missing.append(requiredNames[i]);
+                }
+            }
+            if (!missing.isEmpty()) {
+                drawText(client, g, "Armor Warning", "Missing armor: " + missing, 0xFFFF7777, true);
+            }
+        }
+
         if (enabled("Armor Status")) {
             int x = HudLayout.x("Armor Status");
             int y = HudLayout.y("Armor Status");
