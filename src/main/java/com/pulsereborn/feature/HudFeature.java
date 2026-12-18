@@ -77,8 +77,9 @@ public final class HudFeature {
             int markerX = HudLayout.x("Quick Marker Display");
             int markerY = HudLayout.hasCustomY("Quick Marker Display")
                     ? HudLayout.y("Quick Marker Display") : g.guiHeight() - 24;
+            int markerAccent = HudLayout.color("Quick Marker Display", PURPLE);
             g.fill(markerX - 4, markerY - 3, markerX + client.font.width(markerText) + 5, markerY + 12, PANEL);
-            g.fill(markerX - 4, markerY - 3, markerX - 2, markerY + 12, PURPLE);
+            g.fill(markerX - 4, markerY - 3, markerX - 2, markerY + 12, markerAccent);
             g.drawString(client.font, markerText, markerX, markerY, TEXT, true);
         }
         drawText(client, g, "FPS Counter", "FPS: " + client.getFps(), TEXT, false);
