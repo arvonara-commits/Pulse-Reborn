@@ -9,7 +9,7 @@ import net.minecraft.world.item.Items;
 
 /** Moves a carried totem into the offhand when health becomes critical. */
 public final class AutoTotemFeature {
-    private static final float HEALTH_THRESHOLD = 10.0F;
+    private static int healthThreshold = 10;
     private static long lastAttemptTick = Long.MIN_VALUE;
 
     private AutoTotemFeature() {}
@@ -19,7 +19,7 @@ public final class AutoTotemFeature {
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null
                 || client.screen != null || player.isDeadOrDying()
-                || player.getHealth() + player.getAbsorptionAmount() > HEALTH_THRESHOLD || isTotem(player.getOffhandItem())) {
+                || player.getHealth() + player.getAbsorptionAmount() > healthThreshold || isTotem(player.getOffhandItem())) {
             return;
         }
 
@@ -45,6 +45,15 @@ public final class AutoTotemFeature {
             if (isTotem(stack)) return slot;
         }
         return -1;
+    }
+
+    public static int healthThreshold() {
+        return healthThreshold;
+    }
+
+    public static void setHealthThreshold(int value) {
+        healthThreshold = Math.max(2, Math.min(20, value));
+        com.pulsereborn.config.ConfigManager.save();
     }
 
     public static void reset() {
