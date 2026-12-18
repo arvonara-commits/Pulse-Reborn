@@ -221,7 +221,7 @@ public final class HudEditorScreen extends Screen {
                     "Light Level", "Portal Coordinates", "Chunk Coordinates", "Direction",
                     "Health", "XP Level", "Food Level", "Held Item", "Offhand Item",
                     "Arrow Counter", "Rocket Counter", "Totem Counter", "Totem Warning",
-                    "Ping", "Motion View", "Durability Warning" -> true;
+                    "Ping", "Motion View", "Durability Warning", "Armor Warning" -> true;
             default -> false;
         };
     }
