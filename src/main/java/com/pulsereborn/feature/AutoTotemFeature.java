@@ -22,10 +22,19 @@ public final class AutoTotemFeature {
     public static void tick(boolean enabled) {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
-        if (!enabled || player == null || client.level == null || client.gameMode == null
-                || client.screen != null || player.isDeadOrDying() || player.isSpectator()) {
+        if (!enabled || player == null || client.level == null) {
+            // Do not carry an emergency cooldown across disconnects or module disable.
+            reset();
             return;
         }
+        if (player.isDeadOrDying() || player.isSpectator()) {
+            // A death/respawn or spectator transition starts a fresh protection window,
+            // even when the server keeps the same player UUID and world instance.
+            lastAttemptTick = Long.MIN_VALUE;
+            lastMissingNoticeTick = Long.MIN_VALUE;
+            return;
+        }
+        if (client.gameMode == null || client.screen != null) return;
 
         UUID playerId = player.getUUID();
         if (client.level != lastLevel || !playerId.equals(lastPlayerId)) {
