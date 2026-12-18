@@ -12,6 +12,7 @@ import com.pulsereborn.feature.MarkerManager;
 import com.pulsereborn.feature.ZoomFeature;
 import com.pulsereborn.feature.ViewBobbingFeature;
 import com.pulsereborn.feature.AutoToolFeature;
+import com.pulsereborn.feature.AutoSwapFeature;
 import com.pulsereborn.module.ModuleManager;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.api.ClientModInitializer;
@@ -56,7 +57,10 @@ public final class PulseRebornClient implements ClientModInitializer {
                 if (key < 0 || isReservedKey(key)) continue;
                 boolean down = GLFW.glfwGetKey(client.getWindow().handle(), key) == GLFW.GLFW_PRESS;
                 boolean wasDown = keybindStates.getOrDefault(key, false);
-                if (down && !wasDown && client.screen == null) module.toggle();
+                if (down && !wasDown && client.screen == null) {
+                    if ("Auto Swap".equals(module.name()) && module.enabled()) AutoSwapFeature.swap(client);
+                    else module.toggle();
+                }
                 keybindStates.put(key, down);
             }
             boolean zoomHeld = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_C) == GLFW.GLFW_PRESS;
