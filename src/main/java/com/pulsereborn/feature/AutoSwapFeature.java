@@ -24,15 +24,9 @@ public final class AutoSwapFeature {
             return;
         }
 
-        int targetSlot = -1;
-        for (int slot = 9; slot <= 44; slot++) {
-            ItemStack stack = player.inventoryMenu.getSlot(slot).getItem();
-            if (stack.isEmpty()) continue;
-            if (holdingTotem ? isSphereOrTalisman(stack) : isTotem(stack)) {
-                targetSlot = slot;
-                break;
-            }
-        }
+        // Prefer hotbar items so the swap uses the most accessible matching item.
+        int targetSlot = findTargetSlot(player, holdingTotem, 36, 44);
+        if (targetSlot < 0) targetSlot = findTargetSlot(player, holdingTotem, 9, 35);
 
         if (targetSlot < 0) {
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
@@ -44,6 +38,15 @@ public final class AutoSwapFeature {
                 player.inventoryMenu.containerId, targetSlot, 40, ClickType.SWAP, player);
         player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                 holdingTotem ? "Swapped to sphere/talisman" : "Swapped to totem"), true);
+    }
+
+    private static int findTargetSlot(Player player, boolean holdingTotem, int first, int last) {
+        for (int slot = first; slot <= last; slot++) {
+            ItemStack stack = player.inventoryMenu.getSlot(slot).getItem();
+            if (stack.isEmpty()) continue;
+            if (holdingTotem ? isSphereOrTalisman(stack) : isTotem(stack)) return slot;
+        }
+        return -1;
     }
 
     private static boolean isTotem(ItemStack stack) {
