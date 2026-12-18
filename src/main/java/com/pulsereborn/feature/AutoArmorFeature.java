@@ -10,6 +10,8 @@ import net.minecraft.core.component.DataComponents;
 /** Fills empty armor slots from the player's inventory. */
 public final class AutoArmorFeature {
     private static long lastEquipTick = Long.MIN_VALUE;
+    private static net.minecraft.client.multiplayer.ClientLevel lastLevel;
+    private static java.util.UUID lastPlayerId;
 
     private AutoArmorFeature() {}
 
@@ -19,6 +21,11 @@ public final class AutoArmorFeature {
         if (!enabled || player == null || client.level == null || client.gameMode == null
                 || client.screen != null || player.isDeadOrDying() || player.isSpectator()) return;
 
+        if (client.level != lastLevel || !player.getUUID().equals(lastPlayerId)) {
+            lastLevel = client.level;
+            lastPlayerId = player.getUUID();
+            lastEquipTick = Long.MIN_VALUE;
+        }
         long now = client.level.getGameTime();
         if (lastEquipTick != Long.MIN_VALUE && now >= lastEquipTick && now - lastEquipTick < 10L) return;
         for (EquipmentSlot armorSlot : new EquipmentSlot[]{
@@ -61,5 +68,7 @@ public final class AutoArmorFeature {
 
     public static void reset() {
         lastEquipTick = Long.MIN_VALUE;
+        lastLevel = null;
+        lastPlayerId = null;
     }
 }
