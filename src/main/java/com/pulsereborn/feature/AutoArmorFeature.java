@@ -47,7 +47,10 @@ public final class AutoArmorFeature {
             float durability = stack.isDamageableItem()
                     ? (stack.getMaxDamage() - stack.getDamageValue()) * 100.0F / stack.getMaxDamage()
                     : 100.0F;
-            if (durability > bestDurability) {
+            boolean hotbar = slot >= 36;
+            boolean bestIsHotbar = bestSlot >= 36;
+            // Prefer a hotbar piece when durability is equal, leaving main-inventory space available.
+            if (durability > bestDurability || (durability == bestDurability && hotbar && !bestIsHotbar)) {
                 bestDurability = durability;
                 bestSlot = slot;
             }
