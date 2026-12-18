@@ -57,6 +57,16 @@ public final class HudEditorScreen extends Screen {
                     module.enabled() ? PURPLE : MUTED, false);
         }
         g.disableScissor();
+        int listHeight = 209;
+        int contentHeight = widgets.size() * 27;
+        if (contentHeight > listHeight) {
+            int trackX = r - 8;
+            int trackY = y + 54;
+            g.fill(trackX, trackY, trackX + 2, trackY + listHeight, 0xFF393342);
+            int thumbHeight = Math.max(18, listHeight * listHeight / contentHeight);
+            int thumbY = trackY + (listHeight - thumbHeight) * listScroll / (contentHeight - listHeight);
+            g.fill(trackX, thumbY, trackX + 2, thumbY + thumbHeight, PURPLE);
+        }
 
         g.drawString(font, "Drag: move  |  Right: color  |  Middle: scale", x + 14, y + 278, MUTED, false);
         g.drawString(font, "H / Esc — close", x + 14, y + 289, MUTED, false);
