@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class AutoToolFeature {
     private static int originalSlot = -1;
     private static int lastAutoSlot = -1;
+    private static boolean manualOverride;
 
     private AutoToolFeature() {}
 
@@ -19,6 +20,8 @@ public final class AutoToolFeature {
             return;
         }
 
+        if (manualOverride) return;
+
         BlockState state = client.level.getBlockState(hit.getBlockPos());
         if (state.isAir()) {
             restore(client);
@@ -26,7 +29,14 @@ public final class AutoToolFeature {
         }
 
         int selected = client.player.getInventory().getSelectedSlot();
-        if (originalSlot < 0 || (lastAutoSlot >= 0 && selected != lastAutoSlot)) originalSlot = selected;
+        if (lastAutoSlot >= 0 && selected != lastAutoSlot) {
+            // A manual slot change takes priority until this mining action ends.
+            originalSlot = -1;
+            lastAutoSlot = -1;
+            manualOverride = true;
+            return;
+        }
+        if (originalSlot < 0) originalSlot = selected;
 
         int bestSlot = selected;
         float bestSpeed = client.player.getInventory().getItem(selected).getDestroySpeed(state);
@@ -48,6 +58,7 @@ public final class AutoToolFeature {
         }
         originalSlot = -1;
         lastAutoSlot = -1;
+        manualOverride = false;
     }
 
     public static void reset() {
