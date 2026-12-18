@@ -35,6 +35,11 @@ public final class AutoSwapFeature {
             return;
         }
 
+        if (!InventoryActionGate.tryAcquire(client)) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "Auto Swap: inventory action queued; try again next tick"), true);
+            return;
+        }
         String targetName = player.inventoryMenu.getSlot(targetSlot).getItem().getHoverName().getString();
         client.gameMode.handleInventoryMouseClick(
                 player.inventoryMenu.containerId, targetSlot, 40, ClickType.SWAP, player);
