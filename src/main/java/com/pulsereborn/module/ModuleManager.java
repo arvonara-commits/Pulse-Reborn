@@ -52,6 +52,7 @@ public final class ModuleManager {
         add("Armor Status", "Display remaining durability of equipped armor", ModuleCategory.HUD);
 
         add("Toggle Sprint", "Auto-sprint while moving forward", ModuleCategory.MOVEMENT);
+        add("Auto Walk", "Hold forward while enabled; physical forward input still works", ModuleCategory.MOVEMENT);
         add("Motion View", "Display movement information", ModuleCategory.MOVEMENT);
 
         add("Block Outline", "Planned: custom block outline (not implemented)", ModuleCategory.RENDER);
