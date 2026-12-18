@@ -7,6 +7,7 @@ import com.pulsereborn.client.PulseRebornClient;
 import com.pulsereborn.feature.ZoomFeature;
 import com.pulsereborn.feature.FullBrightFeature;
 import com.pulsereborn.feature.AutoTotemFeature;
+import com.pulsereborn.feature.AutoRefillFeature;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -132,10 +133,11 @@ public final class ClickGuiScreen extends Screen {
             g.fill(contentX, ry, contentRight, ry + row - 4, hovered ? ROW_HOVER : ROW);
             g.drawString(font, module.name(), contentX + 11, ry + 6, TEXT, false);
             if ("Zoom".equals(module.name()) || "FullBright".equals(module.name())
-                    || "Auto Totem".equals(module.name())) {
+                    || "Auto Totem".equals(module.name()) || "Auto Refill".equals(module.name())) {
                 String setting = "Zoom".equals(module.name()) ? "FOV: " + ZoomFeature.zoomFov()
                         : "FullBright".equals(module.name()) ? "Gamma: " + FullBrightFeature.gammaPercent() + "%"
-                        : "Trigger: " + AutoTotemFeature.healthThreshold() + " HP";
+                        : "Auto Totem".equals(module.name()) ? "Trigger: " + AutoTotemFeature.healthThreshold() + " HP"
+                        : "Refill at: " + AutoRefillFeature.lowStackThreshold();
                 g.drawString(font, setting, contentX + 11, ry + 20, MUTED, false);
                 int minusX = contentX + 83;
                 int plusX = contentX + 108;
@@ -249,18 +251,20 @@ public final class ClickGuiScreen extends Screen {
                 int rowY = listTop() + index * rowHeight() - scroll;
                 int controlY = rowY + (rowHeight() == 32 ? 14 : 17);
                 if (("Zoom".equals(clicked.name()) || "FullBright".equals(clicked.name())
-                        || "Auto Totem".equals(clicked.name()))
+                        || "Auto Totem".equals(clicked.name()) || "Auto Refill".equals(clicked.name()))
                         && mouseY >= controlY && mouseY <= controlY + 15) {
                     if (mouseX >= contentX + 83 && mouseX <= contentX + 103) {
                         if ("Zoom".equals(clicked.name())) ZoomFeature.setZoomFov(ZoomFeature.zoomFov() - 5);
                         else if ("FullBright".equals(clicked.name())) FullBrightFeature.setGammaPercent(FullBrightFeature.gammaPercent() - 5);
-                        else AutoTotemFeature.setHealthThreshold(AutoTotemFeature.healthThreshold() - 1);
+                        else if ("Auto Totem".equals(clicked.name())) AutoTotemFeature.setHealthThreshold(AutoTotemFeature.healthThreshold() - 1);
+                        else AutoRefillFeature.setLowStackThreshold(AutoRefillFeature.lowStackThreshold() - 1);
                         return true;
                     }
                     if (mouseX >= contentX + 108 && mouseX <= contentX + 128) {
                         if ("Zoom".equals(clicked.name())) ZoomFeature.setZoomFov(ZoomFeature.zoomFov() + 5);
                         else if ("FullBright".equals(clicked.name())) FullBrightFeature.setGammaPercent(FullBrightFeature.gammaPercent() + 5);
-                        else AutoTotemFeature.setHealthThreshold(AutoTotemFeature.healthThreshold() + 1);
+                        else if ("Auto Totem".equals(clicked.name())) AutoTotemFeature.setHealthThreshold(AutoTotemFeature.healthThreshold() + 1);
+                        else AutoRefillFeature.setLowStackThreshold(AutoRefillFeature.lowStackThreshold() + 1);
                         return true;
                     }
                 }
