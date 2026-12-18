@@ -231,6 +231,21 @@ public final class HudFeature {
             drawText(client, g, "Totem Counter", "Totems: " + totems, TEXT, false);
         }
 
+        if (enabled("Totem Warning") && client.player.getHealth() + client.player.getAbsorptionAmount() <= 10.0F
+                && !client.player.getOffhandItem().is(Items.TOTEM_OF_UNDYING)) {
+            boolean hasTotem = false;
+            var inventory = client.player.getInventory();
+            for (int slot = 0; slot < 36; slot++) {
+                if (inventory.getItem(slot).is(Items.TOTEM_OF_UNDYING)) {
+                    hasTotem = true;
+                    break;
+                }
+            }
+            drawText(client, g, "Totem Warning",
+                    hasTotem ? "TOTEM NOT EQUIPPED" : "NO TOTEM AVAILABLE",
+                    hasTotem ? 0xFFFFC45C : 0xFFFF5555, true);
+        }
+
         if (enabled("Ping") && client.getConnection() != null) {
             var info = client.getConnection().getPlayerInfo(client.player.getUUID());
             if (info != null) drawText(client, g, "Ping", "Ping: " + info.getLatency() + " ms", TEXT, false);
