@@ -28,7 +28,7 @@ HUD widget colors can be changed from the HUD editor. Many Visuals and Combat mo
 - ClickGUI category labels show active-module counts; filtered module rows always toggle the correct entry
 - Enable Copy Coordinates in Misc and press B to copy your current XYZ coordinates
 - Enable Auto Tool in Misc to select the fastest tool in your hotbar while mining; the previous slot is restored when mining stops. Manual hotbar changes are respected.
-- Enable Auto Swap in Misc, then right-click its module row in ClickGUI to assign a key. Press that key to swap an offhand totem with the first inventory item whose custom name contains sphere/orb or талисман; press again to swap back when the offhand holds the sphere/talisman. The feature matches item display names, so server-specific naming matters. It prioritizes the center hotbar slot (key 5), directly below the offhand in the inventory layout; if that slot has no match, it checks the remaining hotbar slots and then the main inventory.
+- Enable Auto Swap in Misc, then right-click its module row in ClickGUI to assign a key. Press that key to swap an offhand totem with the first inventory item whose custom name contains sphere/orb or талисман; press again to swap back when the offhand holds the sphere/talisman. The feature matches item display names, so server-specific naming matters. It prioritizes the main-inventory slot directly below the offhand slot in the player inventory screen; if that slot has no match, it checks the rest of the main inventory and then the hotbar.
 - B: copy current XYZ coordinates to the clipboard with an on-screen confirmation
 - M: save a permanent waypoint at your current position
 - F6: add the player currently targeted by your crosshair to Friends
