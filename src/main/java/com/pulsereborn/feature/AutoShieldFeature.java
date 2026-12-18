@@ -16,7 +16,8 @@ public final class AutoShieldFeature {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
         if (!enabled || player == null || client.level == null || client.gameMode == null
-                || client.screen != null || player.isDeadOrDying() || !player.getOffhandItem().isEmpty()) return;
+                || client.screen != null || player.isDeadOrDying() || player.isSpectator()
+                || !player.getOffhandItem().isEmpty()) return;
 
         // Do not race Auto Totem when health is critical and a totem is available.
         if (player.getHealth() + player.getAbsorptionAmount() <= AutoTotemFeature.healthThreshold() && hasTotem(player)) return;
