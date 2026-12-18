@@ -51,9 +51,13 @@ public final class ConfigManager {
                     String hudX = properties.getProperty("hud." + module.name() + ".x");
                     String hudY = properties.getProperty("hud." + module.name() + ".y");
                     if (hudX != null || hudY != null) {
-                        HudLayout.loadPosition(module.name(),
-                                parseInt(hudX, HudLayout.x(module.name())),
-                                parseInt(hudY, HudLayout.y(module.name())));
+                        int savedX = parseInt(hudX, HudLayout.x(module.name()));
+                        int savedY = parseInt(hudY, HudLayout.y(module.name()));
+                        // Older builds wrote every widget's automatic anchor as if it were custom.
+                        // Treat an exact default match as automatic so right-anchored widgets stay anchored.
+                        boolean matchesAutomaticAnchor = savedX == HudLayout.x(module.name())
+                                && savedY == HudLayout.y(module.name());
+                        if (!matchesAutomaticAnchor) HudLayout.loadPosition(module.name(), savedX, savedY);
                     }
                     String scale = properties.getProperty("hud." + module.name() + ".scale");
                     if (scale != null) HudLayout.loadScale(module.name(), parseInt(scale, 100));
