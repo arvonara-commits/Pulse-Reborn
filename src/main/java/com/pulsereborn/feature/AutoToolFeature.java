@@ -56,6 +56,8 @@ public final class AutoToolFeature {
         float bestDurability = durabilityPercent(bestStack);
         for (int slot = 0; slot < 9; slot++) {
             var candidate = client.player.getInventory().getItem(slot);
+            if (candidate.isEmpty() || (candidate.isDamageableItem()
+                    && candidate.getDamageValue() >= candidate.getMaxDamage())) continue;
             float speed = candidate.getDestroySpeed(state);
             float durability = durabilityPercent(candidate);
             if (speed > bestSpeed || (Float.compare(speed, bestSpeed) == 0 && durability > bestDurability)) {
