@@ -16,6 +16,7 @@ public final class AutoTotemFeature {
     private static long lastMissingNoticeTick = Long.MIN_VALUE;
     private static long lastEquipTick = Long.MIN_VALUE;
     private static boolean awaitingEquippedTotem = false;
+    private static boolean equippedTotemConfirmed = false;
     private static ClientLevel lastLevel;
     private static UUID lastPlayerId;
 
@@ -36,6 +37,7 @@ public final class AutoTotemFeature {
             lastMissingNoticeTick = Long.MIN_VALUE;
             lastEquipTick = Long.MIN_VALUE;
             awaitingEquippedTotem = false;
+            equippedTotemConfirmed = false;
             return;
         }
         if (client.gameMode == null || client.screen != null) return;
@@ -49,6 +51,7 @@ public final class AutoTotemFeature {
             lastMissingNoticeTick = Long.MIN_VALUE;
             lastEquipTick = Long.MIN_VALUE;
             awaitingEquippedTotem = false;
+            equippedTotemConfirmed = false;
         }
 
         // A recovered player starts a fresh emergency window. Do not let a previous
@@ -57,19 +60,24 @@ public final class AutoTotemFeature {
             lastAttemptTick = Long.MIN_VALUE;
             lastMissingNoticeTick = Long.MIN_VALUE;
             awaitingEquippedTotem = false;
+            equippedTotemConfirmed = false;
             lastEquipTick = Long.MIN_VALUE;
             return;
         }
 
         long now = client.level.getGameTime();
-        if (isTotem(player.getOffhandItem())) return;
-        // If the totem this module just moved has been consumed or manually removed,
-        // reopen the emergency window instead of waiting out the full 40-tick cooldown.
-        // A short confirmation grace avoids hammering the server if it rejects a click.
+        if (isTotem(player.getOffhandItem())) {
+            if (awaitingEquippedTotem) equippedTotemConfirmed = true;
+            return;
+        }
+        // Re-arm immediately only after the client has observed our totem in the offhand.
+        // If the server rejected the click, keep the normal retry cooldown instead of
+        // repeatedly issuing the same swap every two ticks.
         if (awaitingEquippedTotem && lastEquipTick != Long.MIN_VALUE
                 && now >= lastEquipTick && now - lastEquipTick >= 2L) {
             awaitingEquippedTotem = false;
-            lastAttemptTick = Long.MIN_VALUE;
+            if (equippedTotemConfirmed) lastAttemptTick = Long.MIN_VALUE;
+            equippedTotemConfirmed = false;
         }
         if (lastAttemptTick != Long.MIN_VALUE && now >= lastAttemptTick && now - lastAttemptTick < 40L) return;
         int totemSlot = findTotemSlot(player);
@@ -90,6 +98,7 @@ public final class AutoTotemFeature {
         lastAttemptTick = now;
         lastEquipTick = now;
         awaitingEquippedTotem = true;
+        equippedTotemConfirmed = false;
         client.gameMode.handleInventoryMouseClick(
                 player.inventoryMenu.containerId, totemSlot, 40, ClickType.SWAP, player);
         player.displayClientMessage(Component.literal("Auto Totem: equipped in offhand"), true);
@@ -121,6 +130,7 @@ public final class AutoTotemFeature {
         lastMissingNoticeTick = Long.MIN_VALUE;
         lastEquipTick = Long.MIN_VALUE;
         awaitingEquippedTotem = false;
+        equippedTotemConfirmed = false;
         lastLevel = null;
         lastPlayerId = null;
     }
