@@ -3,7 +3,7 @@
   "id": "pulse_reborn",
   "version": "${version}",
   "name": "Pulse Reborn",
-  "description": "A customizable visual client interface for Minecraft.",
+  "description": "A client-side Fabric utility and HUD client with customizable visuals, movement and inventory features.",
   "authors": ["Pulse Reborn"],
   "license": "MIT",
   "environment": "client",
