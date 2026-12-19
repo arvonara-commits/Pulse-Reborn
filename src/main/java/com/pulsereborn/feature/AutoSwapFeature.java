@@ -32,6 +32,7 @@ public final class AutoSwapFeature {
 
     private static void attemptSwap(Minecraft client) {
         if (client == null || client.player == null || client.level == null || client.gameMode == null || client.screen != null
+                || client.player.isDeadOrDying() || client.player.isSpectator()
                 || pendingLevel != client.level || pendingPlayerId == null
                 || !pendingPlayerId.equals(client.player.getUUID())) {
             reset();
