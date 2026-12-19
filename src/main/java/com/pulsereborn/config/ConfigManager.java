@@ -52,7 +52,8 @@ public final class ConfigManager {
                 String keybind = properties.getProperty("keybind." + module.name());
                 if (keybind != null) {
                     int parsedKey = parseInt(keybind, -1);
-                    if (parsedKey >= 0 && !loadedKeybinds.add(parsedKey)) parsedKey = -1;
+                    if (parsedKey >= 0 && (com.pulsereborn.client.PulseRebornClient.isReservedKey(parsedKey)
+                            || !loadedKeybinds.add(parsedKey))) parsedKey = -1;
                     module.setKeybind(parsedKey);
                 }
                 if (module.category() == com.pulsereborn.module.ModuleCategory.HUD) {
