@@ -25,6 +25,7 @@ public final class AutoToolFeature {
             lastLevel = client.level;
         }
         if (!enabled || client.player == null || client.level == null || client.screen != null
+                || client.player.isDeadOrDying() || client.player.isSpectator()
                 || client.hitResult == null || !client.options.keyAttack.isDown()
                 || !(client.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)) {
             restore(client);
