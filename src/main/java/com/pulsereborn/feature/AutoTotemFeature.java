@@ -101,7 +101,7 @@ public final class AutoTotemFeature {
         equippedTotemConfirmed = false;
         client.gameMode.handleInventoryMouseClick(
                 player.inventoryMenu.containerId, totemSlot, 40, ClickType.SWAP, player);
-        player.displayClientMessage(Component.literal("Auto Totem: equipped in offhand"), true);
+        player.displayClientMessage(Component.literal("Auto Totem: moving to offhand"), true);
     }
 
     private static int findTotemSlot(Player player) {
