@@ -46,6 +46,8 @@ public final class ModuleManager {
         add("Speedometer", "Display horizontal movement speed in km/h", ModuleCategory.HUD);
         add("Low Health Alert", "Show a warning when effective health is critical", ModuleCategory.HUD);
         add("Food Warning", "Warn when hunger is critically low", ModuleCategory.HUD);
+        add("Elytra Warning", "Warn when equipped elytra durability is low", ModuleCategory.HUD);
+        add("Held Item Warning", "Warn when the held damageable item is nearly broken", ModuleCategory.HUD);
 
         add("Toggle Sprint", "Auto-sprint while moving forward", ModuleCategory.MOVEMENT);
         add("Auto Walk", "Hold forward while enabled; physical forward input still works", ModuleCategory.MOVEMENT);

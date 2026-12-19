@@ -168,6 +168,31 @@ public final class HudFeature {
                     0xFFFFC45C, true);
         }
 
+        if (enabled("Elytra Warning")) {
+            var elytra = client.player.getItemBySlot(EquipmentSlot.CHEST);
+            if (elytra.is(Items.ELYTRA) && elytra.getMaxDamage() > 0) {
+                int remaining = Math.max(0, elytra.getMaxDamage() - elytra.getDamageValue());
+                int percent = Math.round(remaining * 100.0F / elytra.getMaxDamage());
+                if (percent <= 25) {
+                    drawText(client, g, "Elytra Warning", "ELYTRA LOW — " + percent + "%", 
+                            percent <= 10 ? 0xFFFF5555 : 0xFFFFC45C, true);
+                }
+            }
+        }
+
+        if (enabled("Held Item Warning")) {
+            var heldWarningStack = client.player.getMainHandItem();
+            if (!heldWarningStack.isEmpty() && heldWarningStack.isDamageableItem()) {
+                int remaining = Math.max(0, heldWarningStack.getMaxDamage() - heldWarningStack.getDamageValue());
+                int percent = Math.round(remaining * 100.0F / heldWarningStack.getMaxDamage());
+                if (percent <= 15) {
+                    drawText(client, g, "Held Item Warning",
+                            "ITEM BREAKING — " + percent + "%", 
+                            percent <= 5 ? 0xFFFF5555 : 0xFFFFC45C, true);
+                }
+            }
+        }
+
         if (enabled("Health")) {
             float health = client.player.getHealth();
             float absorption = client.player.getAbsorptionAmount();
