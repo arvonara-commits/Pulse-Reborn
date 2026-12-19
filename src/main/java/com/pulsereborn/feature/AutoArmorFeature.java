@@ -18,8 +18,15 @@ public final class AutoArmorFeature {
     public static void tick(boolean enabled) {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
-        if (!enabled || player == null || client.level == null || client.gameMode == null
-                || client.screen != null || player.isDeadOrDying() || player.isSpectator()) return;
+        if (!enabled || player == null || client.level == null) {
+            reset();
+            return;
+        }
+        if (player.isDeadOrDying() || player.isSpectator()) {
+            lastEquipTick = Long.MIN_VALUE;
+            return;
+        }
+        if (client.gameMode == null || client.screen != null) return;
 
         if (client.level != lastLevel || !player.getUUID().equals(lastPlayerId)) {
             lastLevel = client.level;
