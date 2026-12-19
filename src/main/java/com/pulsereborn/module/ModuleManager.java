@@ -43,6 +43,9 @@ public final class ModuleManager {
         add("Armor Status", "Display remaining durability of equipped armor", ModuleCategory.HUD);
         add("Durability Warning", "Warn when equipped armor reaches the configured durability threshold", ModuleCategory.HUD);
         add("Armor Warning", "Show which armor slots are empty", ModuleCategory.HUD);
+        add("Speedometer", "Display horizontal movement speed in km/h", ModuleCategory.HUD);
+        add("Low Health Alert", "Show a warning when effective health is critical", ModuleCategory.HUD);
+        add("Food Warning", "Warn when hunger is critically low", ModuleCategory.HUD);
 
         add("Toggle Sprint", "Auto-sprint while moving forward", ModuleCategory.MOVEMENT);
         add("Auto Walk", "Hold forward while enabled; physical forward input still works", ModuleCategory.MOVEMENT);

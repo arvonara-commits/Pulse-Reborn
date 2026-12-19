@@ -38,7 +38,9 @@ public final class HudFeature {
             int centerX = g.guiWidth() / 2;
             int centerY = g.guiHeight() / 2;
             g.fill(centerX - 2, centerY - 2, centerX + 3, centerY + 3, 0xCC0A0810);
-            g.fill(centerX - 1, centerY - 1, centerX + 2, centerY + 2, PURPLE);
+            int dotColor = client.crosshairPickEntity instanceof LivingEntity target && target.isAlive()
+                    ? 0xFFFF626F : HudLayout.color("Crosshair Dot", PURPLE);
+            g.fill(centerX - 1, centerY - 1, centerX + 2, centerY + 2, dotColor);
         }
 
         drawText(client, g, "Watermark", "Pulse Reborn 0.4.0", PURPLE, true);
@@ -145,6 +147,25 @@ public final class HudFeature {
             int directionIndex = Math.floorMod((int) Math.floor((client.player.getYRot() + 22.5F) / 45.0F), 8);
             int yaw = Math.floorMod(Math.round(client.player.getYRot()), 360);
             drawText(client, g, "Direction", "Facing: " + directions[directionIndex] + " (" + yaw + "°)", TEXT, false);
+        }
+
+        if (enabled("Speedometer")) {
+            var velocity = client.player.getDeltaMovement();
+            double kmh = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z) * 20.0D * 3.6D;
+            int speedColor = kmh >= 36.0D ? 0xFFFF7777 : kmh >= 18.0D ? 0xFFFFC45C : TEXT;
+            drawText(client, g, "Speedometer", String.format(java.util.Locale.ROOT, "Speed: %.1f km/h", kmh), speedColor, false);
+            if (enabled("HUD Bars")) drawBar(g, "Speedometer", HudLayout.x("Speedometer"), HudLayout.y("Speedometer") + 11,
+                    (float) (kmh / 36.0D), HudLayout.color("Speedometer", speedColor));
+        }
+
+        if (enabled("Low Health Alert") && client.player.getHealth() + client.player.getAbsorptionAmount() <= 6.0F) {
+            drawText(client, g, "Low Health Alert", "LOW HEALTH — " + String.format(java.util.Locale.ROOT, "%.1f HP",
+                    client.player.getHealth() + client.player.getAbsorptionAmount()), 0xFFFF5555, true);
+        }
+
+        if (enabled("Food Warning") && client.player.getFoodData().getFoodLevel() <= 6) {
+            drawText(client, g, "Food Warning", "LOW FOOD — " + client.player.getFoodData().getFoodLevel() + "/20",
+                    0xFFFFC45C, true);
         }
 
         if (enabled("Health")) {
