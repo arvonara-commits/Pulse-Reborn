@@ -50,11 +50,14 @@ public final class AutoToolFeature {
         }
         if (originalSlot < 0) originalSlot = selected;
 
-        int bestSlot = selected;
-        var bestStack = client.player.getInventory().getItem(selected);
-        float bestSpeed = bestStack.getDestroySpeed(state);
-        float bestDurability = durabilityPercent(bestStack);
-        for (int slot = 0; slot < 9; slot++) {
+        // Start with no candidate so an empty or broken currently selected stack
+        // cannot win merely because it occupied the hotbar before mining began.
+        int bestSlot = -1;
+        float bestSpeed = -1.0F;
+        float bestDurability = -1.0F;
+        // Examine the current slot first: equal candidates should not cause needless slot flicker.
+        for (int offset = 0; offset < 9; offset++) {
+            int slot = (selected + offset) % 9;
             var candidate = client.player.getInventory().getItem(slot);
             if (candidate.isEmpty() || (candidate.isDamageableItem()
                     && candidate.getDamageValue() >= candidate.getMaxDamage())) continue;
@@ -65,6 +68,10 @@ public final class AutoToolFeature {
                 bestDurability = durability;
                 bestSlot = slot;
             }
+        }
+        if (bestSlot < 0) {
+            restore(client);
+            return;
         }
         client.player.getInventory().setSelectedSlot(bestSlot);
         lastAutoSlot = bestSlot;
