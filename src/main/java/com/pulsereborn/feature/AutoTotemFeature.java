@@ -14,6 +14,8 @@ public final class AutoTotemFeature {
     private static int healthThreshold = 10;
     private static long lastAttemptTick = Long.MIN_VALUE;
     private static long lastMissingNoticeTick = Long.MIN_VALUE;
+    private static long lastEquipTick = Long.MIN_VALUE;
+    private static boolean awaitingEquippedTotem = false;
     private static ClientLevel lastLevel;
     private static UUID lastPlayerId;
 
@@ -32,6 +34,8 @@ public final class AutoTotemFeature {
             // even when the server keeps the same player UUID and world instance.
             lastAttemptTick = Long.MIN_VALUE;
             lastMissingNoticeTick = Long.MIN_VALUE;
+            lastEquipTick = Long.MIN_VALUE;
+            awaitingEquippedTotem = false;
             return;
         }
         if (client.gameMode == null || client.screen != null) return;
@@ -43,6 +47,8 @@ public final class AutoTotemFeature {
             lastPlayerId = playerId;
             lastAttemptTick = Long.MIN_VALUE;
             lastMissingNoticeTick = Long.MIN_VALUE;
+            lastEquipTick = Long.MIN_VALUE;
+            awaitingEquippedTotem = false;
         }
 
         // A recovered player starts a fresh emergency window. Do not let a previous
@@ -50,11 +56,24 @@ public final class AutoTotemFeature {
         if (player.getHealth() + player.getAbsorptionAmount() > healthThreshold) {
             lastAttemptTick = Long.MIN_VALUE;
             lastMissingNoticeTick = Long.MIN_VALUE;
+            awaitingEquippedTotem = false;
+            lastEquipTick = Long.MIN_VALUE;
             return;
         }
-        if (isTotem(player.getOffhandItem())) return;
 
         long now = client.level.getGameTime();
+        if (isTotem(player.getOffhandItem())) {
+            awaitingEquippedTotem = false;
+            return;
+        }
+        // If the totem this module just moved has been consumed or manually removed,
+        // reopen the emergency window instead of waiting out the full 40-tick cooldown.
+        // A short confirmation grace avoids hammering the server if it rejects a click.
+        if (awaitingEquippedTotem && lastEquipTick != Long.MIN_VALUE
+                && now >= lastEquipTick && now - lastEquipTick >= 2L) {
+            awaitingEquippedTotem = false;
+            lastAttemptTick = Long.MIN_VALUE;
+        }
         if (lastAttemptTick != Long.MIN_VALUE && now >= lastAttemptTick && now - lastAttemptTick < 40L) return;
         int totemSlot = findTotemSlot(player);
         if (totemSlot < 0) {
@@ -72,6 +91,8 @@ public final class AutoTotemFeature {
         // cooldown until the swap is actually allowed, so the emergency action retries promptly.
         if (!InventoryActionGate.tryAcquire(client)) return;
         lastAttemptTick = now;
+        lastEquipTick = now;
+        awaitingEquippedTotem = true;
         client.gameMode.handleInventoryMouseClick(
                 player.inventoryMenu.containerId, totemSlot, 40, ClickType.SWAP, player);
         player.displayClientMessage(Component.literal("Auto Totem: equipped in offhand"), true);
@@ -101,6 +122,8 @@ public final class AutoTotemFeature {
     public static void reset() {
         lastAttemptTick = Long.MIN_VALUE;
         lastMissingNoticeTick = Long.MIN_VALUE;
+        lastEquipTick = Long.MIN_VALUE;
+        awaitingEquippedTotem = false;
         lastLevel = null;
         lastPlayerId = null;
     }
