@@ -89,6 +89,8 @@ public final class HudFeature {
                 String.format(java.util.Locale.ROOT, "XYZ: %.1f / %.1f / %.1f",
                         client.player.getX(), client.player.getY(), client.player.getZ()), TEXT, false);
         drawText(client, g, "Clock", "Time: " + LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")), TEXT, false);
+        if (enabled("CPS Counter")) drawText(client, g, "CPS Counter", SessionStatsFeature.cpsText(), TEXT, false);
+        if (enabled("Session Timer")) drawText(client, g, "Session Timer", SessionStatsFeature.sessionText(), TEXT, false);
         if (enabled("World Time") && client.level != null) {
             long ticks = Math.floorMod(client.level.getDayTime() + 6000L, 24000L);
             int hours = (int) (ticks / 1000L);

@@ -45,6 +45,7 @@ public final class PulseRebornClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         HudFeature.register();
+        SessionStatsFeature.start();
         ConfigManager.load();
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> { FullBrightFeature.restore(); ZoomFeature.restore(); ViewBobbingFeature.restore(); com.pulsereborn.feature.HurtCameraFeature.restore(); com.pulsereborn.feature.InventoryActionGate.reset(); });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -79,6 +80,7 @@ public final class PulseRebornClient implements ClientModInitializer {
             AutoRefillFeature.tick(isEnabled("Auto Refill"));
             AutoShieldFeature.tick(isEnabled("Auto Shield"));
             EntityCounterFeature.tick(client, isEnabled("Entity Counter"));
+            SessionStatsFeature.tick(client);
             if (client.getWindow() == null) return;
             for (com.pulsereborn.module.ModuleEntry module : ModuleManager.all()) {
                 int key = module.keybind();
