@@ -192,6 +192,10 @@ public final class HudFeature {
             }
         }
 
+        if (enabled("Entity Counter")) {
+            drawText(client, g, "Entity Counter", EntityCounterFeature.displayText(), TEXT, false);
+        }
+
         if (enabled("Food Level")) {
             var foodData = client.player.getFoodData();
             int foodLevel = foodData.getFoodLevel();

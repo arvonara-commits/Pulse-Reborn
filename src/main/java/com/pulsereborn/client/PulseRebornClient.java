@@ -18,6 +18,7 @@ import com.pulsereborn.feature.AutoTotemFeature;
 import com.pulsereborn.feature.AutoArmorFeature;
 import com.pulsereborn.feature.AutoRefillFeature;
 import com.pulsereborn.feature.AutoShieldFeature;
+import com.pulsereborn.feature.EntityCounterFeature;
 import com.pulsereborn.module.ModuleManager;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.api.ClientModInitializer;
@@ -77,6 +78,7 @@ public final class PulseRebornClient implements ClientModInitializer {
             AutoArmorFeature.tick(isEnabled("Auto Armor"));
             AutoRefillFeature.tick(isEnabled("Auto Refill"));
             AutoShieldFeature.tick(isEnabled("Auto Shield"));
+            EntityCounterFeature.tick(client, isEnabled("Entity Counter"));
             if (client.getWindow() == null) return;
             for (com.pulsereborn.module.ModuleEntry module : ModuleManager.all()) {
                 int key = module.keybind();
