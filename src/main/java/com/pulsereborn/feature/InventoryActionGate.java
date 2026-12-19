@@ -16,8 +16,13 @@ public final class InventoryActionGate {
     private InventoryActionGate() {}
 
     public static boolean tryAcquire(Minecraft client) {
-        if (client == null || client.player == null || client.level == null || client.gameMode == null
-                || client.screen != null || client.player.isDeadOrDying() || client.player.isSpectator()) {
+        if (client == null || client.player == null || client.level == null || client.gameMode == null) {
+            reset();
+            return false;
+        }
+        if (client.screen != null) return false;
+        if (client.player.isDeadOrDying() || client.player.isSpectator()) {
+            reset();
             return false;
         }
 
