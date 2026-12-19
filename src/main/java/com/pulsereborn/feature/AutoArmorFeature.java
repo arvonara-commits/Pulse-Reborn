@@ -55,7 +55,7 @@ public final class AutoArmorFeature {
         // Player inventory menu slots 9-35 are the main inventory; 36-44 are the hotbar.
         for (int slot = 9; slot <= 44; slot++) {
             var stack = player.inventoryMenu.getSlot(slot).getItem();
-            if (stack.isEmpty()) continue;
+            if (stack.isEmpty() || (stack.isDamageableItem() && stack.getDamageValue() >= stack.getMaxDamage())) continue;
             Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
             if (equippable == null || equippable.slot() != target) continue;
 
