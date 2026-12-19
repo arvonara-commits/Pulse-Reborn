@@ -10,6 +10,7 @@ import com.pulsereborn.feature.AutoTotemFeature;
 import com.pulsereborn.feature.AutoRefillFeature;
 import com.pulsereborn.feature.AutoEatFeature;
 import com.pulsereborn.feature.DurabilityWarningFeature;
+import com.pulsereborn.feature.EntityCounterFeature;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -135,12 +136,13 @@ public final class ClickGuiScreen extends Screen {
             g.fill(contentX, ry, contentRight, ry + row - 4, hovered ? ROW_HOVER : ROW);
             g.drawString(font, module.name(), contentX + 11, ry + 6, TEXT, false);
             if ("Zoom".equals(module.name()) || "FullBright".equals(module.name())
-                    || "Auto Totem".equals(module.name()) || "Auto Refill".equals(module.name()) || "Auto Eat".equals(module.name()) || "Durability Warning".equals(module.name())) {
+                    || "Auto Totem".equals(module.name()) || "Auto Refill".equals(module.name()) || "Auto Eat".equals(module.name()) || "Durability Warning".equals(module.name()) || "Entity Counter".equals(module.name())) {
                 String setting = "Zoom".equals(module.name()) ? "FOV: " + ZoomFeature.zoomFov()
                         : "FullBright".equals(module.name()) ? "Gamma: " + FullBrightFeature.gammaPercent() + "%"
                         : "Auto Totem".equals(module.name()) ? "Trigger: " + AutoTotemFeature.healthThreshold() + " HP"
                         : "Auto Refill".equals(module.name()) ? "Refill at: " + AutoRefillFeature.lowStackThreshold()
                         : "Auto Eat".equals(module.name()) ? "Eat at: " + AutoEatFeature.hungerThreshold() + " food"
+                        : "Entity Counter".equals(module.name()) ? "Range: " + EntityCounterFeature.radius() + " blocks"
                         : "Warn at: " + DurabilityWarningFeature.threshold() + "%";
                 g.drawString(font, setting, contentX + 11, ry + 20, MUTED, false);
                 int minusX = contentX + 83;
@@ -255,7 +257,7 @@ public final class ClickGuiScreen extends Screen {
                 int rowY = listTop() + index * rowHeight() - scroll;
                 int controlY = rowY + (rowHeight() == 32 ? 14 : 17);
                 if (("Zoom".equals(clicked.name()) || "FullBright".equals(clicked.name())
-                        || "Auto Totem".equals(clicked.name()) || "Auto Refill".equals(clicked.name()) || "Auto Eat".equals(clicked.name()) || "Durability Warning".equals(clicked.name()))
+                        || "Auto Totem".equals(clicked.name()) || "Auto Refill".equals(clicked.name()) || "Auto Eat".equals(clicked.name()) || "Durability Warning".equals(clicked.name()) || "Entity Counter".equals(clicked.name()))
                         && mouseY >= controlY && mouseY <= controlY + 15) {
                     if (mouseX >= contentX + 83 && mouseX <= contentX + 103) {
                         if ("Zoom".equals(clicked.name())) ZoomFeature.setZoomFov(ZoomFeature.zoomFov() - 5);
@@ -263,6 +265,7 @@ public final class ClickGuiScreen extends Screen {
                         else if ("Auto Totem".equals(clicked.name())) AutoTotemFeature.setHealthThreshold(AutoTotemFeature.healthThreshold() - 1);
                         else if ("Auto Refill".equals(clicked.name())) AutoRefillFeature.setLowStackThreshold(AutoRefillFeature.lowStackThreshold() - 1);
                         else if ("Auto Eat".equals(clicked.name())) AutoEatFeature.setHungerThreshold(AutoEatFeature.hungerThreshold() - 1);
+                        else if ("Entity Counter".equals(clicked.name())) EntityCounterFeature.setRadius(EntityCounterFeature.radius() - 4);
                         else DurabilityWarningFeature.setThreshold(DurabilityWarningFeature.threshold() - 1);
                         return true;
                     }
@@ -272,6 +275,7 @@ public final class ClickGuiScreen extends Screen {
                         else if ("Auto Totem".equals(clicked.name())) AutoTotemFeature.setHealthThreshold(AutoTotemFeature.healthThreshold() + 1);
                         else if ("Auto Refill".equals(clicked.name())) AutoRefillFeature.setLowStackThreshold(AutoRefillFeature.lowStackThreshold() + 1);
                         else if ("Auto Eat".equals(clicked.name())) AutoEatFeature.setHungerThreshold(AutoEatFeature.hungerThreshold() + 1);
+                        else if ("Entity Counter".equals(clicked.name())) EntityCounterFeature.setRadius(EntityCounterFeature.radius() + 4);
                         else DurabilityWarningFeature.setThreshold(DurabilityWarningFeature.threshold() + 1);
                         return true;
                     }

@@ -1,5 +1,6 @@
 package com.pulsereborn.feature;
 
+import com.pulsereborn.config.ConfigManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,6 +15,7 @@ public final class EntityCounterFeature {
     private static int players;
     private static int hostiles;
     private static int mobs;
+    private static int radius = 32;
 
     private EntityCounterFeature() {}
 
@@ -40,7 +42,7 @@ public final class EntityCounterFeature {
         mobs = 0;
         for (LivingEntity entity : client.level.getEntitiesOfClass(
                 LivingEntity.class,
-                client.player.getBoundingBox().inflate(32.0D),
+                client.player.getBoundingBox().inflate(radius),
                 entity -> entity != client.player && entity.isAlive())) {
             if (entity instanceof Player) {
                 players++;
@@ -53,7 +55,20 @@ public final class EntityCounterFeature {
     }
 
     public static String displayText() {
-        return "Nearby: P " + players + "  H " + hostiles + "  M " + mobs;
+        return "Nearby (" + radius + "m): P " + players + "  H " + hostiles + "  M " + mobs;
+    }
+
+    public static int radius() { return radius; }
+
+    public static void setRadius(int value) {
+        radius = Math.max(8, Math.min(64, value));
+        lastUpdate = Long.MIN_VALUE;
+        ConfigManager.save();
+    }
+
+    public static void loadRadius(int value) {
+        radius = Math.max(8, Math.min(64, value));
+        lastUpdate = Long.MIN_VALUE;
     }
 
     public static void reset() {

@@ -11,6 +11,7 @@ import com.pulsereborn.feature.AutoTotemFeature;
 import com.pulsereborn.feature.AutoRefillFeature;
 import com.pulsereborn.feature.AutoEatFeature;
 import com.pulsereborn.feature.DurabilityWarningFeature;
+import com.pulsereborn.feature.EntityCounterFeature;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -40,6 +41,7 @@ public final class ConfigManager {
             AutoRefillFeature.setLowStackThreshold(parseInt(properties.getProperty("autorefill.threshold"), 8));
             AutoEatFeature.setHungerThreshold(parseInt(properties.getProperty("autoeat.threshold"), 18));
             DurabilityWarningFeature.setThreshold(parseInt(properties.getProperty("durabilitywarning.threshold"), 20));
+            EntityCounterFeature.loadRadius(parseInt(properties.getProperty("entitycounter.radius"), 32));
             FriendManager.load(properties.getProperty("friends.list"));
             MarkerManager.load(MarkerManager.parse(properties.getProperty("markers.list")));
             HudLayout.loadPosition(
@@ -106,6 +108,7 @@ public final class ConfigManager {
         properties.setProperty("autorefill.threshold", Integer.toString(AutoRefillFeature.lowStackThreshold()));
         properties.setProperty("autoeat.threshold", Integer.toString(AutoEatFeature.hungerThreshold()));
         properties.setProperty("durabilitywarning.threshold", Integer.toString(DurabilityWarningFeature.threshold()));
+        properties.setProperty("entitycounter.radius", Integer.toString(EntityCounterFeature.radius()));
         properties.setProperty("friends.list", FriendManager.serialize());
         properties.setProperty("markers.list", MarkerManager.serialize());
         properties.setProperty("hud.x", Integer.toString(HudLayout.x()));
