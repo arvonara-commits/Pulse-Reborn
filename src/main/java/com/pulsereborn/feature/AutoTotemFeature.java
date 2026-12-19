@@ -62,10 +62,7 @@ public final class AutoTotemFeature {
         }
 
         long now = client.level.getGameTime();
-        if (isTotem(player.getOffhandItem())) {
-            awaitingEquippedTotem = false;
-            return;
-        }
+        if (isTotem(player.getOffhandItem())) return;
         // If the totem this module just moved has been consumed or manually removed,
         // reopen the emergency window instead of waiting out the full 40-tick cooldown.
         // A short confirmation grace avoids hammering the server if it rejects a click.
