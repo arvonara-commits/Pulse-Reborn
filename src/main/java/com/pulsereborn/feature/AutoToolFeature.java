@@ -62,6 +62,9 @@ public final class AutoToolFeature {
             if (candidate.isEmpty() || (candidate.isDamageableItem()
                     && candidate.getDamageValue() >= candidate.getMaxDamage())) continue;
             float speed = candidate.getDestroySpeed(state);
+            // A stack with the default hand speed is not a useful mining tool.
+            // Avoid switching to swords, blocks or food when no effective tool is present.
+            if (speed <= 1.0F) continue;
             float durability = durabilityPercent(candidate);
             if (speed > bestSpeed || (Float.compare(speed, bestSpeed) == 0 && durability > bestDurability)) {
                 bestSpeed = speed;
