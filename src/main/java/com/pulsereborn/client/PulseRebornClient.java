@@ -57,13 +57,13 @@ public final class PulseRebornClient implements ClientModInitializer {
             }
 
             if (client.getWindow() != null) {
-                boolean physicalForward = GLFW.glfwGetKey(client.getWindow().handle(), client.options.keyUp.key.getValue()) == GLFW.GLFW_PRESS;
+                boolean physicalForward = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_W) == GLFW.GLFW_PRESS;
                 boolean autoWalk = client.player != null && client.screen == null && isEnabled("Auto Walk");
                 client.options.keyUp.setDown(physicalForward || autoWalk);
             }
 
             if (client.getWindow() != null) {
-                boolean physicalJump = GLFW.glfwGetKey(client.getWindow().handle(), client.options.keyJump.key.getValue()) == GLFW.GLFW_PRESS;
+                boolean physicalJump = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_SPACE) == GLFW.GLFW_PRESS;
                 boolean autoJump = client.player != null && client.screen == null
                         && isEnabled("Auto Jump") && client.options.keyUp.isDown();
                 client.options.keyJump.setDown(physicalJump || autoJump);
