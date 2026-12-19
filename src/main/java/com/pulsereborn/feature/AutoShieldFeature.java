@@ -17,9 +17,15 @@ public final class AutoShieldFeature {
     public static void tick(boolean enabled) {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
-        if (!enabled || player == null || client.level == null || client.gameMode == null
-                || client.screen != null || player.isDeadOrDying() || player.isSpectator()
-                || !player.getOffhandItem().isEmpty()) return;
+        if (!enabled || player == null || client.level == null) {
+            reset();
+            return;
+        }
+        if (player.isDeadOrDying() || player.isSpectator()) {
+            lastEquipTick = Long.MIN_VALUE;
+            return;
+        }
+        if (client.gameMode == null || client.screen != null || !player.getOffhandItem().isEmpty()) return;
 
         // Do not race Auto Totem when health is critical and a totem is available.
         if (player.getHealth() + player.getAbsorptionAmount() <= AutoTotemFeature.healthThreshold() && hasTotem(player)) return;
