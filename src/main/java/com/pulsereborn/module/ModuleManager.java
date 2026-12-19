@@ -15,6 +15,7 @@ public final class ModuleManager {
 
         add("Array List", "Show enabled module names", ModuleCategory.HUD);
         add("Target HUD", "Show the targeted living entity health and distance", ModuleCategory.HUD);
+        add("Attack Indicator", "Display the current attack cooldown and readiness", ModuleCategory.HUD);
         add("Keystrokes", "Display live WASD, jump and sneak key states", ModuleCategory.HUD);
         add("Status Effects", "Display active potion effects, amplifier and remaining duration", ModuleCategory.HUD);
         add("Entity Counter", "Count nearby players, hostile mobs and passive mobs", ModuleCategory.HUD);

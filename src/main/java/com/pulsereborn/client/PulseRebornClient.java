@@ -19,6 +19,7 @@ import com.pulsereborn.feature.AutoArmorFeature;
 import com.pulsereborn.feature.AutoRefillFeature;
 import com.pulsereborn.feature.AutoShieldFeature;
 import com.pulsereborn.feature.EntityCounterFeature;
+import com.pulsereborn.feature.SessionStatsFeature;
 import com.pulsereborn.module.ModuleManager;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.api.ClientModInitializer;

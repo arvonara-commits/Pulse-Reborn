@@ -160,6 +160,18 @@ public final class HudFeature {
                     (float) (kmh / 36.0D), HudLayout.color("Speedometer", speedColor));
         }
 
+        if (enabled("Attack Indicator")) {
+            float attackStrength = Math.max(0.0F, Math.min(1.0F, client.player.getAttackStrengthScale(0.0F)));
+            int attackColor = attackStrength >= 0.99F ? 0xFF79DFA5
+                    : attackStrength >= 0.8F ? 0xFFFFC45C : HudLayout.color("Attack Indicator", PURPLE);
+            String attackText = attackStrength >= 0.99F ? "Attack: READY"
+                    : String.format(java.util.Locale.ROOT, "Attack: %.0f%%", attackStrength * 100.0F);
+            drawText(client, g, "Attack Indicator", attackText, attackColor, false);
+            if (enabled("HUD Bars")) drawBar(g, "Attack Indicator",
+                    HudLayout.x("Attack Indicator"), HudLayout.y("Attack Indicator") + 11,
+                    attackStrength, HudLayout.color("Attack Indicator", attackColor));
+        }
+
         if (enabled("Low Health Alert") && client.player.getHealth() + client.player.getAbsorptionAmount() <= 6.0F) {
             drawText(client, g, "Low Health Alert", "LOW HEALTH — " + String.format(java.util.Locale.ROOT, "%.1f HP",
                     client.player.getHealth() + client.player.getAbsorptionAmount()), 0xFFFF5555, true);
