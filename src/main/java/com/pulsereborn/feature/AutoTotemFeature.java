@@ -74,7 +74,7 @@ public final class AutoTotemFeature {
         // If the server rejected the click, keep the normal retry cooldown instead of
         // repeatedly issuing the same swap every two ticks.
         if (awaitingEquippedTotem && lastEquipTick != Long.MIN_VALUE
-                && now >= lastEquipTick && now - lastEquipTick >= 2L) {
+                && now >= lastEquipTick && now - lastEquipTick >= 10L) {
             awaitingEquippedTotem = false;
             if (equippedTotemConfirmed) lastAttemptTick = Long.MIN_VALUE;
             equippedTotemConfirmed = false;
