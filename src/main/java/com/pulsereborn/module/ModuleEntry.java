@@ -57,6 +57,9 @@ public final class ModuleEntry {
         if ("No View Bobbing".equals(name)) {
             com.pulsereborn.feature.ViewBobbingFeature.setEnabled(enabled);
         }
+        if ("No Hurt Camera".equals(name)) {
+            com.pulsereborn.feature.HurtCameraFeature.setEnabled(enabled);
+        }
         com.pulsereborn.feature.NotificationFeature.moduleChanged(name, enabled);
         com.pulsereborn.config.ConfigManager.save();
     }

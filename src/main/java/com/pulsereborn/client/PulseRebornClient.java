@@ -46,7 +46,7 @@ public final class PulseRebornClient implements ClientModInitializer {
     public void onInitializeClient() {
         HudFeature.register();
         ConfigManager.load();
-        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> { FullBrightFeature.restore(); ZoomFeature.restore(); ViewBobbingFeature.restore(); com.pulsereborn.feature.InventoryActionGate.reset(); });
+        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> { FullBrightFeature.restore(); ZoomFeature.restore(); ViewBobbingFeature.restore(); com.pulsereborn.feature.HurtCameraFeature.restore(); com.pulsereborn.feature.InventoryActionGate.reset(); });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player != null && isEnabled("Toggle Sprint")) {
                 boolean movingForward = client.options.keyUp.isDown();
