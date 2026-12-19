@@ -43,7 +43,8 @@ public final class AutoShieldFeature {
         // Search main inventory and hotbar; prefer the most durable shield.
         for (int slot = 9; slot <= 44; slot++) {
             var stack = player.inventoryMenu.getSlot(slot).getItem();
-            if (stack.isEmpty() || !stack.is(Items.SHIELD)) continue;
+            if (stack.isEmpty() || !stack.is(Items.SHIELD)
+                    || (stack.isDamageableItem() && stack.getDamageValue() >= stack.getMaxDamage())) continue;
             float durability = stack.isDamageableItem()
                     ? (stack.getMaxDamage() - stack.getDamageValue()) * 100.0F / stack.getMaxDamage()
                     : 100.0F;
