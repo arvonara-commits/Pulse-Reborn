@@ -167,6 +167,31 @@ public final class HudFeature {
                     progress, HudLayout.color("XP Level", PURPLE));
         }
 
+        if (enabled("Status Effects")) {
+            var activeEffects = client.player.getActiveEffects();
+            if (activeEffects.isEmpty()) {
+                drawText(client, g, "Status Effects", "Effects: none", TEXT, false);
+            } else {
+                StringBuilder effectsText = new StringBuilder("Effects: ");
+                int shown = 0;
+                for (var effect : activeEffects) {
+                    if (shown >= 3) break;
+                    if (shown > 0) effectsText.append("  |  ");
+                    String effectName = effect.getEffect().value().getDisplayName().getString();
+                    effectsText.append(effectName);
+                    if (effect.getAmplifier() > 0) effectsText.append(" ").append(effect.getAmplifier() + 1);
+                    int ticks = effect.getDuration();
+                    String duration = ticks < 0 ? "∞"
+                            : String.format(java.util.Locale.ROOT, "%d:%02d", ticks / 1200, (ticks / 20) % 60);
+                    effectsText.append(" ").append(duration);
+                    shown++;
+                }
+                int remaining = activeEffects.size() - shown;
+                if (remaining > 0) effectsText.append("  +").append(remaining);
+                drawText(client, g, "Status Effects", effectsText.toString(), TEXT, false);
+            }
+        }
+
         if (enabled("Food Level")) {
             var foodData = client.player.getFoodData();
             int foodLevel = foodData.getFoodLevel();
