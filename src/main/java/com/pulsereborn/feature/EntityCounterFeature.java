@@ -40,10 +40,13 @@ public final class EntityCounterFeature {
         players = 0;
         hostiles = 0;
         mobs = 0;
+        double radiusSquared = (double) radius * radius;
         for (LivingEntity entity : client.level.getEntitiesOfClass(
                 LivingEntity.class,
                 client.player.getBoundingBox().inflate(radius),
-                entity -> entity != client.player && entity.isAlive())) {
+                entity -> entity != client.player && entity.isAlive()
+                        && entity.distanceToSqr(client.player) <= radiusSquared
+                        && (!(entity instanceof Player other) || !other.isSpectator()))) {
             if (entity instanceof Player) {
                 players++;
             } else if (entity instanceof Enemy) {
